@@ -4743,14 +4743,14 @@
       if (!state.user) {
         openAuthModal(
           "login",
-          "Đăng nhập tài khoản để nhập Mã kích hoạt PRO mở khóa toàn bộ Phòng Đề, Tạo đề & Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…"
+          "Đăng nhập tài khoản để nhập Mã kích hoạt PRO mở khóa từ đề 2 trở đi, Tạo đề & Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…"
         );
         return;
       }
       if (typeof el.vactLockCard.scrollIntoView === "function") {
         el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      showUnlockFeedback("Tính năng này dành cho tài khoản PRO (mở khóa toàn bộ Đề chuẩn, Tạo đề & Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…). Vui lòng nhập Mã PRO bên trên hoặc xem hướng dẫn qua Zalo.", false);
+      showUnlockFeedback("Từ đề 2 trở đi và Tạo đề ngẫu nhiên dành cho tài khoản PRO (kèm Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…). Vui lòng nhập Mã PRO bên trên hoặc xem hướng dẫn qua Zalo.", false);
       setTimeout(() => {
         el.inputAccessCode.focus();
       }, 300);
