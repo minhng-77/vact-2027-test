@@ -559,8 +559,8 @@
     return exams;
   }
 
-  // Khởi tạo sẵn 10 Đề mẫu cố định (Đề chuẩn 01 → Đề chuẩn 10)
-  const FIXED_EXAMS = buildFixedExams(10);
+  // Khởi tạo tự động danh sách Đề chuẩn cố định (tối thiểu 10 đề, tự mở rộng khi nạp > 10 bộ gốc)
+  const FIXED_EXAMS = buildFixedExams(Math.max(10, collectPacks().length));
 
   /** Xáo trộn mảng theo thuật toán Fisher-Yates (không làm thay đổi mảng gốc) */
   function shuffleArray(list) {
