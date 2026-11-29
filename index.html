@@ -220,7 +220,7 @@
                 id="btn-open-admin"
                 type="button"
                 class="hidden inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 min-h-[36px] rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300/90 text-amber-800 text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap"
-                title="Quản trị tạo mã VIP (Admin)"
+                title="Quản trị tạo mã PRO (Admin)"
               >
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -437,7 +437,7 @@
                 Đăng nhập hoặc tạo tài khoản miễn phí để truy cập Phòng Đề
               </h2>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Hệ thống quản lý quyền mở khóa VIP và lịch sử điểm thi trực tiếp theo tài khoản cá nhân, giúp bạn luyện tập xuyên suốt trên cả máy tính lẫn điện thoại mà không lo mất dữ liệu.
+                Hệ thống quản lý quyền mở khóa PRO và lịch sử điểm thi trực tiếp theo tài khoản cá nhân, giúp bạn luyện tập xuyên suốt trên cả máy tính lẫn điện thoại mà không lo mất dữ liệu.
               </p>
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                 <button
@@ -455,7 +455,7 @@
                   type="button"
                   class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-sm transition cursor-pointer"
                 >
-                  <span>Tìm hiểu quyền lợi &amp; mã VIP</span>
+                  <span>Tìm hiểu quyền lợi &amp; mã PRO</span>
                 </button>
               </div>
             </div>
@@ -492,7 +492,7 @@
                   Kích hoạt quyền truy cập Phòng Luyện Đề V-ACT PRO
                 </h2>
                 <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-                  Mỗi mã VIP chỉ sử dụng 1 lần và gắn vĩnh viễn vào tài khoản đang đăng nhập của bạn.
+                  Mỗi mã PRO chỉ sử dụng 1 lần và gắn vĩnh viễn vào tài khoản đang đăng nhập của bạn.
                 </p>
               </div>
 
@@ -503,7 +503,7 @@
                   type="text"
                   maxlength="40"
                   autocomplete="off"
-                  placeholder="NHẬP MÃ VIP (VD: VACT27-XXXX-XXXX)"
+                  placeholder="NHẬP MÃ PRO (VD: VACT27-XXXX-XXXX)"
                   class="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder:text-slate-400 text-sm sm:text-base font-semibold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
                 />
                 <button
@@ -661,7 +661,7 @@
               </button>
             </div>
 
-            <!-- Random 30-Question Section Generator Card (VIP) -->
+            <!-- Random 30-Question Section Generator Card (PRO) -->
             <div id="vact-random-section-card" class="bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="space-y-1.5 max-w-2xl">
@@ -1806,7 +1806,7 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-900 mb-0.5">Kích hoạt VACTLab PRO</p>
             <h3 id="zalo-guide-title" class="text-lg font-bold text-slate-900">
-              Hướng dẫn nhận Mã VIP VACTLab
+              Hướng dẫn nhận Mã PRO VACTLab
             </h3>
           </div>
           <button
@@ -1834,7 +1834,7 @@
           </li>
           <li class="flex items-start gap-2.5">
             <span class="w-5 h-5 rounded-full bg-brand-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">3</span>
-            <span>Nhận <strong>Mã VIP dùng 1 lần</strong> trong 2 phút và nhập vào ô Kích hoạt ở Tab Phòng Đề.</span>
+            <span>Nhận <strong>Mã PRO dùng 1 lần</strong> trong 2 phút và nhập vào ô Kích hoạt ở Tab Phòng Đề.</span>
           </li>
         </ol>
 
@@ -2407,7 +2407,7 @@
     </div>
 
     <!-- =========================================================
-         MODAL 3: QUẢN TRỊ MÃ VIP (CHỈ DÀNH CHO ADMIN)
+         MODAL 3: QUẢN TRỊ MÃ PRO (CHỈ DÀNH CHO ADMIN)
          ========================================================= -->
     <div
       id="admin-modal"
@@ -2423,7 +2423,7 @@
               Bảng quản trị hệ thống
             </span>
             <h3 id="admin-modal-title" class="text-lg font-bold text-slate-900">
-              Quản lý &amp; Cấp phát Mã VIP (Dùng 1 lần)
+              Quản lý &amp; Cấp phát Mã PRO (Dùng 1 lần)
             </h3>
           </div>
           <button
@@ -2522,7 +2522,7 @@
                 <table class="w-full text-left text-xs sm:text-sm tabular-nums">
                   <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
                     <tr>
-                      <th class="py-2.5 px-3 font-semibold">Mã VIP</th>
+                      <th class="py-2.5 px-3 font-semibold">Mã PRO</th>
                       <th class="py-2.5 px-3 font-semibold">Trạng thái</th>
                       <th class="py-2.5 px-3 font-semibold">Ghi chú</th>
                       <th class="py-2.5 px-3 font-semibold">Tài khoản kích hoạt</th>
@@ -3063,7 +3063,7 @@
       btnExitQuizCancel: document.getElementById("btn-exit-quiz-cancel"),
       btnExitQuizConfirm: document.getElementById("btn-exit-quiz-confirm"),
 
-      // Modal Quản trị Mã VIP (Admin)
+      // Modal Quản trị Mã PRO (Admin)
       adminModal: document.getElementById("admin-modal"),
       btnCloseAdminX: document.getElementById("btn-close-admin-x"),
       adminCodeCount: document.getElementById("admin-code-count"),
@@ -3274,7 +3274,7 @@
       }
     }
 
-    /** Hiển thị thông báo nhỏ khi sao chép mã VIP hoặc kết quả quy đổi */
+    /** Hiển thị thông báo nhỏ khi sao chép mã PRO hoặc kết quả quy đổi */
     function showCopyToast(message = "Đã sao chép!") {
       if (!el.copyToast || !el.copyToastText) return;
       el.copyToastText.textContent = message;
@@ -3351,7 +3351,7 @@
     }
 
     // =========================================================
-    // LOGIC TÀI KHOẢN, MỞ KHÓA VIP (1 LẦN) & QUẢN TRỊ ADMIN (SUPABASE)
+    // LOGIC TÀI KHOẢN, MỞ KHÓA PRO (1 LẦN) & QUẢN TRỊ ADMIN (SUPABASE)
     // =========================================================
 
     function formatDateTimeVi(isoStr) {
@@ -4278,7 +4278,7 @@
       renderProfileAttemptsList();
     }
 
-    // --- Modal Quản trị Mã VIP (Admin) ---
+    // --- Modal Quản trị Mã PRO (Admin) ---
     async function openAdminModal() {
       if (!state.profile || !state.profile.is_admin) return;
       el.adminFeedback.classList.add("hidden");
@@ -4313,12 +4313,12 @@
       el.btnAdminGenerate.textContent = "Tạo mã ngẫu nhiên";
 
       if (!res.ok) {
-        showAdminFeedback(res.error || "Không thể tạo mã VIP.", false);
+        showAdminFeedback(res.error || "Không thể tạo mã PRO.", false);
         return;
       }
 
       state.adminLatestCodes = res.codes;
-      showAdminFeedback(`✓ Đã tạo thành công ${res.codes.length} mã VIP ngẫu nhiên!`, true);
+      showAdminFeedback(`✓ Đã tạo thành công ${res.codes.length} mã PRO ngẫu nhiên!`, true);
       renderAdminLatestCodes();
       await loadAdminCodes();
     }
@@ -4402,7 +4402,7 @@
         .join("");
     }
 
-    // --- Kích hoạt mã VIP ở Tab 2 ---
+    // --- Kích hoạt mã PRO ở Tab 2 ---
     function showUnlockFeedback(message, isSuccess) {
       el.unlockFeedback.textContent = message;
       el.unlockFeedback.className = isSuccess
@@ -4418,7 +4418,7 @@
       }
       const normalized = el.inputAccessCode.value.trim().toUpperCase();
       if (!normalized) {
-        showUnlockFeedback("Vui lòng nhập Mã VIP trước khi bấm Mở khóa.", false);
+        showUnlockFeedback("Vui lòng nhập Mã PRO trước khi bấm Mở khóa.", false);
         el.inputAccessCode.focus();
         return;
       }
@@ -4449,20 +4449,20 @@
       if (!state.user) {
         openAuthModal(
           "login",
-          "Đăng nhập tài khoản để nhập Mã kích hoạt VIP mở khóa Đề 02 → 10 và chế độ Tạo đề ngẫu nhiên."
+          "Đăng nhập tài khoản để nhập Mã kích hoạt PRO mở khóa Đề 02 → 10 và chế độ Tạo đề ngẫu nhiên."
         );
         return;
       }
       if (typeof el.vactLockCard.scrollIntoView === "function") {
         el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      showUnlockFeedback("Đề 02 → 10 và Tạo đề ngẫu nhiên dành cho tài khoản VIP. Vui lòng nhập Mã VIP bên trên hoặc xem hướng dẫn qua Zalo.", false);
+      showUnlockFeedback("Đề 02 → 10 và Tạo đề ngẫu nhiên dành cho tài khoản PRO. Vui lòng nhập Mã PRO bên trên hoặc xem hướng dẫn qua Zalo.", false);
       setTimeout(() => {
         el.inputAccessCode.focus();
       }, 300);
     }
 
-    /** Vẽ giao diện Phòng Luyện Đề V-ACT theo mô hình Freemium: Đề 01 Miễn phí, Đề 02-10 & Đề ngẫu nhiên VIP */
+    /** Vẽ giao diện Phòng Luyện Đề V-ACT theo mô hình Freemium: Đề 01 Miễn phí, Đề 02-10 & Đề ngẫu nhiên PRO */
     function renderVactRoom() {
       const bank = window.VACT_BANK;
       if (!bank) return;
@@ -4483,7 +4483,7 @@
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
       } else if (isPro) {
-        el.navVactBadge.textContent = "VIP";
+        el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
         el.vactGuestCard.classList.add("hidden");
@@ -4505,7 +4505,7 @@
       const packInfo = stats.packs > 0 ? ` — ${stats.packs} bộ gốc` : "";
       el.bankStatsText.textContent = `Kho đề hiện có: ${stats.total} câu chuẩn hóa${packInfo} (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
 
-      // 3. Khối & Nút Tạo đề ngẫu nhiên từ Kho đề (chỉ mở cho VIP)
+      // 3. Khối & Nút Tạo đề ngẫu nhiên từ Kho đề (chỉ mở cho PRO)
       const randomCard = document.getElementById("vact-random-card");
       if (isPro) {
         if (randomCard) {
@@ -4518,12 +4518,12 @@
         if (randomCard) {
           randomCard.className = "bg-brand-950/90 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7 opacity-90 hover:opacity-100 transition";
         }
-        el.btnRandomVactLabel.textContent = "🔒 VIP • Mở khóa Tạo đề ngẫu nhiên";
+        el.btnRandomVactLabel.textContent = "🔒 PRO • Mở khóa Tạo đề ngẫu nhiên";
         el.btnStartRandomVact.className =
           "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
       }
 
-      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02-04 VIP; Đề 05-10 tạm khóa Đang cập nhật... cho tới khi nạp bộ gốc mới)
+      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02-04 PRO; Đề 05-10 tạm khóa Đang cập nhật... cho tới khi nạp bộ gốc mới)
       el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam, idx) => {
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
@@ -4554,7 +4554,7 @@
               <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span>VIP</span>
+              <span>PRO</span>
             </span>
           `;
         } else {
@@ -4578,7 +4578,7 @@
         const btnInner = isComingSoon
           ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
           : locked
-          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
+          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
         return `
@@ -4675,7 +4675,7 @@
           } else {
             el.vactRandomSectionCard.className =
               "bg-brand-950/90 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6 opacity-90 hover:opacity-100 transition";
-            el.btnRandomSectionLabel.textContent = `🔒 VIP • Mở khóa Tạo đề ${secCfg.count} câu`;
+            el.btnRandomSectionLabel.textContent = `🔒 PRO • Mở khóa Tạo đề ${secCfg.count} câu`;
             el.btnStartRandomSection.className =
               "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
           }
@@ -4719,7 +4719,7 @@
                     <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
-                    <span>VIP</span>
+                    <span>PRO</span>
                   </span>
                 `;
               } else {
@@ -4743,7 +4743,7 @@
               const btnInner = isComingSoon
                 ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
                 : locked
-                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
+                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
                 : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
               return `
@@ -4953,7 +4953,7 @@
       });
     }
 
-    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-04 VIP, Đề 05-10 Đang cập nhật */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-04 PRO, Đề 05-10 Đang cập nhật */
     function startFixedVactExam(examId) {
       const bank = window.VACT_BANK;
       if (!bank || !Array.isArray(bank.FIXED_EXAMS)) return;
@@ -4987,7 +4987,7 @@
       });
     }
 
-    /** Bắt đầu Đề ngẫu nhiên Full 120 câu (VIP) — mở Modal chọn chế độ */
+    /** Bắt đầu Đề ngẫu nhiên Full 120 câu (PRO) — mở Modal chọn chế độ */
     function startRandomVactExam() {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
@@ -5008,7 +5008,7 @@
       });
     }
 
-    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-04 VIP, Đề 05-10 Đang cập nhật) */
+    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-04 PRO, Đề 05-10 Đang cập nhật) */
     function startSectionVactExam(sectionKey, sectionExamId) {
       const bank = window.VACT_BANK;
       if (!bank || typeof bank.buildSectionExams !== "function") return;
@@ -5040,7 +5040,7 @@
       });
     }
 
-    /** Bắt đầu Đề Ngẫu Nhiên 30 câu theo môn (VIP) — mở Modal chọn chế độ */
+    /** Bắt đầu Đề Ngẫu Nhiên 30 câu theo môn (PRO) — mở Modal chọn chế độ */
     function startRandomSectionVactExam(sectionKey) {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
@@ -6684,7 +6684,7 @@
       el.btnSaveAvatar.addEventListener("click", handleSaveAvatar);
     }
 
-    // Sự kiện Modal Quản trị Mã VIP (Admin)
+    // Sự kiện Modal Quản trị Mã PRO (Admin)
     el.btnOpenAdmin.addEventListener("click", openAdminModal);
     el.btnCloseAdminX.addEventListener("click", closeAdminModal);
     el.adminModal.addEventListener("click", (e) => {
@@ -6704,7 +6704,7 @@
         const allText = state.adminLatestCodes.map((c) => c.code).join("\n");
         await copyPlainText(allText);
         el.btnAdminCopyAll.textContent = "✓ Đã sao chép tất cả";
-        showCopyToast(`Đã sao chép ${state.adminLatestCodes.length} mã VIP!`);
+        showCopyToast(`Đã sao chép ${state.adminLatestCodes.length} mã PRO!`);
         setTimeout(() => {
           el.btnAdminCopyAll.textContent = "Sao chép tất cả";
         }, 1800);

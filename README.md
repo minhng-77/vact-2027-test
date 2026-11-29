@@ -9,7 +9,7 @@ Website ôn luyện và thi thử mô phỏng kỳ thi Đánh giá năng lực (
 - **Test nhanh 15 phút (Miễn phí):** Bài kiểm tra chẩn đoán 15 câu gồm Toán học, Logic & Phân tích số liệu, và Tiếng Anh, kèm kết quả và lời giải chi tiết.
 - **Phòng luyện đề 120 câu:** Gồm 10 đề chuẩn cố định (120 câu / 150 phút) và chế độ tạo đề ngẫu nhiên từ kho câu hỏi Multi-Pack, hỗ trợ chế độ tập trung làm bài (Focus Mode) và lưu lịch sử làm bài.
 - **Tra cứu & Quy đổi điểm:** Hỗ trợ quy đổi điểm, xem vị trí bách phân vị và tra cứu thông tin xét tuyển của 112 trường ĐH/CĐ tham chiếu theo Công văn 1540/ĐHQG-ĐT (2026).
-- **Tài khoản & Kích hoạt VIP:** Đăng ký/đăng nhập tài khoản, kích hoạt quyền VIP bằng mã dùng một lần và bảng quản trị tạo/theo dõi mã.
+- **Tài khoản & Kích hoạt PRO:** Đăng ký/đăng nhập tài khoản, kích hoạt quyền PRO bằng mã dùng một lần và bảng quản trị tạo/theo dõi mã.
 
 ## Công nghệ sử dụng
 

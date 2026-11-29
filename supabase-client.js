@@ -2,7 +2,7 @@
  * =============================================================================
  * SUPABASE CLIENT MODULE (supabase-client.js)
  * =============================================================================
- * Đóng gói toàn bộ xác thực người dùng, hồ sơ, kích hoạt mã VIP dùng 1 lần,
+ * Đóng gói toàn bộ xác thực người dùng, hồ sơ, kích hoạt mã PRO dùng 1 lần,
  * lưu lịch sử làm bài và bảng quản trị tạo mã (Admin) qua Supabase.
  * An toàn khi mất mạng hoặc SDK chưa tải: Tab 1 & Tab 3 vẫn hoạt động bình thường.
  * =============================================================================
@@ -68,7 +68,7 @@
       return "Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.";
     }
     if (lower.includes("already used") || lower.includes("đã được sử dụng")) {
-      return "Mã VIP này đã được sử dụng cho một tài khoản khác.";
+      return "Mã PRO này đã được sử dụng cho một tài khoản khác.";
     }
     if (lower.includes("not found") || lower.includes("invalid code") || lower.includes("không tồn tại") || lower.includes("không hợp lệ")) {
       return "Mã kích hoạt không hợp lệ hoặc không tồn tại.";
@@ -290,14 +290,14 @@
     return lastRes;
   }
 
-  /** Kích hoạt mã VIP dùng 1 lần gắn vào tài khoản đang đăng nhập */
+  /** Kích hoạt mã PRO dùng 1 lần gắn vào tài khoản đang đăng nhập */
   async function redeemCode(rawCode) {
     const sb = getClient();
     if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
 
     const code = String(rawCode || "").trim().toUpperCase();
     if (!code) {
-      return { ok: false, error: "Vui lòng nhập mã kích hoạt VIP." };
+      return { ok: false, error: "Vui lòng nhập mã kích hoạt PRO." };
     }
 
     try {
@@ -327,7 +327,7 @@
         }
         return {
           ok: true,
-          message: payload.message || "Kích hoạt tài khoản VIP thành công!",
+          message: payload.message || "Kích hoạt tài khoản PRO thành công!",
           data: payload
         };
       }
@@ -335,7 +335,7 @@
         return { ok: false, error: "Mã kích hoạt không hợp lệ hoặc đã được sử dụng." };
       }
 
-      return { ok: true, message: "Kích hoạt tài khoản VIP thành công!", data: payload };
+      return { ok: true, message: "Kích hoạt tài khoản PRO thành công!", data: payload };
     } catch (err) {
       return { ok: false, error: translateError(err) };
     }
@@ -399,7 +399,7 @@
     }
   }
 
-  /** Admin: Tạo hàng loạt mã VIP ngẫu nhiên qua RPC admin_generate_codes */
+  /** Admin: Tạo hàng loạt mã PRO ngẫu nhiên qua RPC admin_generate_codes */
   async function adminGenerateCodes(count, note = "") {
     const sb = getClient();
     if (!sb) return { ok: false, codes: [], error: "Không thể kết nối máy chủ." };
@@ -418,7 +418,7 @@
       }
 
       if (data && typeof data === "object" && !Array.isArray(data) && data.success === false) {
-        return { ok: false, codes: [], error: data.message || "Không thể tạo mã VIP." };
+        return { ok: false, codes: [], error: data.message || "Không thể tạo mã PRO." };
       }
 
       const rawList = Array.isArray(data)
@@ -444,7 +444,7 @@
     }
   }
 
-  /** Admin: Lấy danh sách toàn bộ mã VIP đã tạo qua RPC admin_list_codes */
+  /** Admin: Lấy danh sách toàn bộ mã PRO đã tạo qua RPC admin_list_codes */
   async function adminListCodes() {
     const sb = getClient();
     if (!sb) return { ok: false, items: [], error: "Không thể kết nối máy chủ." };
