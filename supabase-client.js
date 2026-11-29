@@ -218,7 +218,9 @@
         target_score: data && data.target_score != null ? Number(data.target_score) : null,
         is_pro: Boolean(data && data.is_pro),
         is_admin: Boolean(data && data.is_admin),
-        pro_activated_at: (data && data.pro_activated_at) || null
+        pro_activated_at: (data && data.pro_activated_at) || null,
+        _error: error ? error.message : null,
+        _missingRow: !error && !data
       };
     } catch (err) {
       console.warn("Lỗi getProfile:", err);

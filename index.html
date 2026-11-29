@@ -1732,7 +1732,7 @@
 
   <!-- Supabase JS SDK v2 + Wrapper -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js?v=20260703-sb2"></script>
+  <script src="./supabase-client.js?v=20260703-sb3"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT -->
@@ -2542,6 +2542,7 @@
 
     // --- Modal Hồ sơ & Lịch sử làm bài ---
     async function openProfileModal() {
+      await syncAuthAndProfile();
       if (!state.user || !state.profile) {
         openAuthModal("login");
         return;
@@ -2549,7 +2550,16 @@
       el.profileEmailDisplay.textContent = state.profile.email || "";
       el.profileInputName.value = state.profile.full_name || "";
       el.profileInputTarget.value = state.profile.target_score != null ? String(state.profile.target_score) : "";
-      el.profileFeedback.textContent = "";
+
+      if (state.profile._error) {
+        el.profileFeedback.textContent = "Lỗi đọc bảng profiles: " + state.profile._error;
+        el.profileFeedback.className = "text-xs font-semibold text-rose-600";
+      } else if (state.profile._missingRow) {
+        el.profileFeedback.textContent = "Chưa có dòng hồ sơ trong bảng public.profiles cho tài khoản này.";
+        el.profileFeedback.className = "text-xs font-semibold text-amber-700";
+      } else {
+        el.profileFeedback.textContent = "";
+      }
 
       if (state.profile.is_pro) {
         el.profilePlanBadge.textContent = "PRO • VIP Vĩnh viễn";
@@ -4448,8 +4458,13 @@
       if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
         syncAuthAndProfile();
         window.VACT_SUPABASE.onAuthStateChange((event) => {
-          if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
-            syncAuthAndProfile();
+          if (
+            event === "SIGNED_IN" ||
+            event === "SIGNED_OUT" ||
+            event === "USER_UPDATED" ||
+            event === "TOKEN_REFRESHED"
+          ) {
+            setTimeout(() => syncAuthAndProfile(), 0);
           }
         });
       }
