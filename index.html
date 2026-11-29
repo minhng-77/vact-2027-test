@@ -204,6 +204,19 @@
               </button>
 
               <button
+                id="btn-open-settings"
+                type="button"
+                title="Cài đặt"
+                aria-label="Cài đặt"
+                class="inline-flex items-center justify-center w-9 h-9 min-h-[36px] rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-brand-900 transition cursor-pointer shrink-0"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+
+              <button
                 id="btn-open-admin"
                 type="button"
                 class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300/90 text-amber-800 text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap"
@@ -2513,6 +2526,59 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         MODAL CÀI ĐẶT (ĐANG CẬP NHẬT...)
+         ========================================================= -->
+    <div
+      id="settings-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-modal-title"
+    >
+      <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6 text-center space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-900 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </span>
+            <h3 id="settings-modal-title" class="text-base font-bold text-slate-900">Cài đặt</h3>
+          </div>
+          <button
+            id="btn-close-settings-x"
+            type="button"
+            aria-label="Đóng cài đặt"
+            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="py-4 space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="text-sm font-bold text-slate-900">Đang cập nhật...</div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Các tùy chọn cài đặt giao diện, thông báo và tùy biến phòng thi VACTLab đang được hoàn thiện và sẽ sớm ra mắt.
+          </p>
+        </div>
+
+        <button
+          id="btn-close-settings"
+          type="button"
+          class="w-full py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+
     <!-- Floating Copy Notification Toast -->
     <div
       id="copy-toast"
@@ -2842,6 +2908,10 @@
       authLoggedIn: document.getElementById("auth-logged-in"),
       btnOpenAuth: document.getElementById("btn-open-auth"),
       btnOpenProfile: document.getElementById("btn-open-profile"),
+      btnOpenSettings: document.getElementById("btn-open-settings"),
+      settingsModal: document.getElementById("settings-modal"),
+      btnCloseSettingsX: document.getElementById("btn-close-settings-x"),
+      btnCloseSettings: document.getElementById("btn-close-settings"),
       headerUserAvatar: document.getElementById("header-user-avatar"),
       headerUserName: document.getElementById("header-user-name"),
       headerPlanBadge: document.getElementById("header-plan-badge"),
@@ -4437,16 +4507,26 @@
           "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
       }
 
-      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02 -> 10 khóa VIP khi chưa is_pro)
+      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02-04 VIP; Đề 05-10 tạm khóa Đang cập nhật... cho tới khi nạp bộ gốc mới)
       el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam, idx) => {
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
-        const isFreeExam = idx === 0;
-        const locked = !isFreeExam && !isPro;
         const isOriginal = Boolean(exam.isOriginalPack);
+        const isComingSoon = !isOriginal;
+        const isFreeExam = idx === 0 && !isComingSoon;
+        const locked = !isComingSoon && !isFreeExam && !isPro;
 
         let rightBadgesHtml = "";
-        if (isFreeExam) {
+        if (isComingSoon) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold">
+              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Đang cập nhật...</span>
+            </span>
+          `;
+        } else if (isFreeExam) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
               Miễn phí
@@ -4462,24 +4542,26 @@
             </span>
           `;
         } else {
-          const typeBadgeLabel = isOriginal ? "Bộ gốc chuẩn" : "Tổ hợp chuẩn ma trận";
-          const typeBadgeClass = isOriginal
-            ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
-            : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium";
-          rightBadgesHtml = `<span class="${typeBadgeClass}">${escapeHtml(typeBadgeLabel)}</span>`;
+          rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
         }
 
-        const cardClass = locked
+        const cardClass = isComingSoon
+          ? "bg-slate-50/70 rounded-2xl border border-slate-200/80 opacity-70 shadow-sm p-5 flex flex-col justify-between gap-4"
+          : locked
           ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : isFreeExam
           ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
-        const btnClass = locked
+        const btnClass = isComingSoon
+          ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-semibold text-xs sm:text-sm cursor-not-allowed"
+          : locked
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
-        const btnInner = locked
+        const btnInner = isComingSoon
+          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
+          : locked
           ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
@@ -4487,14 +4569,14 @@
           <article class="${cardClass}">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-md ${isComingSoon ? "bg-slate-100 border border-slate-200 text-slate-500" : isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
                 ${rightBadgesHtml}
               </div>
-              <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
+              <h3 class="font-bold text-base ${isComingSoon ? "text-slate-500" : locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
                 ${escapeHtml(exam.title)}
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
-                ${escapeHtml(exam.description)}
+                ${isComingSoon ? "Bộ đề chuẩn mới đang được biên soạn và kiểm định, sẽ tự động mở khóa ngay khi cập nhật." : escapeHtml(exam.description)}
               </p>
 
               <!-- Official V-ACT Spec Pills -->
@@ -4507,13 +4589,13 @@
                 </span>
               </div>
               ${
-                isDemoSubset
+                !isComingSoon && isDemoSubset
                   ? `<p class="text-[11px] text-amber-700 font-medium mt-2.5">Chế độ kho mẫu hiện nạp: ${availableCount} câu để test luồng thi.</p>`
                   : ""
               }
             </div>
 
-            <button type="button" data-examid="${escapeHtml(exam.id)}" class="${btnClass}">
+            <button type="button" data-examid="${escapeHtml(exam.id)}" ${isComingSoon ? "disabled" : ""} class="${btnClass}">
               ${btnInner}
             </button>
           </article>
@@ -4585,11 +4667,21 @@
           const sectionExams = bank.buildSectionExams(activeKey);
           el.vactSectionExamsGrid.innerHTML = sectionExams
             .map((sExam) => {
-              const isFreeExam = Boolean(sExam.isFree);
-              const locked = !isFreeExam && !isPro;
+              const isComingSoon = !sExam.isOriginalPack;
+              const isFreeExam = Boolean(sExam.isFree) && !isComingSoon;
+              const locked = !isComingSoon && !isFreeExam && !isPro;
 
               let rightBadgesHtml = "";
-              if (isFreeExam) {
+              if (isComingSoon) {
+                rightBadgesHtml = `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Đang cập nhật...</span>
+                  </span>
+                `;
+              } else if (isFreeExam) {
                 rightBadgesHtml = `
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
                     Miễn phí
@@ -4605,24 +4697,26 @@
                   </span>
                 `;
               } else {
-                const label = sExam.isOriginalPack ? "Bộ gốc chuẩn" : "Tổ hợp ma trận";
-                const cls = sExam.isOriginalPack
-                  ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
-                  : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium";
-                rightBadgesHtml = `<span class="${cls}">${label}</span>`;
+                rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
               }
 
-              const cardClass = locked
+              const cardClass = isComingSoon
+                ? "bg-slate-50/70 rounded-2xl border border-slate-200/80 opacity-70 shadow-sm p-5 flex flex-col justify-between gap-4"
+                : locked
                 ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
                 : isFreeExam
                 ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
                 : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
-              const btnClass = locked
+              const btnClass = isComingSoon
+                ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-semibold text-xs sm:text-sm cursor-not-allowed"
+                : locked
                 ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
                 : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
-              const btnInner = locked
+              const btnInner = isComingSoon
+                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
+                : locked
                 ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
                 : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
@@ -4630,14 +4724,14 @@
                 <article class="${cardClass}">
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
+                      <span class="px-2.5 py-0.5 rounded-md ${isComingSoon ? "bg-slate-100 border border-slate-200 text-slate-500" : isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
                       ${rightBadgesHtml}
                     </div>
-                    <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
+                    <h3 class="font-bold text-base ${isComingSoon ? "text-slate-500" : locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
                       ${escapeHtml(sExam.title)}
                     </h3>
                     <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
-                      ${escapeHtml(sExam.description)}
+                      ${isComingSoon ? "Bộ đề chuẩn mới đang được biên soạn và kiểm định, sẽ tự động mở khóa ngay khi cập nhật." : escapeHtml(sExam.description)}
                     </p>
                     <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 tabular-nums">
                       <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 font-semibold">
@@ -4648,7 +4742,7 @@
                       </span>
                     </div>
                   </div>
-                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
+                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" ${isComingSoon ? "disabled" : ""} class="${btnClass}">
                     ${btnInner}
                   </button>
                 </article>
@@ -4833,10 +4927,13 @@
       });
     }
 
-    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-10 VIP, mở Modal chọn chế độ */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-04 VIP, Đề 05-10 Đang cập nhật */
     function startFixedVactExam(examId) {
       const bank = window.VACT_BANK;
       if (!bank || !Array.isArray(bank.FIXED_EXAMS)) return;
+
+      const exam = bank.FIXED_EXAMS.find((e) => e.id === examId);
+      if (!exam || !exam.isOriginalPack) return;
 
       const isFreeExam = bank.FIXED_EXAMS.length > 0 && bank.FIXED_EXAMS[0].id === examId;
 
@@ -4852,9 +4949,6 @@
         promptUnlockFocus();
         return;
       }
-
-      const exam = bank.FIXED_EXAMS.find((e) => e.id === examId);
-      if (!exam) return;
 
       const examQuestions = bank.getFixedExamQuestions(examId);
       state.lastVactLauncher = () => startFixedVactExam(examId);
@@ -4888,14 +4982,14 @@
       });
     }
 
-    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-10 VIP) — mở Modal chọn chế độ */
+    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-04 VIP, Đề 05-10 Đang cập nhật) */
     function startSectionVactExam(sectionKey, sectionExamId) {
       const bank = window.VACT_BANK;
       if (!bank || typeof bank.buildSectionExams !== "function") return;
 
       const list = bank.buildSectionExams(sectionKey);
       const sExam = list.find((item) => item.id === sectionExamId);
-      if (!sExam) return;
+      if (!sExam || !sExam.isOriginalPack) return;
 
       if (sExam.isFree) {
         if (!state.user) {
@@ -5982,6 +6076,7 @@
         closeAuthModal();
         closeProfileModal();
         closeAdminModal();
+        if (el.settingsModal) el.settingsModal.classList.add("hidden");
         if (state.isPaletteExpandedMobile) {
           state.isPaletteExpandedMobile = false;
           syncPaletteMobileState();
@@ -6476,6 +6571,14 @@
 
     // Sự kiện Modal Hồ sơ & Lịch sử làm bài
     el.btnOpenProfile.addEventListener("click", openProfileModal);
+    if (el.btnOpenSettings && el.settingsModal) {
+      el.btnOpenSettings.addEventListener("click", () => el.settingsModal.classList.remove("hidden"));
+      if (el.btnCloseSettingsX) el.btnCloseSettingsX.addEventListener("click", () => el.settingsModal.classList.add("hidden"));
+      if (el.btnCloseSettings) el.btnCloseSettings.addEventListener("click", () => el.settingsModal.classList.add("hidden"));
+      el.settingsModal.addEventListener("click", (e) => {
+        if (e.target === el.settingsModal) el.settingsModal.classList.add("hidden");
+      });
+    }
     el.btnCloseProfileX.addEventListener("click", closeProfileModal);
     el.profileModal.addEventListener("click", (e) => {
       if (e.target === el.profileModal) closeProfileModal();
