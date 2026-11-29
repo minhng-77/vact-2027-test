@@ -296,7 +296,7 @@
     scientific_reasoning: "Suy luận khoa học"
   };
 
-  /** Chuẩn hóa câu hỏi từ VACT_QUESTION_BANK_V2 (hỗ trợ passage & HTML trong prompt/options/explanation) */
+  /** Chuẩn hóa câu hỏi từ kho V2 / Multi-Pack (hỗ trợ passage & HTML trong prompt/options/explanation) */
   function normalizeV2Question(q, idx) {
     return {
       id: q.id,
@@ -304,13 +304,14 @@
       unitId: q.unitId || null,
       slot: q.slot || null,
       section: q.section,
+      subsection: q.subsection || null,
       subSection: SUBSECTION_LABELS[q.subsection] || q.subSection || "",
       topic: q.topic || "",
       difficulty: q.difficulty || 1,
       passage: q.passage || null,
       text: q.prompt,
       prompt: q.prompt,
-      options: q.options,
+      options: Array.isArray(q.options) ? q.options.slice() : [],
       correct: q.answer,
       answer: q.answer,
       explanation: q.explanation,
@@ -322,61 +323,244 @@
     return global.VACT_QUESTION_BANK_V2 || null;
   }
 
-  /**
-   * Danh sách các Đề mẫu cố định (hiển thị chuẩn 120 câu / 150 phút)
-   * Đề 01 sử dụng trọn bộ 120 câu đã kiểm định từ VACT_QUESTION_BANK_V2.UNITS.
-   * Sau này có thể nạp thêm UNITS cho Đề 02, Đề 03 theo đúng chuẩn SLOT_BLUEPRINT.
-   */
-  const FIXED_EXAMS = [
-    {
-      id: "vact-2027-de-01",
-      code: "ĐỀ SỐ 01",
-      title: "Đề Minh Họa Chuẩn Cấu Trúc V-ACT 2027",
-      description:
-        "Trọn bộ 120 câu đã kiểm định bám sát ma trận ĐHQG-HCM: 60 câu Ngôn ngữ (Việt - Anh), 30 câu Toán học và 30 câu Tư duy khoa học.",
-      officialQuestions: 120,
-      officialMinutes: 150,
-      durationSeconds: 150 * 60,
-      difficulty: "Tiêu chuẩn",
-      badge: "Đủ 120 câu chuẩn",
-      useV2Full: true,
-      questionIds: null
-    },
-    {
-      id: "vact-2027-de-02",
-      code: "ĐỀ SỐ 02",
-      title: "Đề Luyện Phản Xạ Tốc Độ Cao — Đợt 1",
-      description:
-        "Tăng cường các dạng câu đọc hiểu nhanh, xác suất tổ hợp và bẫy phân tích bảng biểu nhiều cột.",
-      officialQuestions: 120,
-      officialMinutes: 150,
-      durationSeconds: 150 * 60,
-      difficulty: "Khá - Giỏi",
-      badge: "Tối ưu tốc độ",
-      questionIds: [
-        "LANG-002", "LANG-005", "LANG-001", "LANG-006", "LANG-003", "LANG-007",
-        "MATH-003", "MATH-001", "MATH-004",
-        "SCI-003", "SCI-001", "SCI-004"
-      ]
-    },
-    {
-      id: "vact-2027-de-03",
-      code: "ĐỀ SỐ 03",
-      title: "Đề Thực Chiến Chống Bẫy Phòng Thi V-ACT",
-      description:
-        "Tổng hợp các câu hỏi phân loại cao ở đảo ngữ Tiếng Anh, lỗi diễn đạt Tiếng Việt và suy luận logic.",
-      officialQuestions: 120,
-      officialMinutes: 150,
-      durationSeconds: 150 * 60,
-      difficulty: "Vận dụng cao",
-      badge: "Sát đề thật",
-      questionIds: [
-        "LANG-003", "LANG-004", "LANG-006", "LANG-007", "LANG-005", "LANG-001",
-        "MATH-002", "MATH-004", "MATH-003",
-        "SCI-002", "SCI-004", "SCI-001"
-      ]
+  /** Làm phẳng danh sách units thành mảng câu hỏi kèm passage (không phụ thuộc ngoài) */
+  function flattenUnitsSafe(units) {
+    const v2 = getV2Bank();
+    if (v2 && typeof v2.flattenExamUnits === "function") {
+      return v2.flattenExamUnits(units);
     }
-  ];
+    const result = [];
+    let runningIndex = 1;
+    for (const unit of units) {
+      if (!unit || !Array.isArray(unit.questions)) continue;
+      for (const q of unit.questions) {
+        result.push({
+          id: q.id,
+          number: runningIndex++,
+          unitId: unit.unitId,
+          slot: unit.slot,
+          section: unit.section,
+          subsection: unit.subsection,
+          topic: unit.topic,
+          difficulty: q.difficulty,
+          passage: unit.passage || null,
+          prompt: q.prompt,
+          options: Array.isArray(q.options) ? q.options.slice() : [],
+          answer: q.answer,
+          explanation: q.explanation
+        });
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Tự động gom toàn bộ các gói đề (Multi-Pack Registry):
+   * - Pack 01: từ window.VACT_QUESTION_BANK_V2.UNITS
+   * - Pack 02, 03, ...: từ window.VACT_QUESTION_PACKS (chỉ cần nhúng thêm <script> là tự nhận)
+   */
+  function collectPacks() {
+    const packs = [];
+    const seenIds = new Set();
+
+    const v2 = getV2Bank();
+    if (v2 && Array.isArray(v2.UNITS) && v2.UNITS.length > 0) {
+      const pack1Id = (v2.meta && v2.meta.packId) || "pack-01";
+      seenIds.add(pack1Id);
+      packs.push({
+        packId: pack1Id,
+        packIndex: 0,
+        meta: v2.meta || { name: "V-ACT 2027 — Bộ gốc 01" },
+        units: v2.UNITS
+      });
+    }
+
+    const extraPacks = Array.isArray(global.VACT_QUESTION_PACKS) ? global.VACT_QUESTION_PACKS : [];
+    for (const pack of extraPacks) {
+      if (!pack || !Array.isArray(pack.UNITS) || pack.UNITS.length === 0) continue;
+      const pid = pack.packId || `pack-${String(packs.length + 1).padStart(2, "0")}`;
+      if (seenIds.has(pid)) continue;
+      seenIds.add(pid);
+      packs.push({
+        packId: pid,
+        packIndex: packs.length,
+        meta: pack.meta || { name: `V-ACT 2027 — ${pid}` },
+        units: pack.UNITS
+      });
+    }
+
+    return packs;
+  }
+
+  /** Xây dựng bản đồ khe kiến thức (68 khe chuẩn theo SLOT_BLUEPRINT) từ toàn bộ gói đề */
+  function buildMultiPackRegistry() {
+    const v2 = getV2Bank();
+    const packs = collectPacks();
+    const blueprint =
+      v2 && Array.isArray(v2.SLOT_BLUEPRINT) && v2.SLOT_BLUEPRINT.length > 0
+        ? v2.SLOT_BLUEPRINT
+        : [];
+
+    const allUnits = [];
+    const unitsBySlot = new Map();
+
+    for (const pack of packs) {
+      for (const unit of pack.units) {
+        allUnits.push(unit);
+        if (!unitsBySlot.has(unit.slot)) {
+          unitsBySlot.set(unit.slot, []);
+        }
+        unitsBySlot.get(unit.slot).push(unit);
+      }
+    }
+
+    return {
+      packs,
+      blueprint,
+      allUnits,
+      unitsBySlot
+    };
+  }
+
+  /**
+   * Hàm băm xác định 32-bit (Murmur3-style avalanche) theo (examIndex, slotIndex)
+   * Đảm bảo F5 không đổi đề, phân bổ đều các gói và tối thiểu hóa trùng lặp giữa các đề liên tiếp.
+   */
+  function deterministicHash(examIndex, slotIndex) {
+    let h = Math.imul(examIndex + 1, 0x9e3779b1) ^ Math.imul(slotIndex + 1, 0x85ebca6b);
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x27d4eb2d);
+    h ^= h >>> 15;
+    h = Math.imul(h, 0x165667b1);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  /**
+   * Tạo tự động danh sách Đề mẫu cố định (mặc định 10 đề: Đề chuẩn 01 → Đề chuẩn 10):
+   * - Đề 1..N (N = số gói gốc): lấy trọn bộ 120 câu nguyên bản của gói tương ứng (0% trùng lặp nhau).
+   * - Đề N+1..10: ghép xác định theo 68 khe từ kho tổng hợp, cân bằng giữa các gói và giảm trùng lặp liên tiếp.
+   */
+  function buildFixedExams(totalExams = 10) {
+    const registry = buildMultiPackRegistry();
+    const { packs, blueprint, unitsBySlot } = registry;
+    const packCount = packs.length;
+
+    // Fallback nếu chưa nạp gói V2 nào
+    if (packCount === 0 || blueprint.length === 0) {
+      return [
+        {
+          id: "vact-2027-de-01",
+          code: "ĐỀ SỐ 01",
+          title: "Đề chuẩn V-ACT 2027 — Đề số 01",
+          description: "Đề mẫu dự phòng khi chưa nạp kho câu hỏi chuẩn hóa.",
+          officialQuestions: 120,
+          officialMinutes: 150,
+          durationSeconds: 150 * 60,
+          isOriginalPack: false,
+          badge: "Kho mẫu",
+          badgeType: "composite",
+          units: null,
+          questionIds: QUESTIONS.map((q) => q.id)
+        }
+      ];
+    }
+
+    const exams = [];
+    let prevSlotChoices = null;
+
+    for (let examIndex = 0; examIndex < totalExams; examIndex += 1) {
+      const examNum = examIndex + 1;
+      const padded = String(examNum).padStart(2, "0");
+      const id = `vact-2027-de-${padded}`;
+      const code = `ĐỀ SỐ ${padded}`;
+      const title = `Đề chuẩn V-ACT 2027 — Đề số ${padded}`;
+
+      const pickedUnits = [];
+      const currentSlotChoices = [];
+
+      if (examIndex < packCount) {
+        // Đề độc lập: lấy trọn bộ 120 câu nguyên bản của gói gốc tương ứng theo đúng thứ tự 68 khe
+        const sourcePack = packs[examIndex];
+        const packSlotMap = new Map();
+        for (const u of sourcePack.units) {
+          if (!packSlotMap.has(u.slot)) packSlotMap.set(u.slot, u);
+        }
+
+        for (let slotIndex = 0; slotIndex < blueprint.length; slotIndex += 1) {
+          const bp = blueprint[slotIndex];
+          const unit = packSlotMap.get(bp.slot) || (unitsBySlot.get(bp.slot) || [])[0];
+          if (unit) {
+            pickedUnits.push(unit);
+            currentSlotChoices.push(examIndex);
+          }
+        }
+
+        exams.push({
+          id,
+          code,
+          title,
+          description: `Trọn bộ 120 câu nguyên bản từ Bộ gốc ${padded} đã kiểm định chuẩn ĐHQG-HCM: 60 Ngôn ngữ, 30 Toán học, 30 Tư duy khoa học.`,
+          officialQuestions: 120,
+          officialMinutes: 150,
+          durationSeconds: 150 * 60,
+          isOriginalPack: true,
+          sourcePackId: sourcePack.packId,
+          badge: "Bộ gốc chuẩn",
+          badgeType: "original",
+          units: pickedUnits
+        });
+      } else {
+        // Đề tổ hợp xác định theo ma trận 68 khe, cân bằng gói và tối thiểu hóa trùng lặp với đề liền trước
+        const compositeRank = examIndex - packCount;
+        for (let slotIndex = 0; slotIndex < blueprint.length; slotIndex += 1) {
+          const bp = blueprint[slotIndex];
+          const candidates = unitsBySlot.get(bp.slot) || [];
+          if (candidates.length === 0) continue;
+
+          let choiceIdx = 0;
+          if (candidates.length > 1) {
+            const hashVal = deterministicHash(examIndex, slotIndex);
+            choiceIdx = hashVal % candidates.length;
+
+            // Khi có >= 3 gói gốc, nếu trùng đúng gói của đề liền trước ở khe này thì dịch vòng xác định sang gói khác
+            if (
+              candidates.length >= 3 &&
+              prevSlotChoices &&
+              prevSlotChoices[slotIndex] === choiceIdx
+            ) {
+              choiceIdx = (choiceIdx + 1 + (compositeRank % (candidates.length - 1))) % candidates.length;
+            }
+          }
+
+          pickedUnits.push(candidates[choiceIdx]);
+          currentSlotChoices.push(choiceIdx);
+        }
+
+        exams.push({
+          id,
+          code,
+          title,
+          description: `Đề tổ hợp chuẩn ma trận 68 khe (120 câu) chọn lọc cân bằng từ ${packCount} bộ gốc, giữ nguyên ngữ liệu câu chùm và bảng số liệu.`,
+          officialQuestions: 120,
+          officialMinutes: 150,
+          durationSeconds: 150 * 60,
+          isOriginalPack: false,
+          sourcePackId: null,
+          badge: "Đề tổ hợp chuẩn ma trận",
+          badgeType: "composite",
+          units: pickedUnits
+        });
+      }
+
+      prevSlotChoices = currentSlotChoices;
+    }
+
+    return exams;
+  }
+
+  // Khởi tạo sẵn 10 Đề mẫu cố định (Đề chuẩn 01 → Đề chuẩn 10)
+  const FIXED_EXAMS = buildFixedExams(10);
 
   /** Xáo trộn mảng theo thuật toán Fisher-Yates (không làm thay đổi mảng gốc) */
   function shuffleArray(list) {
@@ -395,10 +579,8 @@
     const exam = FIXED_EXAMS.find((e) => e.id === examId);
     if (!exam) return [];
 
-    // Đề chuẩn V2 (trọn bộ 120 câu từ VACT_QUESTION_BANK_V2.UNITS)
-    const v2 = getV2Bank();
-    if (exam.useV2Full && v2 && typeof v2.flattenExamUnits === "function") {
-      return v2.flattenExamUnits(v2.UNITS).map((q, idx) => normalizeV2Question(q, idx));
+    if (Array.isArray(exam.units) && exam.units.length > 0) {
+      return flattenUnitsSafe(exam.units).map((q, idx) => normalizeV2Question(q, idx));
     }
 
     if (Array.isArray(exam.questionIds) && exam.questionIds.length > 0) {
@@ -409,7 +591,6 @@
         .map((q, idx) => ({ ...q, number: idx + 1 }));
     }
 
-    // Fallback: sắp xếp đúng thứ tự 3 phần từ kho mẫu
     const ordered = [
       ...QUESTIONS.filter((q) => q.section === "language"),
       ...QUESTIONS.filter((q) => q.section === "math"),
@@ -419,15 +600,20 @@
   }
 
   /**
-   * Tự động bốc đề ngẫu nhiên từ Kho đề theo chuẩn từng khe kiến thức (SLOT_BLUEPRINT)
-   * bằng VACT_QUESTION_BANK_V2.buildBalancedExam() — giữ nguyên ngữ liệu câu chùm.
+   * Tự động bốc đề ngẫu nhiên từ toàn bộ bể Multi-Pack theo chuẩn 68 khe kiến thức (SLOT_BLUEPRINT).
+   * Mỗi khe bốc ngẫu nhiên đúng 1 unit từ tất cả các gói hiện có (giữ nguyên ngữ liệu câu chùm).
    */
   function generateRandomExam(targetCount = 120) {
-    const v2 = getV2Bank();
-    if (v2 && typeof v2.buildBalancedExam === "function") {
-      const built = v2.buildBalancedExam();
-      const list = Array.isArray(built) ? built : (built && built.questions) || [];
-      return list.map((q, idx) => normalizeV2Question(q, idx));
+    const registry = buildMultiPackRegistry();
+    if (registry.blueprint.length > 0 && registry.allUnits.length > 0) {
+      const pickedUnits = [];
+      for (const bp of registry.blueprint) {
+        const candidates = registry.unitsBySlot.get(bp.slot) || [];
+        if (candidates.length === 0) continue;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        pickedUnits.push(chosen);
+      }
+      return flattenUnitsSafe(pickedUnits).map((q, idx) => normalizeV2Question(q, idx));
     }
 
     // Fallback nếu không nạp tệp V2
@@ -464,18 +650,19 @@
     return combined.map((q, idx) => ({ ...q, number: idx + 1 }));
   }
 
-  /** Thống kê nhanh số lượng câu hỏi hiện có trong kho theo từng phần */
+  /** Thống kê tổng hợp số lượng câu hỏi, số bộ gốc, số units và số khe trong toàn bộ kho Multi-Pack */
   function getBankStats() {
-    const v2 = getV2Bank();
-    if (v2 && typeof v2.flattenExamUnits === "function") {
-      const flat = v2.flattenExamUnits(v2.UNITS);
+    const registry = buildMultiPackRegistry();
+    if (registry.allUnits.length > 0) {
+      const flat = flattenUnitsSafe(registry.allUnits);
       return {
         total: flat.length,
         language: flat.filter((q) => q.section === "language").length,
         math: flat.filter((q) => q.section === "math").length,
         science: flat.filter((q) => q.section === "science").length,
-        units: Array.isArray(v2.UNITS) ? v2.UNITS.length : 0,
-        slots: Array.isArray(v2.SLOT_BLUEPRINT) ? v2.SLOT_BLUEPRINT.length : 0
+        units: registry.allUnits.length,
+        slots: registry.blueprint.length,
+        packs: registry.packs.length
       };
     }
 
@@ -488,27 +675,35 @@
       math,
       science,
       units: 0,
-      slots: 0
+      slots: 0,
+      packs: 0
     };
   }
 
-  global.VACT_BANK = {
+  const API = {
     SECTIONS,
     QUESTIONS,
     FIXED_EXAMS,
+    buildFixedExams,
     getFixedExamQuestions,
     generateRandomExam,
     getBankStats,
+    get PACKS() {
+      return buildMultiPackRegistry().packs;
+    },
     get UNITS() {
-      const v2 = getV2Bank();
-      return v2 ? v2.UNITS : [];
+      return buildMultiPackRegistry().allUnits;
     },
     get SLOT_BLUEPRINT() {
-      const v2 = getV2Bank();
-      return v2 ? v2.SLOT_BLUEPRINT : [];
+      return buildMultiPackRegistry().blueprint;
     },
     buildBalancedExam() {
       return generateRandomExam(120);
     }
   };
-})(window);
+
+  global.VACT_BANK = API;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = API;
+  }
+})(typeof window !== "undefined" ? window : globalThis);

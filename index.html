@@ -482,18 +482,18 @@
             </div>
           </div>
 
-          <!-- FIXED EXAMS LIST (ĐỀ MẪU CỐ ĐỊNH) -->
+          <!-- FIXED EXAMS LIST (10 ĐỀ MẪU CỐ ĐỊNH) -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-3.5 px-0.5">
               <div>
                 <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
-                  Danh sách Đề mẫu cố định
+                  Danh sách 10 Đề mẫu cố định (Đề chuẩn 01 → 10)
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-500">Cấu trúc tiêu chuẩn 120 câu • Thời gian làm bài 150 phút</p>
+                <p class="text-xs sm:text-sm text-slate-500">Cấu trúc tiêu chuẩn 120 câu • Thời gian làm bài 150 phút • Tự động mở rộng theo kho đề gốc</p>
               </div>
             </div>
 
-            <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -1735,10 +1735,12 @@
   <script src="./supabase-client.js?v=20260703-sb4"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
-  <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT -->
+  <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT (Pack 01) -->
   <script src="./vact-2027-question-bank-120.js?v=20260703-sb1"></script>
-  <!-- Bộ điều phối kho câu hỏi Phòng Luyện Đề V-ACT -->
-  <script src="./question-bank.js?v=20260703-sb1"></script>
+  <!-- Gói đề mở rộng Pack 02 (120 câu mới — tự động đăng ký vào window.VACT_QUESTION_PACKS) -->
+  <script src="./vact-2027-pack-02.js?v=20260703-mp1"></script>
+  <!-- Bộ điều phối kho câu hỏi Multi-Pack Phòng Luyện Đề V-ACT -->
+  <script src="./question-bank.js?v=20260703-mp1"></script>
 
   <!-- =========================================================
        APPLICATION LOGIC (VANILLA JAVASCRIPT)
@@ -2878,9 +2880,10 @@
         el.lockCardUserEmail.textContent = state.profile.email || "";
       }
 
-      // 2. Thống kê kho câu hỏi hiện có
+      // 2. Thống kê kho câu hỏi hiện có (Multi-Pack)
       const stats = bank.getBankStats();
-      el.bankStatsText.textContent = `Kho đề hiện có ${stats.total} câu (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
+      const packInfo = stats.packs > 0 ? ` — ${stats.packs} bộ gốc` : "";
+      el.bankStatsText.textContent = `Kho đề hiện có: ${stats.total} câu chuẩn hóa${packInfo} (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
 
       // 3. Nút Tạo đề ngẫu nhiên từ Kho đề
       if (isPro) {
@@ -2893,11 +2896,16 @@
           "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl bg-slate-100 hover:bg-amber-50 border border-slate-300 hover:border-amber-300 text-slate-700 hover:text-amber-800 font-display font-bold text-sm sm:text-base transition cursor-pointer shrink-0";
       }
 
-      // 4. Danh sách các Đề mẫu cố định (hiển thị chuẩn 120 câu / 150 phút)
+      // 4. Danh sách 10 Đề mẫu cố định (hiển thị chuẩn 120 câu / 150 phút)
       el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam) => {
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
         const locked = !isPro;
+        const isOriginal = Boolean(exam.isOriginalPack);
+
+        const typeBadgeClass = isOriginal
+          ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold"
+          : "px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-semibold";
 
         const btnClass = locked
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[44px] rounded-xl bg-slate-100 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-sm transition cursor-pointer"
@@ -2905,16 +2913,16 @@
 
         const btnInner = locked
           ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Nhập mã VIP để mở khóa</span>`
-          : `<span>Vào phòng thi ngay</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
+          : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
         return `
           <article class="bg-white rounded-2xl border ${locked ? "border-slate-200/80" : "border-slate-200 hover:border-brand-300"} shadow-sm p-5 flex flex-col justify-between gap-4 transition">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <span class="px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-extrabold tracking-wide">${escapeHtml(exam.code)}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(exam.badge)}</span>
+                <span class="${typeBadgeClass}">${escapeHtml(exam.badge)}</span>
               </div>
-              <h3 class="font-display font-bold text-base text-slate-900 leading-snug mb-2">
+              <h3 class="font-display font-bold text-base text-slate-900 leading-snug mb-1.5">
                 ${escapeHtml(exam.title)}
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
@@ -2928,9 +2936,6 @@
                 </span>
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
                   ${exam.officialMinutes} phút
-                </span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold">
-                  ${escapeHtml(exam.difficulty)}
                 </span>
               </div>
               ${
