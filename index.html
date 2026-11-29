@@ -1478,6 +1478,20 @@
               class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
             />
           </div>
+          <div>
+            <label for="register-password-confirm" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Xác nhận mật khẩu
+            </label>
+            <input
+              id="register-password-confirm"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Nhập lại mật khẩu để xác nhận"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
           <button
             id="btn-submit-register"
             type="submit"
@@ -2058,6 +2072,7 @@
       registerName: document.getElementById("register-name"),
       registerEmail: document.getElementById("register-email"),
       registerPassword: document.getElementById("register-password"),
+      registerPasswordConfirm: document.getElementById("register-password-confirm"),
       btnSubmitRegister: document.getElementById("btn-submit-register"),
 
       // Modal Hồ sơ & Lịch sử làm bài
@@ -2483,6 +2498,12 @@
       const sb = window.VACT_SUPABASE;
       if (!sb || !sb.isAvailable()) {
         showAuthFeedback("Không thể kết nối máy chủ tài khoản. Vui lòng kiểm tra kết nối mạng.", false);
+        return;
+      }
+
+      if (el.registerPassword.value !== el.registerPasswordConfirm.value) {
+        showAuthFeedback("Mật khẩu xác nhận không khớp. Vui lòng nhập lại cho trùng khớp.", false);
+        el.registerPasswordConfirm.focus();
         return;
       }
 
