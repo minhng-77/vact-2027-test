@@ -1724,6 +1724,47 @@
     </div>
 
     <!-- =========================================================
+         MODAL XÁC NHẬN THOÁT PHÒNG THI (CẢNH BÁO KHÔNG LƯU KẾT QUẢ)
+         ========================================================= -->
+    <div
+      id="exit-quiz-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-quiz-modal-title"
+    >
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6">
+        <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="exit-quiz-modal-title" class="text-lg font-bold text-slate-900 mb-2">
+          Thoát khỏi phòng thi?
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+          Nếu bạn thoát ngay lúc này, toàn bộ đáp án đã chọn và kết quả bài làm sẽ <strong class="text-red-600">không được lưu lại</strong>. Bạn có chắc chắn muốn thoát không?
+        </p>
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+          <button
+            id="btn-exit-quiz-confirm"
+            type="button"
+            class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            Chắc chắn thoát
+          </button>
+          <button
+            id="btn-exit-quiz-cancel"
+            type="button"
+            class="w-full sm:w-auto px-5 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            Trở lại bài thi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
          MODAL HƯỚNG DẪN NHẬN MÃ KÍCH HOẠT QUA ZALO
          ========================================================= -->
     <div
@@ -2074,6 +2115,48 @@
             </div>
           </form>
 
+          <!-- Thống kê điểm & Biểu đồ biến động (Chỉ tính Full Đề 120 câu) -->
+          <div id="profile-full120-analytics" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">Biến động điểm thi Full 120 câu</h4>
+                  <p class="text-[11px] text-slate-500">Chỉ thống kê các lượt hoàn thành đề chuẩn 120 câu</p>
+                </div>
+              </div>
+              <span id="profile-full120-delta" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums"></span>
+            </div>
+
+            <!-- 3 Key Full-120 Metrics: Điểm TB, Thời gian TB, Mức độ hiện tại -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 tabular-nums">
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Điểm trung bình</div>
+                <div id="profile-full120-avg-score" class="text-lg sm:text-xl font-bold text-brand-900 mt-0.5">—</div>
+                <div id="profile-full120-avg-sub" class="text-[11px] text-slate-500 mt-0.5">Chưa có bài 120 câu</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Thời gian trung bình</div>
+                <div id="profile-full120-avg-time" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">—</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Chuẩn phòng thi: 150p</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mức độ hiện tại</div>
+                <div id="profile-full120-level" class="text-sm sm:text-[15px] font-bold text-emerald-700 mt-1 leading-snug">—</div>
+                <div id="profile-full120-level-sub" class="text-[11px] text-slate-500 mt-0.5">Đối chiếu phổ điểm 2026</div>
+              </div>
+            </div>
+
+            <!-- Stock-Style SVG Polyline Chart -->
+            <div id="profile-full120-chart" class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3 overflow-x-auto">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
           <!-- Lịch sử làm bài -->
           <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
@@ -2082,11 +2165,12 @@
                 <span id="profile-attempts-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">0</span>
               </div>
 
-              <div class="flex items-center gap-1.5">
-                <div id="profile-attempt-filter-bar" class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px]">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div id="profile-attempt-filter-bar" class="inline-flex flex-wrap p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px]">
                   <button type="button" data-attempt-filter="all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer">Tất cả</button>
-                  <button type="button" data-attempt-filter="vact" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">120 câu</button>
-                  <button type="button" data-attempt-filter="quick" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">15p</button>
+                  <button type="button" data-attempt-filter="full120" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">120 câu</button>
+                  <button type="button" data-attempt-filter="section30" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Từng phần 30c</button>
+                  <button type="button" data-attempt-filter="quick15" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">15p</button>
                 </div>
                 <button
                   id="btn-refresh-attempts"
@@ -2660,6 +2744,13 @@
       profileStatTarget: document.getElementById("profile-stat-target"),
       profileStatTargetSub: document.getElementById("profile-stat-target-sub"),
       profileStatAccuracy: document.getElementById("profile-stat-accuracy"),
+      profileFull120Delta: document.getElementById("profile-full120-delta"),
+      profileFull120AvgScore: document.getElementById("profile-full120-avg-score"),
+      profileFull120AvgSub: document.getElementById("profile-full120-avg-sub"),
+      profileFull120AvgTime: document.getElementById("profile-full120-avg-time"),
+      profileFull120Level: document.getElementById("profile-full120-level"),
+      profileFull120LevelSub: document.getElementById("profile-full120-level-sub"),
+      profileFull120Chart: document.getElementById("profile-full120-chart"),
       formProfile: document.getElementById("form-profile"),
       profileInputName: document.getElementById("profile-input-name"),
       profileInputTarget: document.getElementById("profile-input-target"),
@@ -2670,6 +2761,11 @@
       profileAttemptFilterBar: document.getElementById("profile-attempt-filter-bar"),
       btnRefreshAttempts: document.getElementById("btn-refresh-attempts"),
       profileAttemptsList: document.getElementById("profile-attempts-list"),
+
+      // Modal Xác nhận thoát phòng thi
+      exitQuizModal: document.getElementById("exit-quiz-modal"),
+      btnExitQuizCancel: document.getElementById("btn-exit-quiz-cancel"),
+      btnExitQuizConfirm: document.getElementById("btn-exit-quiz-confirm"),
 
       // Modal Quản trị Mã VIP (Admin)
       adminModal: document.getElementById("admin-modal"),
@@ -3212,15 +3308,201 @@
       }
     }
 
+    /** Phân loại lượt nộp bài: "full120" | "section30" | "quick15" */
+    function getAttemptCategory(item) {
+      const total = Number(item && item.total_questions ? item.total_questions : 0);
+      const title = String((item && item.exam_title) || "");
+      const mode = (item && (item.mode || item.exam_mode)) || "quick";
+      if (total >= 100) return "full120";
+      if (total === 30 || mode === "section" || /Luyện Từng Phần/i.test(title)) return "section30";
+      return "quick15";
+    }
+
+    /** Đánh giá mức độ hiện tại dựa trên điểm trung bình Full 120 câu */
+    function getLevelMetaByScore(score) {
+      const data = window.VACT_LOOKUP_DATA;
+      if (data && typeof data.lookupPercentile === "function") {
+        const pct = data.lookupPercentile(score);
+        if (pct.p <= 5) return { label: "Xuất sắc • Top đầu", sub: `Top ${pct.p}% (vượt ${pct.beatPct}% thí sinh)`, color: "text-emerald-700" };
+        if (pct.p <= 15) return { label: "Rất cạnh tranh", sub: `Top ${pct.p}% (vượt ${pct.beatPct}% thí sinh)`, color: "text-brand-800" };
+        if (pct.p <= 35) return { label: "Khá tốt", sub: `Top ${pct.p}% (vượt ${pct.beatPct}% thí sinh)`, color: "text-brand-700" };
+        if (pct.p <= 60) return { label: "Trung bình khá", sub: `Top ${pct.p}% (vượt ${pct.beatPct}% thí sinh)`, color: "text-amber-700" };
+        return { label: "Cần củng cố nền tảng", sub: `Top ${pct.p}% (vượt ${pct.beatPct}% thí sinh)`, color: "text-red-600" };
+      }
+      if (score >= 950) return { label: "Xuất sắc • Top đầu", sub: "Thang 1200 điểm V-ACT", color: "text-emerald-700" };
+      if (score >= 850) return { label: "Rất cạnh tranh", sub: "Thang 1200 điểm V-ACT", color: "text-brand-800" };
+      if (score >= 720) return { label: "Khá tốt", sub: "Thang 1200 điểm V-ACT", color: "text-brand-700" };
+      return { label: "Cần bứt phá", sub: "Thang 1200 điểm V-ACT", color: "text-amber-700" };
+    }
+
+    /** Vẽ bảng thống kê & biểu đồ đường gấp khúc kiểu chứng khoán (CHỈ tính các lượt Full Đề 120 câu) */
+    function renderProfileFull120Analytics() {
+      if (!el.profileFull120Chart) return;
+      const allItems = state.profileAttempts || [];
+      const fullAttempts = allItems
+        .filter((it) => getAttemptCategory(it) === "full120")
+        .slice()
+        .sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
+
+      if (fullAttempts.length === 0) {
+        if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = "—";
+        if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = "Chưa có lượt nộp 120 câu";
+        if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = "—";
+        if (el.profileFull120Level) {
+          el.profileFull120Level.textContent = "Chưa có dữ liệu";
+          el.profileFull120Level.className = "text-sm sm:text-[15px] font-bold text-slate-500 mt-1 leading-snug";
+        }
+        if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = "Hoàn thành 1 đề 120 câu để mở biểu đồ";
+        if (el.profileFull120Delta) el.profileFull120Delta.classList.add("hidden");
+        el.profileFull120Chart.innerHTML = `
+          <div class="py-6 px-4 text-center space-y-1">
+            <div class="text-xs font-semibold text-slate-600">Biểu đồ biến động điểm Full 120 câu đang chờ dữ liệu</div>
+            <p class="text-[11px] text-slate-400">Hệ thống chỉ tính các lượt hoàn thành trọn bộ 120 câu để phản ánh đúng năng lực phòng thi thật.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const points = fullAttempts.map((it, idx) => {
+        const correct = it.correct_count != null ? Number(it.correct_count) : Number(it.score || 0);
+        const total = Number(it.total_questions || 120);
+        const score = it.estimated_score != null ? Number(it.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : 0);
+        const dur = Number(it.duration_seconds || 0);
+        return { idx: idx + 1, score: Math.max(0, Math.min(1200, score)), dur, created_at: it.created_at };
+      });
+
+      const avgScore = Math.round(points.reduce((acc, p) => acc + p.score, 0) / points.length);
+      const avgSec = Math.round(points.reduce((acc, p) => acc + p.dur, 0) / points.length);
+      const level = getLevelMetaByScore(avgScore);
+
+      if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = `~${avgScore}đ`;
+      if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = `Trên ${points.length} lượt thi 120 câu`;
+      if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = formatReadableDuration(avgSec);
+      if (el.profileFull120Level) {
+        el.profileFull120Level.textContent = level.label;
+        el.profileFull120Level.className = `text-sm sm:text-[15px] font-bold ${level.color} mt-1 leading-snug`;
+      }
+      if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = level.sub;
+
+      // Delta so với lần thi Full 120 câu liền trước (giống chỉ số chứng khoán)
+      const latest = points[points.length - 1];
+      const prev = points.length >= 2 ? points[points.length - 2] : null;
+      const isUp = !prev || latest.score >= prev.score;
+      if (el.profileFull120Delta) {
+        if (prev) {
+          const diff = latest.score - prev.score;
+          const sign = diff > 0 ? "+" : "";
+          el.profileFull120Delta.textContent = `${diff >= 0 ? "▲" : "▼"} ${sign}${diff}đ so với lần trước`;
+          el.profileFull120Delta.className =
+            diff >= 0
+              ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
+              : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-600 border border-red-200 tabular-nums";
+          el.profileFull120Delta.classList.remove("hidden");
+        } else {
+          el.profileFull120Delta.textContent = `Lần 1: ~${latest.score}đ`;
+          el.profileFull120Delta.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-900 border border-brand-200 tabular-nums";
+          el.profileFull120Delta.classList.remove("hidden");
+        }
+      }
+
+      // Dựng biểu đồ đường gấp khúc SVG (Stock-style Line + Area Chart)
+      const W = 540;
+      const H = 185;
+      const padL = 42;
+      const padR = 22;
+      const padT = 22;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const yOf = (val) => padT + plotH - (Math.max(0, Math.min(1200, val)) / 1200) * plotH;
+      const xOf = (i) => (points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW);
+
+      const strokeColor = isUp ? "#059669" : "#DC2626";
+      const fillGradId = isUp ? "vact-stock-up" : "vact-stock-down";
+      const stopColor = isUp ? "#10B981" : "#EF4444";
+
+      const gridValues = [0, 300, 600, 900, 1200];
+      const gridSvg = gridValues
+        .map((gv) => {
+          const y = yOf(gv).toFixed(1);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="${gv === 0 ? "" : "3 3"}" />
+            <text x="${padL - 6}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94A3B8" font-weight="600">${gv}</text>
+          `;
+        })
+        .join("");
+
+      // Đường mốc mục tiêu (nếu học viên có đặt target_score)
+      const targetScore = state.profile && state.profile.target_score ? Number(state.profile.target_score) : null;
+      let targetSvg = "";
+      if (targetScore && targetScore >= 27 && targetScore <= 1200) {
+        const ty = yOf(targetScore).toFixed(1);
+        targetSvg = `
+          <line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="${W - padR}" y="${(Number(ty) - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#1D4ED8" font-weight="700">Mục tiêu ${targetScore}</text>
+        `;
+      }
+
+      const coords = points.map((p, i) => ({ x: xOf(i), y: yOf(p.score), ...p }));
+      const polyPoints = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaPath =
+        coords.length >= 2
+          ? `M ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords.map((c) => `${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" L ")} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+          : "";
+
+      // Từng đoạn gấp khúc tô màu xanh khi tăng, đỏ khi giảm giống chứng khoán
+      let segmentsSvg = "";
+      if (coords.length >= 2) {
+        for (let i = 1; i < coords.length; i += 1) {
+          const c0 = coords[i - 1];
+          const c1 = coords[i];
+          const segColor = c1.score >= c0.score ? "#059669" : "#DC2626";
+          segmentsSvg += `<line x1="${c0.x.toFixed(1)}" y1="${c0.y.toFixed(1)}" x2="${c1.x.toFixed(1)}" y2="${c1.y.toFixed(1)}" stroke="${segColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+      }
+
+      const dotsSvg = coords
+        .map((c, i) => {
+          const prevC = i > 0 ? coords[i - 1] : null;
+          const dotColor = !prevC || c.score >= prevC.score ? "#059669" : "#DC2626";
+          const labelY = c.y < padT + 18 ? c.y + 15 : c.y - 8;
+          return `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#FFFFFF" stroke="${dotColor}" stroke-width="2.4" />
+            <text x="${c.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${c.score}</text>
+            <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#64748B" font-weight="600">#${c.idx}</text>
+          `;
+        })
+        .join("");
+
+      el.profileFull120Chart.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[320px] select-none" role="img" aria-label="Biểu đồ biến động điểm thi Full 120 câu">
+          <defs>
+            <linearGradient id="${fillGradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${stopColor}" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="${stopColor}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${targetSvg}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#${fillGradId})" />` : ""}
+          ${segmentsSvg || (coords.length === 1 ? `<polyline points="${polyPoints}" fill="none" stroke="${strokeColor}" stroke-width="2.5" />` : "")}
+          ${dotsSvg}
+        </svg>
+      `;
+    }
+
     function renderProfileDashboardStats() {
       const items = state.profileAttempts || [];
       const totalCount = items.length;
-      const vactCount = items.filter((it) => (it.mode || it.exam_mode || "quick") === "vact").length;
-      const quickCount = totalCount - vactCount;
+      const fullCount = items.filter((it) => getAttemptCategory(it) === "full120").length;
+      const secCount = items.filter((it) => getAttemptCategory(it) === "section30").length;
+      const quickCount = items.filter((it) => getAttemptCategory(it) === "quick15").length;
 
       if (el.profileStatCount) el.profileStatCount.textContent = String(totalCount);
       if (el.profileStatCountSub) {
-        el.profileStatCountSub.textContent = totalCount > 0 ? `${vactCount} đề 120c • ${quickCount} test 15p` : "Chưa có lượt nộp";
+        el.profileStatCountSub.textContent =
+          totalCount > 0 ? `${fullCount} full • ${secCount} phần • ${quickCount} 15p` : "Chưa có lượt nộp";
       }
       if (el.profileAttemptsCount) el.profileAttemptsCount.textContent = String(totalCount);
 
@@ -3257,6 +3539,8 @@
           el.profileStatTargetSub.textContent = "Thang 1200 điểm";
         }
       }
+
+      renderProfileFull120Analytics();
     }
 
     function renderProfileAttemptsList() {
@@ -3272,13 +3556,13 @@
       const filtered =
         state.profileAttemptFilter === "all"
           ? items
-          : items.filter((it) => (it.mode || it.exam_mode || "quick") === state.profileAttemptFilter);
+          : items.filter((it) => getAttemptCategory(it) === state.profileAttemptFilter);
 
       if (filtered.length === 0) {
         el.profileAttemptsList.innerHTML = `
           <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
             <div class="text-xs sm:text-sm font-semibold text-slate-700">Chưa có lượt nộp bài trong mục này</div>
-            <p class="text-xs text-slate-500">Hoàn thành bài Test Nhanh 15 Phút hoặc Đề V-ACT 120 câu để hệ thống tự động lưu điểm tại đây.</p>
+            <p class="text-xs text-slate-500">Hoàn thành Test 15p, Luyện Từng Phần 30 câu hoặc Full Đề 120 câu để hệ thống tự động lưu điểm tại đây.</p>
           </div>
         `;
         return;
@@ -3286,7 +3570,7 @@
 
       el.profileAttemptsList.innerHTML = filtered
         .map((item) => {
-          const mode = item.mode || item.exam_mode || "quick";
+          const cat = getAttemptCategory(item);
           const correct = item.correct_count != null ? Number(item.correct_count) : Number(item.score || 0);
           const total = Number(item.total_questions || 0);
           const estScore = item.estimated_score != null ? Number(item.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : 0);
@@ -3296,12 +3580,18 @@
               : total > 0
               ? Math.round((correct / total) * 100)
               : 0;
-          const isProMode = mode === "vact";
-          const accentBorder = isProMode ? "border-l-brand-900" : "border-l-emerald-600";
+
+          let accentBorder = "border-l-emerald-600";
+          let modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test 15p</span>`;
+          if (cat === "full120") {
+            accentBorder = "border-l-brand-900";
+            modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`;
+          } else if (cat === "section30") {
+            accentBorder = "border-l-blue-600";
+            modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Từng phần 30c</span>`;
+          }
+
           const barColor = pct >= 80 ? "bg-emerald-600" : pct >= 55 ? "bg-brand-600" : "bg-amber-500";
-          const modeBadge = isProMode
-            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test 15p</span>`;
 
           return `
             <div class="rounded-xl border border-slate-200 border-l-4 ${accentBorder} bg-white hover:bg-slate-50/70 p-3.5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -5070,10 +5360,29 @@
     }
     el.btnJumpFlagged.addEventListener("click", jumpToNextFlagged);
 
-    // Thoát phòng thi sớm về Tab trước đó
+    // Thoát phòng thi sớm -> Mở modal xác nhận (cảnh báo không lưu kết quả)
+    function openExitQuizModal() {
+      if (el.exitQuizModal) el.exitQuizModal.classList.remove("hidden");
+    }
+    function closeExitQuizModal() {
+      if (el.exitQuizModal) el.exitQuizModal.classList.add("hidden");
+    }
     if (el.btnExitQuiz) {
-      el.btnExitQuiz.addEventListener("click", () => {
+      el.btnExitQuiz.addEventListener("click", openExitQuizModal);
+    }
+    if (el.btnExitQuizCancel) {
+      el.btnExitQuizCancel.addEventListener("click", closeExitQuizModal);
+    }
+    if (el.btnExitQuizConfirm) {
+      el.btnExitQuizConfirm.addEventListener("click", () => {
+        closeExitQuizModal();
+        stopTimer();
         switchTab(state.activeMode === "vact" ? "vact" : "quick");
+      });
+    }
+    if (el.exitQuizModal) {
+      el.exitQuizModal.addEventListener("click", (e) => {
+        if (e.target === el.exitQuizModal) closeExitQuizModal();
       });
     }
 
@@ -5176,6 +5485,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeExamModeModal();
+        closeExitQuizModal();
         closeSubmitModal();
         closeZaloGuideModal();
         closeAuthModal();
@@ -5188,7 +5498,11 @@
         return;
       }
 
-      if (el.screenQuiz.classList.contains("hidden") || !el.modal.classList.contains("hidden")) {
+      if (
+        el.screenQuiz.classList.contains("hidden") ||
+        !el.modal.classList.contains("hidden") ||
+        (el.exitQuizModal && !el.exitQuizModal.classList.contains("hidden"))
+      ) {
         return;
       }
       if (e.key === "ArrowLeft" && state.currentIndex > 0) {
