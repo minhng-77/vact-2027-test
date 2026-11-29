@@ -1732,7 +1732,7 @@
 
   <!-- Supabase JS SDK v2 + Wrapper -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js?v=20260703-sb1"></script>
+  <script src="./supabase-client.js?v=20260703-sb2"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT -->
@@ -2615,7 +2615,16 @@
 
       el.profileAttemptsList.innerHTML = res.items
         .map((item) => {
-          const isProMode = item.exam_mode === "vact";
+          const mode = item.mode || item.exam_mode || "quick";
+          const correct = item.correct_count != null ? Number(item.correct_count) : Number(item.score || 0);
+          const total = Number(item.total_questions || 0);
+          const pct =
+            item.accuracy_pct != null
+              ? Number(item.accuracy_pct)
+              : total > 0
+              ? Math.round((correct / total) * 100)
+              : 0;
+          const isProMode = mode === "vact";
           const modeBadge = isProMode
             ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">V-ACT PRO</span>`
             : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Test 15p</span>`;
@@ -2630,8 +2639,8 @@
               </div>
               <div class="flex items-center gap-3 shrink-0 text-xs sm:text-sm">
                 <div class="text-right">
-                  <div class="font-display font-extrabold text-brand-600 tabular-nums">${item.score}/${item.total_questions}</div>
-                  <div class="text-[11px] text-slate-500">${item.accuracy_pct}% • ${formatMMSS(item.duration_seconds || 0)}</div>
+                  <div class="font-display font-extrabold text-brand-600 tabular-nums">${correct}/${total}</div>
+                  <div class="text-[11px] text-slate-500">${pct}% • ${formatMMSS(item.duration_seconds || 0)}</div>
                 </div>
               </div>
             </div>

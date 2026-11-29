@@ -134,18 +134,6 @@
         return { ok: false, error: translateError(error) };
       }
 
-      // Nếu đăng nhập ngay (không bật xác nhận email), đồng bộ luôn tên vào bảng profiles
-      if (data && data.session && data.user) {
-        try {
-          await sb.from("profiles").upsert(
-            { id: data.user.id, full_name: cleanName, email: cleanEmail },
-            { onConflict: "id" }
-          );
-        } catch (_) {
-          // Bỏ qua nếu trigger đã tự tạo profile
-        }
-      }
-
       const needsEmailConfirm = Boolean(data && data.user && !data.session);
       return {
         ok: true,
@@ -238,7 +226,7 @@
     }
   }
 
-  /** Cập nhật Tên hiển thị & Điểm mục tiêu V-ACT */
+  /** Cập nhật Tên hiển thị & Điểm mục tiêu V-ACT (dùng UPDATE đúng RLS policy) */
   async function updateProfile(fullName, targetScore) {
     const sb = getClient();
     if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
@@ -260,14 +248,11 @@
 
       const { error } = await sb
         .from("profiles")
-        .upsert(
-          {
-            id: user.id,
-            full_name: cleanName,
-            target_score: parsedTarget
-          },
-          { onConflict: "id" }
-        );
+        .update({
+          full_name: cleanName,
+          target_score: parsedTarget
+        })
+        .eq("id", user.id);
 
       if (error) return { ok: false, error: translateError(error) };
 
@@ -327,7 +312,6 @@
         return { ok: false, error: translateError(error) };
       }
 
-      // Hỗ trợ cả kiểu trả về object { success/ok, message } hoặc boolean hoặc array
       const payload = Array.isArray(data) ? data[0] : data;
       if (payload && typeof payload === "object") {
         if (payload.success === false || payload.ok === false) {
@@ -352,7 +336,7 @@
     }
   }
 
-  /** Lưu lịch sử làm bài (Tab 1 hoặc Tab 2) vào bảng exam_attempts */
+  /** Lưu lịch sử làm bài (Tab 1 hoặc Tab 2) vào bảng exam_attempts đúng schema SQL */
   async function saveAttempt(payload) {
     const sb = getClient();
     if (!sb) return { ok: false, skipped: true };
@@ -360,15 +344,20 @@
       const user = await getCurrentUser();
       if (!user) return { ok: false, skipped: true };
 
+      const correctCount = Number(payload.score) || 0;
+      const totalQuestions = Number(payload.total) || 0;
+      const estimatedScore =
+        totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 1200) : 0;
+
       const record = {
         user_id: user.id,
-        exam_mode: payload.mode || "quick",
+        mode: payload.mode || "quick",
         exam_title: payload.title || "Bài luyện tập V-ACT",
-        score: Number(payload.score) || 0,
-        total_questions: Number(payload.total) || 0,
-        accuracy_pct: Number(payload.accuracyPct) || 0,
+        correct_count: correctCount,
+        total_questions: totalQuestions,
+        estimated_score: estimatedScore,
         duration_seconds: Number(payload.durationSeconds) || 0,
-        section_stats: payload.sectionStats || null
+        section_stats: payload.sectionStats || {}
       };
 
       const { data, error } = await sb.from("exam_attempts").insert(record).select().maybeSingle();
@@ -415,14 +404,16 @@
 
     try {
       const { data, error } = await callRpcWithFallback("admin_generate_codes", [
-        { p_count: qty, p_note: cleanNote || null },
-        { count: qty, note: cleanNote || null },
-        { qty, note: cleanNote || null },
-        { p_quantity: qty, p_note: cleanNote || null }
+        { p_count: qty, p_note: cleanNote },
+        { count: qty, note: cleanNote }
       ]);
 
       if (error) {
         return { ok: false, codes: [], error: translateError(error) };
+      }
+
+      if (data && typeof data === "object" && !Array.isArray(data) && data.success === false) {
+        return { ok: false, codes: [], error: data.message || "Không thể tạo mã VIP." };
       }
 
       const rawList = Array.isArray(data)
@@ -457,10 +448,19 @@
       if (error) {
         return { ok: false, items: [], error: translateError(error) };
       }
-      const list = Array.isArray(data) ? data : [];
+      if (data && typeof data === "object" && !Array.isArray(data) && data.success === false) {
+        return { ok: false, items: [], error: data.message || "Không có quyền truy cập." };
+      }
+
+      const list = Array.isArray(data)
+        ? data
+        : data && Array.isArray(data.data)
+        ? data.data
+        : [];
+
       const normalized = list.map((row) => {
         const usedAt = row.used_at || row.redeemed_at || null;
-        const usedByEmail = row.used_by_email || row.redeemed_by_email || row.user_email || row.email || null;
+        const usedByEmail = row.used_email || row.used_by_email || row.redeemed_by_email || row.user_email || row.email || null;
         const isUsed =
           typeof row.is_used === "boolean"
             ? row.is_used
