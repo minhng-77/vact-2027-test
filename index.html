@@ -1998,17 +1998,33 @@
         <div class="bg-brand-950 text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 shrink-0">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div
-                id="profile-avatar"
-                class="w-12 h-12 rounded-xl bg-brand-600/25 border border-brand-400/35 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm"
-              >
-                H
+              <!-- Avatar + Top-Right Pencil Edit Button -->
+              <div class="relative shrink-0">
+                <div
+                  id="profile-avatar"
+                  class="w-13 h-13 w-[52px] h-[52px] rounded-xl bg-brand-900 border-2 border-white/25 text-white font-extrabold text-lg flex items-center justify-center overflow-hidden shadow-sm select-none"
+                >
+                  H
+                </div>
+                <button
+                  id="btn-edit-profile"
+                  type="button"
+                  title="Chỉnh sửa ảnh đại diện &amp; thông tin cá nhân"
+                  aria-label="Chỉnh sửa hồ sơ"
+                  class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white hover:bg-brand-50 text-brand-900 border border-slate-200 shadow-md flex items-center justify-center transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
               </div>
+
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h3 id="profile-modal-title" class="text-base sm:text-lg font-bold text-white truncate">
                     Hồ sơ VACTLab
                   </h3>
+                  <span id="profile-nickname-tag" class="hidden text-xs font-medium text-blue-200 truncate"></span>
                   <span id="profile-plan-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15 shrink-0">
                     FREE
                   </span>
@@ -2027,96 +2043,37 @@
           </div>
         </div>
 
-        <!-- Scrollable Dashboard Body -->
-        <div class="overflow-y-auto thin-scroll p-5 sm:p-6 space-y-5 bg-[#F8FAFC]">
-          <!-- 4-Card Learning Performance Overview -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 tabular-nums">
-            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lượt thi</div>
-              <div id="profile-stat-count" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
-              <div id="profile-stat-count-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa có bài</div>
-            </div>
-            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cao nhất</div>
-              <div id="profile-stat-best" class="text-xl font-bold text-brand-900 mt-0.5">—</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Thang 1200</div>
-            </div>
-            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mục tiêu</div>
-              <div id="profile-stat-target" class="text-xl font-bold text-emerald-700 mt-0.5">—</div>
-              <div id="profile-stat-target-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa đặt</div>
-            </div>
-            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Chính xác TB</div>
-              <div id="profile-stat-accuracy" class="text-xl font-bold text-slate-900 mt-0.5">—</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Tất cả lượt nộp</div>
-            </div>
-          </div>
+        <!-- Scrollable Body -->
+        <div class="overflow-y-auto thin-scroll p-5 sm:p-6 bg-[#F8FAFC]">
 
-          <!-- Cập nhật hồ sơ & Mục tiêu -->
-          <form id="form-profile" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                </span>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Thiết lập hồ sơ &amp; Mục tiêu</span>
+          <!-- VIEW A: TỔNG QUAN HỒ SƠ & THỐNG KÊ (MẶC ĐỊNH) -->
+          <div id="profile-view-dashboard" class="space-y-5">
+            <!-- 4-Card Learning Performance Overview -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 tabular-nums">
+              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lượt thi</div>
+                <div id="profile-stat-count" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+                <div id="profile-stat-count-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa có bài</div>
               </div>
-              <span class="text-[11px] text-slate-400 hidden sm:inline">Đồng bộ tự động lên tài khoản</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="profile-input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên hiển thị</label>
-                <input
-                  id="profile-input-name"
-                  type="text"
-                  maxlength="60"
-                  required
-                  placeholder="Nhập họ tên của bạn"
-                  class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
-                />
+              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cao nhất</div>
+                <div id="profile-stat-best" class="text-xl font-bold text-brand-900 mt-0.5">—</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Thang 1200</div>
               </div>
-              <div>
-                <label for="profile-input-target" class="block text-xs font-semibold text-slate-700 mb-1.5">Điểm mục tiêu V-ACT (27–1200)</label>
-                <input
-                  id="profile-input-target"
-                  type="number"
-                  min="27"
-                  max="1200"
-                  step="1"
-                  placeholder="VD: 950"
-                  class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
-                />
+              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mục tiêu</div>
+                <div id="profile-stat-target" class="text-xl font-bold text-emerald-700 mt-0.5">—</div>
+                <div id="profile-stat-target-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa đặt</div>
+              </div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Chính xác TB</div>
+                <div id="profile-stat-accuracy" class="text-xl font-bold text-slate-900 mt-0.5">—</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Tất cả lượt nộp</div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div class="flex flex-wrap items-center gap-1.5" id="profile-target-presets">
-                <span class="text-[11px] font-medium text-slate-500 mr-0.5">Gợi ý:</span>
-                <button type="button" data-target-preset="800" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">800</button>
-                <button type="button" data-target-preset="900" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">900</button>
-                <button type="button" data-target-preset="950" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">950</button>
-                <button type="button" data-target-preset="1000" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">1000</button>
-              </div>
-
-              <div class="flex items-center gap-3 ml-auto">
-                <span id="profile-feedback" class="text-xs font-semibold"></span>
-                <button
-                  id="btn-save-profile"
-                  type="submit"
-                  class="px-4 py-2 min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
-                >
-                  Lưu thay đổi
-                </button>
-              </div>
-            </div>
-          </form>
-
-          <!-- Thống kê điểm & Biểu đồ biến động (Chỉ tính Full Đề 120 câu) -->
-          <div id="profile-full120-analytics" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <!-- Thống kê điểm & Biểu đồ biến động (Chỉ tính Full Đề 120 câu) -->
+            <div id="profile-full120-analytics" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
@@ -2190,6 +2147,234 @@
               <!-- Rendered by JS -->
             </div>
           </div>
+          </div>
+
+          <!-- VIEW B: CHỈNH SỬA AVATAR & THÔNG TIN CÁ NHÂN (MỞ KHI BẤM BÚT CHÌ) -->
+          <div id="profile-view-edit" class="hidden space-y-5">
+            <!-- Top Back Row -->
+            <div class="flex items-center justify-between gap-2">
+              <button
+                id="btn-back-profile-dashboard"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Quay lại tổng quan</span>
+              </button>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Chỉnh sửa hồ sơ</span>
+            </div>
+
+            <!-- 1. KHỐI ĐỔI ẢNH ĐẠI DIỆN (AVATAR) -->
+            <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div
+                    id="edit-avatar-preview"
+                    class="w-16 h-16 rounded-2xl bg-brand-900 text-white font-extrabold text-2xl flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm shrink-0 select-none"
+                  >
+                    H
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-900">Ảnh đại diện</div>
+                    <p class="text-xs text-slate-500 mt-0.5">Chọn ảnh có sẵn của VACTLab hoặc tải ảnh từ thiết bị</p>
+                  </div>
+                </div>
+                <button
+                  id="btn-toggle-avatar-picker"
+                  type="button"
+                  class="px-3.5 py-2 min-h-[38px] rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-900 text-xs font-bold transition cursor-pointer shrink-0"
+                >
+                  Đổi avatar
+                </button>
+              </div>
+
+              <!-- Bảng chọn Avatar (ẩn cho đến khi bấm Đổi avatar) -->
+              <div id="avatar-picker-panel" class="hidden pt-4 border-t border-slate-100 space-y-4">
+                <!-- 2 Lựa chọn: Ảnh có sẵn vs Tải từ thiết bị -->
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200/80 gap-1" role="tablist">
+                  <button
+                    id="avatar-tab-presets"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="py-2 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer"
+                  >
+                    Ảnh có sẵn của web
+                  </button>
+                  <button
+                    id="avatar-tab-upload"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                  >
+                    Tải ảnh từ thiết bị
+                  </button>
+                </div>
+
+                <!-- Pane 1: Ảnh có sẵn (Chữ cái đầu + 7 màu cơ bản + 10 hình minh họa tươi sáng) -->
+                <div id="avatar-pane-presets" class="space-y-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-semibold text-slate-700">Chữ cái đầu tên &amp; 7 màu cơ bản</span>
+                      <button type="button" id="btn-use-initial-avatar" class="text-[11px] font-semibold text-brand-700 hover:underline cursor-pointer">
+                        Dùng chữ cái đầu
+                      </button>
+                    </div>
+                    <div id="avatar-color-grid" class="flex flex-wrap items-center gap-2">
+                      <!-- Rendered by JS -->
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <span class="block text-xs font-semibold text-slate-700">Hoặc chọn 10 ảnh minh họa tươi sáng</span>
+                    <div id="avatar-preset-grid" class="grid grid-cols-5 gap-2.5">
+                      <!-- Rendered by JS -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Tải ảnh lên từ thiết bị -->
+                <div id="avatar-pane-upload" class="hidden space-y-3">
+                  <label
+                    for="avatar-file-input"
+                    class="flex flex-col items-center justify-center gap-2 p-5 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/30 transition cursor-pointer text-center"
+                  >
+                    <svg class="w-7 h-7 text-brand-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <div class="text-xs font-semibold text-slate-800">Bấm để chọn ảnh từ máy tính hoặc điện thoại</div>
+                    <div class="text-[11px] text-slate-500">Hỗ trợ JPG, PNG, WebP • Tự động căn giữa vuông gọn nhẹ</div>
+                  </label>
+                  <input id="avatar-file-input" type="file" accept="image/*" class="hidden" />
+                  <p id="avatar-upload-status" class="text-xs text-slate-500"></p>
+                </div>
+
+                <!-- Nút Lưu ảnh đại diện -->
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                  <span id="avatar-picker-feedback" class="text-xs font-semibold"></span>
+                  <button
+                    id="btn-save-avatar"
+                    type="button"
+                    class="px-4 py-2 min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+                  >
+                    Lưu ảnh đại diện
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. KHỐI THÔNG TIN CÁ NHÂN & MỤC TIÊU -->
+            <form id="form-profile" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Thông tin cá nhân &amp; Mục tiêu</span>
+                <span class="text-[11px] text-slate-400">Email tài khoản không thể sửa</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="profile-input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Họ và tên</label>
+                  <input
+                    id="profile-input-name"
+                    type="text"
+                    maxlength="60"
+                    required
+                    placeholder="Nhập họ tên của bạn"
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  />
+                </div>
+                <div>
+                  <label for="profile-input-nickname" class="block text-xs font-semibold text-slate-700 mb-1.5">Biệt danh</label>
+                  <input
+                    id="profile-input-nickname"
+                    type="text"
+                    maxlength="30"
+                    placeholder="VD: Minh V-ACT"
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  />
+                </div>
+                <div>
+                  <label for="profile-input-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Số điện thoại</label>
+                  <input
+                    id="profile-input-phone"
+                    type="tel"
+                    maxlength="20"
+                    placeholder="VD: 0912 345 678"
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  />
+                </div>
+                <div>
+                  <label for="profile-input-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Email tài khoản <span class="text-[10px] font-normal text-slate-400">(Cố định)</span>
+                  </label>
+                  <input
+                    id="profile-input-email"
+                    type="email"
+                    readonly
+                    disabled
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm cursor-not-allowed"
+                  />
+                </div>
+                <div>
+                  <label for="profile-input-dob" class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày tháng năm sinh</label>
+                  <input
+                    id="profile-input-dob"
+                    type="date"
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  />
+                </div>
+                <div>
+                  <label for="profile-input-gender" class="block text-xs font-semibold text-slate-700 mb-1.5">Giới tính</label>
+                  <select
+                    id="profile-input-gender"
+                    class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  >
+                    <option value="">Chưa chọn</option>
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                    <option value="Khác">Khác</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Điểm mục tiêu -->
+              <div class="pt-1 space-y-2">
+                <label for="profile-input-target" class="block text-xs font-semibold text-slate-700">Mục tiêu điểm V-ACT muốn đạt (27–1200)</label>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                  <input
+                    id="profile-input-target"
+                    type="number"
+                    min="27"
+                    max="1200"
+                    step="1"
+                    placeholder="VD: 950"
+                    class="w-full sm:w-44 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  />
+                  <div class="flex flex-wrap items-center gap-1.5" id="profile-target-presets">
+                    <span class="text-[11px] font-medium text-slate-500 mr-0.5">Gợi ý:</span>
+                    <button type="button" data-target-preset="800" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">800</button>
+                    <button type="button" data-target-preset="900" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">900</button>
+                    <button type="button" data-target-preset="950" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">950</button>
+                    <button type="button" data-target-preset="1000" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">1000</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <span id="profile-feedback" class="text-xs font-semibold"></span>
+                <button
+                  id="btn-save-profile"
+                  type="submit"
+                  class="px-5 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0 ml-auto"
+                >
+                  Lưu thay đổi
+                </button>
+              </div>
+            </form>
+          </div>
+
         </div>
       </div>
     </div>
@@ -2734,10 +2919,29 @@
       // Modal Hồ sơ & Lịch sử làm bài
       profileModal: document.getElementById("profile-modal"),
       profileAvatar: document.getElementById("profile-avatar"),
+      btnEditProfile: document.getElementById("btn-edit-profile"),
       profileModalTitle: document.getElementById("profile-modal-title"),
+      profileNicknameTag: document.getElementById("profile-nickname-tag"),
       btnCloseProfileX: document.getElementById("btn-close-profile-x"),
       profilePlanBadge: document.getElementById("profile-plan-badge"),
       profileEmailDisplay: document.getElementById("profile-email-display"),
+      profileViewDashboard: document.getElementById("profile-view-dashboard"),
+      profileViewEdit: document.getElementById("profile-view-edit"),
+      btnBackProfileDashboard: document.getElementById("btn-back-profile-dashboard"),
+      editAvatarPreview: document.getElementById("edit-avatar-preview"),
+      btnToggleAvatarPicker: document.getElementById("btn-toggle-avatar-picker"),
+      avatarPickerPanel: document.getElementById("avatar-picker-panel"),
+      avatarTabPresets: document.getElementById("avatar-tab-presets"),
+      avatarTabUpload: document.getElementById("avatar-tab-upload"),
+      avatarPanePresets: document.getElementById("avatar-pane-presets"),
+      avatarPaneUpload: document.getElementById("avatar-pane-upload"),
+      btnUseInitialAvatar: document.getElementById("btn-use-initial-avatar"),
+      avatarColorGrid: document.getElementById("avatar-color-grid"),
+      avatarPresetGrid: document.getElementById("avatar-preset-grid"),
+      avatarFileInput: document.getElementById("avatar-file-input"),
+      avatarUploadStatus: document.getElementById("avatar-upload-status"),
+      avatarPickerFeedback: document.getElementById("avatar-picker-feedback"),
+      btnSaveAvatar: document.getElementById("btn-save-avatar"),
       profileStatCount: document.getElementById("profile-stat-count"),
       profileStatCountSub: document.getElementById("profile-stat-count-sub"),
       profileStatBest: document.getElementById("profile-stat-best"),
@@ -2753,6 +2957,11 @@
       profileFull120Chart: document.getElementById("profile-full120-chart"),
       formProfile: document.getElementById("form-profile"),
       profileInputName: document.getElementById("profile-input-name"),
+      profileInputNickname: document.getElementById("profile-input-nickname"),
+      profileInputPhone: document.getElementById("profile-input-phone"),
+      profileInputEmail: document.getElementById("profile-input-email"),
+      profileInputDob: document.getElementById("profile-input-dob"),
+      profileInputGender: document.getElementById("profile-input-gender"),
       profileInputTarget: document.getElementById("profile-input-target"),
       profileTargetPresets: document.getElementById("profile-target-presets"),
       profileFeedback: document.getElementById("profile-feedback"),
@@ -3126,21 +3335,149 @@
       renderVactRoom();
     }
 
-    /** Cập nhật khu vực Tài khoản trên thanh Header (kèm Avatar chữ cái đầu) */
+    // =========================================================
+    // HỆ THỐNG AVATAR (7 MÀU CƠ BẢN + 10 ẢNH TƯƠI SÁNG + TẢI ẢNH)
+    // =========================================================
+    const AVATAR_COLORS = [
+      { id: "navy", label: "Xanh Navy", hex: "#1E3A8A" },
+      { id: "blue", label: "Xanh dương", hex: "#2563EB" },
+      { id: "green", label: "Xanh lá", hex: "#059669" },
+      { id: "amber", label: "Vàng cam", hex: "#D97706" },
+      { id: "red", label: "Đỏ", hex: "#DC2626" },
+      { id: "purple", label: "Tím", hex: "#7C3AED" },
+      { id: "pink", label: "Hồng", hex: "#DB2777" }
+    ];
+
+    const AVATAR_PRESETS = [
+      {
+        id: "sunflower",
+        label: "Hoa hướng dương",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#FEF3C7"/><g fill="#F59E0B"><circle cx="32" cy="14" r="6"/><circle cx="32" cy="50" r="6"/><circle cx="14" cy="32" r="6"/><circle cx="50" cy="32" r="6"/><circle cx="19" cy="19" r="6"/><circle cx="45" cy="19" r="6"/><circle cx="19" cy="45" r="6"/><circle cx="45" cy="45" r="6"/></g><circle cx="32" cy="32" r="12" fill="#78350F"/><circle cx="28" cy="29" r="2" fill="#FDE68A"/><circle cx="36" cy="29" r="2" fill="#FDE68A"/></svg>`
+      },
+      {
+        id: "leaf",
+        label: "Lá xanh",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#DCFCE7"/><path d="M16 48C16 26 30 14 48 14C48 34 36 48 16 48Z" fill="#10B981"/><path d="M16 48L42 22" stroke="#047857" stroke-width="3" stroke-linecap="round"/><path d="M28 36H38M23 41V31" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "blossom",
+        label: "Hoa anh đào",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#FCE7F3"/><g fill="#F472B6"><circle cx="32" cy="18" r="9"/><circle cx="45" cy="28" r="9"/><circle cx="40" cy="43" r="9"/><circle cx="24" cy="43" r="9"/><circle cx="19" cy="28" r="9"/></g><circle cx="32" cy="32" r="7" fill="#FDE047"/></svg>`
+      },
+      {
+        id: "house",
+        label: "Ngôi nhà nhỏ",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#E0F2FE"/><path d="M12 31L32 14L52 31H12Z" fill="#EF4444"/><rect x="17" y="31" width="30" height="21" rx="2" fill="#FFFFFF"/><rect x="27" y="38" width="10" height="14" rx="1.5" fill="#F59E0B"/><rect x="20" y="35" width="5" height="5" rx="1" fill="#38BDF8"/><rect x="39" y="35" width="5" height="5" rx="1" fill="#38BDF8"/></svg>`
+      },
+      {
+        id: "dog",
+        label: "Chú chó cún",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#FFEDD5"/><ellipse cx="16" cy="30" rx="7" ry="13" fill="#B45309"/><ellipse cx="48" cy="30" rx="7" ry="13" fill="#B45309"/><circle cx="32" cy="34" r="16" fill="#F59E0B"/><ellipse cx="32" cy="40" rx="9" ry="7" fill="#FEF3C7"/><circle cx="26" cy="30" r="2.5" fill="#1E293B"/><circle cx="38" cy="30" r="2.5" fill="#1E293B"/><ellipse cx="32" cy="37" rx="3.5" ry="2.5" fill="#1E293B"/><path d="M29 42Q32 45 35 42" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "cat",
+        label: "Chú mèo cam",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#FEF9C3"/><path d="M16 16L26 24L16 32Z" fill="#FB923C"/><path d="M48 16L38 24L48 32Z" fill="#FB923C"/><circle cx="32" cy="35" r="16" fill="#FDBA74"/><circle cx="26" cy="33" r="2.5" fill="#1E293B"/><circle cx="38" cy="33" r="2.5" fill="#1E293B"/><path d="M30 38L32 40L34 38Z" fill="#EC4899"/><path d="M28 42Q32 45 36 42" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M14 36H22M14 40H22M42 36H50M42 40H50" stroke="#9A3412" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "sun",
+        label: "Mặt trời rạng rỡ",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#E0F2FE"/><g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="9" x2="32" y2="15"/><line x1="32" y1="49" x2="32" y2="55"/><line x1="9" y1="32" x2="15" y2="32"/><line x1="49" y1="32" x2="55" y2="32"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="44" y1="44" x2="48" y2="48"/><line x1="48" y1="16" x2="44" y2="20"/><line x1="20" y1="44" x2="16" y2="48"/></g><circle cx="32" cy="32" r="13" fill="#FACC15"/></svg>`
+      },
+      {
+        id: "cloud",
+        label: "Đám mây xanh",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#DBEAFE"/><circle cx="44" cy="22" r="8" fill="#FDE047"/><path d="M18 44H46C50.4 44 54 40.4 54 36C54 32 51 28.7 47 28.1C45.7 22.3 40.5 18 34.3 18C27.5 18 22 23.1 21.3 29.7C16.6 30.5 13 34.5 13 39.3C13 41.9 15.2 44 18 44Z" fill="#FFFFFF"/></svg>`
+      },
+      {
+        id: "cactus",
+        label: "Xương rồng nhỏ",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#ECFDF5"/><rect x="26" y="16" width="12" height="28" rx="6" fill="#10B981"/><path d="M26 30H20C18.3 30 17 28.7 17 27V23" stroke="#10B981" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M38 28H44C45.7 28 47 26.7 47 25V21" stroke="#10B981" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M21 43H43L40 54H24L21 43Z" fill="#EA580C"/><circle cx="32" cy="14" r="3" fill="#F43F5E"/></svg>`
+      },
+      {
+        id: "book",
+        label: "Sách học thuật",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#EFF6FF"/><path d="M12 20C18 18 26 19 32 23C38 19 46 18 52 20V46C46 44 38 45 32 49C26 45 18 44 12 46V20Z" fill="#2563EB"/><path d="M15 22C20 20.5 26 21.5 31 25V46C26 43 20 42 15 43.5V22Z" fill="#FFFFFF"/><path d="M49 22C44 20.5 38 21.5 33 25V46C38 43 44 42 49 43.5V22Z" fill="#F8FAFC"/><circle cx="32" cy="14" r="4" fill="#F59E0B"/></svg>`
+      }
+    ];
+
+    function getUserInitialLetter() {
+      const displayName =
+        (state.profile && (state.profile.full_name || state.profile.email)) ||
+        (state.user && state.user.email) ||
+        "Học viên";
+      const parts = String(displayName).trim().split(/\s+/).filter(Boolean);
+      const lastWord = parts.length > 0 ? parts[parts.length - 1] : "H";
+      return (lastWord.charAt(0) || "H").toUpperCase();
+    }
+
+    function loadProfileExtra(userId) {
+      const fallback = {
+        nickname: "",
+        phone: "",
+        dob: "",
+        gender: "",
+        avatar: { type: "initial", color: "#1E3A8A", presetId: "", dataUrl: "" }
+      };
+      if (!userId) return fallback;
+      try {
+        const raw = window.localStorage && window.localStorage.getItem(`vactlab_profile_extra_${userId}`);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return {
+          ...fallback,
+          ...parsed,
+          avatar: { ...fallback.avatar, ...(parsed.avatar || {}) }
+        };
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveProfileExtra(userId, extra) {
+      if (!userId) return;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(`vactlab_profile_extra_${userId}`, JSON.stringify(extra));
+        }
+      } catch (_) {}
+    }
+
+    function applyAvatarToNode(node, avatarCfg, initialLetter) {
+      if (!node) return;
+      const cfg = avatarCfg || { type: "initial", color: "#1E3A8A" };
+      if (cfg.type === "upload" && cfg.dataUrl) {
+        node.style.backgroundColor = "#FFFFFF";
+        node.innerHTML = `<img src="${cfg.dataUrl}" alt="Avatar" class="w-full h-full object-cover" />`;
+        return;
+      }
+      if (cfg.type === "preset" && cfg.presetId) {
+        const preset = AVATAR_PRESETS.find((p) => p.id === cfg.presetId);
+        if (preset) {
+          node.style.backgroundColor = "#FFFFFF";
+          node.innerHTML = preset.svg;
+          return;
+        }
+      }
+      node.style.backgroundColor = cfg.color || "#1E3A8A";
+      node.textContent = initialLetter || "H";
+    }
+
+    let draftAvatarCfg = { type: "initial", color: "#1E3A8A", presetId: "", dataUrl: "" };
+
+    /** Cập nhật khu vực Tài khoản trên thanh Header (kèm Avatar tùy chỉnh) */
     function renderAuthHeader() {
       if (state.user && state.profile) {
         el.authLoggedOut.classList.add("hidden");
         el.authLoggedIn.classList.remove("hidden");
 
-        const displayName = (state.profile.full_name || state.profile.email || "Học viên").trim();
+        const extra = loadProfileExtra(state.user.id);
+        const displayName = (extra.nickname || state.profile.full_name || state.profile.email || "Học viên").trim();
         el.headerUserName.textContent = displayName;
 
-        // Lấy chữ cái đầu của tên gọi cuối cùng (chuẩn cách gọi tên tiếng Việt)
-        const parts = displayName.split(/\s+/).filter(Boolean);
-        const lastWord = parts.length > 0 ? parts[parts.length - 1] : "H";
-        const initial = (lastWord.charAt(0) || "H").toUpperCase();
         if (el.headerUserAvatar) {
-          el.headerUserAvatar.textContent = initial;
+          el.headerUserAvatar.className = "w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shrink-0 overflow-hidden";
+          applyAvatarToNode(el.headerUserAvatar, extra.avatar, getUserInitialLetter());
         }
 
         if (state.profile.is_pro) {
@@ -3288,15 +3625,147 @@
     }
 
     // --- Modal Hồ sơ & Lịch sử làm bài ---
+    function setProfileView(viewName) {
+      const isEdit = viewName === "edit";
+      if (el.profileViewDashboard) el.profileViewDashboard.classList.toggle("hidden", isEdit);
+      if (el.profileViewEdit) el.profileViewEdit.classList.toggle("hidden", !isEdit);
+      if (isEdit) {
+        if (el.avatarPickerPanel) el.avatarPickerPanel.classList.add("hidden");
+        if (el.avatarPickerFeedback) el.avatarPickerFeedback.textContent = "";
+        if (el.profileFeedback) el.profileFeedback.textContent = "";
+        renderAvatarPickerGrids();
+      }
+    }
+
+    function setAvatarPickerTab(tabName) {
+      const isUpload = tabName === "upload";
+      const activeCls = "py-2 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer";
+      const idleCls = "py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      if (el.avatarTabPresets && el.avatarTabUpload) {
+        el.avatarTabPresets.className = !isUpload ? activeCls : idleCls;
+        el.avatarTabPresets.setAttribute("aria-selected", String(!isUpload));
+        el.avatarTabUpload.className = isUpload ? activeCls : idleCls;
+        el.avatarTabUpload.setAttribute("aria-selected", String(isUpload));
+      }
+      if (el.avatarPanePresets) el.avatarPanePresets.classList.toggle("hidden", isUpload);
+      if (el.avatarPaneUpload) el.avatarPaneUpload.classList.toggle("hidden", !isUpload);
+    }
+
+    function renderAvatarPickerGrids() {
+      const initial = getUserInitialLetter();
+      applyAvatarToNode(el.editAvatarPreview, draftAvatarCfg, initial);
+
+      if (el.avatarColorGrid) {
+        el.avatarColorGrid.innerHTML = AVATAR_COLORS.map((c) => {
+          const selected = draftAvatarCfg.type === "initial" && draftAvatarCfg.color === c.hex;
+          const ring = selected ? "ring-2 ring-offset-2 ring-brand-900 scale-105" : "hover:scale-105";
+          return `
+            <button
+              type="button"
+              data-avatar-color="${c.hex}"
+              title="${c.label}"
+              style="background-color: ${c.hex};"
+              class="w-9 h-9 rounded-full text-white text-xs font-extrabold flex items-center justify-center shadow-xs transition cursor-pointer ${ring}"
+            >
+              ${initial}
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (el.avatarPresetGrid) {
+        el.avatarPresetGrid.innerHTML = AVATAR_PRESETS.map((p) => {
+          const selected = draftAvatarCfg.type === "preset" && draftAvatarCfg.presetId === p.id;
+          const border = selected
+            ? "border-2 border-brand-900 ring-2 ring-brand-200 scale-[1.03]"
+            : "border border-slate-200 hover:border-brand-400";
+          return `
+            <button
+              type="button"
+              data-avatar-preset="${p.id}"
+              title="${p.label}"
+              class="aspect-square rounded-xl overflow-hidden bg-white p-0.5 transition cursor-pointer ${border}"
+            >
+              ${p.svg}
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function handleAvatarFileUpload(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        if (el.avatarUploadStatus) {
+          el.avatarUploadStatus.textContent = "Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).";
+          el.avatarUploadStatus.className = "text-xs font-semibold text-red-600";
+        }
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const size = 160;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+            draftAvatarCfg = { ...draftAvatarCfg, type: "upload", dataUrl };
+            applyAvatarToNode(el.editAvatarPreview, draftAvatarCfg, getUserInitialLetter());
+            if (el.avatarUploadStatus) {
+              el.avatarUploadStatus.textContent = `✓ Đã chọn ảnh "${file.name}". Bấm "Lưu ảnh đại diện" để áp dụng.`;
+              el.avatarUploadStatus.className = "text-xs font-semibold text-emerald-700";
+            }
+          } catch (_) {
+            if (el.avatarUploadStatus) {
+              el.avatarUploadStatus.textContent = "Không thể xử lý ảnh này. Hãy thử ảnh khác.";
+              el.avatarUploadStatus.className = "text-xs font-semibold text-red-600";
+            }
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveAvatar() {
+      if (!state.user) return;
+      const extra = loadProfileExtra(state.user.id);
+      extra.avatar = { ...draftAvatarCfg };
+      saveProfileExtra(state.user.id, extra);
+      renderAuthHeader();
+      syncProfileDashboardHeader();
+      if (el.avatarPickerFeedback) {
+        el.avatarPickerFeedback.textContent = "✓ Đã lưu ảnh đại diện!";
+        el.avatarPickerFeedback.className = "text-xs font-semibold text-emerald-700";
+      }
+      showCopyToast("Đã cập nhật ảnh đại diện!");
+    }
+
     function syncProfileDashboardHeader() {
       if (!state.profile) return;
+      const extra = state.user ? loadProfileExtra(state.user.id) : loadProfileExtra(null);
       const displayName = (state.profile.full_name || state.profile.email || "Học viên").trim();
-      const parts = displayName.split(/\s+/).filter(Boolean);
-      const lastWord = parts.length > 0 ? parts[parts.length - 1] : "H";
-      const initial = (lastWord.charAt(0) || "H").toUpperCase();
+      const initial = getUserInitialLetter();
 
-      if (el.profileAvatar) el.profileAvatar.textContent = initial;
+      applyAvatarToNode(el.profileAvatar, extra.avatar, initial);
       if (el.profileModalTitle) el.profileModalTitle.textContent = displayName;
+      if (el.profileNicknameTag) {
+        if (extra.nickname) {
+          el.profileNicknameTag.textContent = `(@${extra.nickname})`;
+          el.profileNicknameTag.classList.remove("hidden");
+        } else {
+          el.profileNicknameTag.classList.add("hidden");
+        }
+      }
       el.profileEmailDisplay.textContent = state.profile.email || "";
 
       if (state.profile.is_pro) {
@@ -3633,7 +4102,15 @@
         return;
       }
       state.profileAttemptFilter = "all";
+      const extra = loadProfileExtra(state.user.id);
+      draftAvatarCfg = { ...extra.avatar };
+
       el.profileInputName.value = state.profile.full_name || "";
+      if (el.profileInputNickname) el.profileInputNickname.value = extra.nickname || "";
+      if (el.profileInputPhone) el.profileInputPhone.value = extra.phone || "";
+      if (el.profileInputEmail) el.profileInputEmail.value = state.profile.email || state.user.email || "";
+      if (el.profileInputDob) el.profileInputDob.value = extra.dob || "";
+      if (el.profileInputGender) el.profileInputGender.value = extra.gender || "";
       el.profileInputTarget.value = state.profile.target_score != null ? String(state.profile.target_score) : "";
 
       if (state.profile._error) {
@@ -3646,6 +4123,7 @@
         el.profileFeedback.textContent = "";
       }
 
+      setProfileView("dashboard");
       syncProfileDashboardHeader();
       renderProfileDashboardStats();
 
@@ -3655,6 +4133,7 @@
 
     function closeProfileModal() {
       el.profileModal.classList.add("hidden");
+      setProfileView("dashboard");
     }
 
     async function handleSaveProfile(e) {
@@ -3675,14 +4154,25 @@
       }
 
       state.profile = res.profile || state.profile;
+      if (state.user) {
+        const extra = loadProfileExtra(state.user.id);
+        extra.nickname = el.profileInputNickname ? el.profileInputNickname.value.trim() : extra.nickname;
+        extra.phone = el.profileInputPhone ? el.profileInputPhone.value.trim() : extra.phone;
+        extra.dob = el.profileInputDob ? el.profileInputDob.value : extra.dob;
+        extra.gender = el.profileInputGender ? el.profileInputGender.value : extra.gender;
+        saveProfileExtra(state.user.id, extra);
+      }
+
       if (state.profile && state.profile.full_name) {
         el.inputName.value = state.profile.full_name;
       }
       renderAuthHeader();
       syncProfileDashboardHeader();
       renderProfileDashboardStats();
-      el.profileFeedback.textContent = "✓ Đã cập nhật hồ sơ!";
+      renderAvatarPickerGrids();
+      el.profileFeedback.textContent = "✓ Đã lưu thông tin cá nhân!";
       el.profileFeedback.className = "text-xs font-semibold text-emerald-700";
+      showCopyToast("Đã lưu thông tin hồ sơ!");
     }
 
     async function loadProfileAttempts() {
@@ -6006,6 +6496,62 @@
         state.profileAttemptFilter = btn.dataset.attemptFilter;
         renderProfileAttemptsList();
       });
+    }
+
+    // Sự kiện nút bút chì chỉnh sửa hồ sơ & Bộ chọn Avatar
+    if (el.btnEditProfile) {
+      el.btnEditProfile.addEventListener("click", () => {
+        const isEditing = el.profileViewEdit && !el.profileViewEdit.classList.contains("hidden");
+        setProfileView(isEditing ? "dashboard" : "edit");
+      });
+    }
+    if (el.btnBackProfileDashboard) {
+      el.btnBackProfileDashboard.addEventListener("click", () => setProfileView("dashboard"));
+    }
+    if (el.btnToggleAvatarPicker) {
+      el.btnToggleAvatarPicker.addEventListener("click", () => {
+        if (!el.avatarPickerPanel) return;
+        const willOpen = el.avatarPickerPanel.classList.contains("hidden");
+        el.avatarPickerPanel.classList.toggle("hidden", !willOpen);
+        if (willOpen) {
+          setAvatarPickerTab("presets");
+          renderAvatarPickerGrids();
+        }
+      });
+    }
+    if (el.avatarTabPresets) {
+      el.avatarTabPresets.addEventListener("click", () => setAvatarPickerTab("presets"));
+    }
+    if (el.avatarTabUpload) {
+      el.avatarTabUpload.addEventListener("click", () => setAvatarPickerTab("upload"));
+    }
+    if (el.btnUseInitialAvatar) {
+      el.btnUseInitialAvatar.addEventListener("click", () => {
+        draftAvatarCfg = { ...draftAvatarCfg, type: "initial", color: draftAvatarCfg.color || "#1E3A8A" };
+        renderAvatarPickerGrids();
+      });
+    }
+    if (el.avatarColorGrid) {
+      el.avatarColorGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-avatar-color]");
+        if (!btn) return;
+        draftAvatarCfg = { ...draftAvatarCfg, type: "initial", color: btn.dataset.avatarColor };
+        renderAvatarPickerGrids();
+      });
+    }
+    if (el.avatarPresetGrid) {
+      el.avatarPresetGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-avatar-preset]");
+        if (!btn) return;
+        draftAvatarCfg = { ...draftAvatarCfg, type: "preset", presetId: btn.dataset.avatarPreset };
+        renderAvatarPickerGrids();
+      });
+    }
+    if (el.avatarFileInput) {
+      el.avatarFileInput.addEventListener("change", handleAvatarFileUpload);
+    }
+    if (el.btnSaveAvatar) {
+      el.btnSaveAvatar.addEventListener("click", handleSaveAvatar);
     }
 
     // Sự kiện Modal Quản trị Mã VIP (Admin)
