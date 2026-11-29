@@ -1763,44 +1763,94 @@
       aria-modal="true"
       aria-labelledby="profile-modal-title"
     >
-      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6 max-h-[90vh] flex flex-col overflow-hidden">
-        <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-slate-100 shrink-0">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 id="profile-modal-title" class="text-lg font-bold text-slate-900">
-                Hồ sơ VACTLab &amp; Lịch sử làm bài
-              </h3>
-              <span id="profile-plan-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">FREE</span>
+      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
+        <!-- Academic Identity Header Banner -->
+        <div class="bg-brand-950 text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 shrink-0">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div
+                id="profile-avatar"
+                class="w-12 h-12 rounded-xl bg-brand-600/25 border border-brand-400/35 text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm"
+              >
+                H
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="profile-modal-title" class="text-base sm:text-lg font-bold text-white truncate">
+                    Hồ sơ VACTLab
+                  </h3>
+                  <span id="profile-plan-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15 shrink-0">
+                    FREE
+                  </span>
+                </div>
+                <p id="profile-email-display" class="text-xs text-slate-400 mt-0.5 truncate"></p>
+              </div>
             </div>
-            <p id="profile-email-display" class="text-xs text-slate-500 mt-0.5"></p>
+            <button
+              id="btn-close-profile-x"
+              type="button"
+              aria-label="Đóng hồ sơ"
+              class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              ✕
+            </button>
           </div>
-          <button
-            id="btn-close-profile-x"
-            type="button"
-            aria-label="Đóng hồ sơ"
-            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
-          >
-            ✕
-          </button>
         </div>
 
-        <div class="overflow-y-auto thin-scroll pt-4 space-y-5 pr-0.5">
-          <!-- Cập nhật hồ sơ -->
-          <form id="form-profile" class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Thông tin học viên</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Scrollable Dashboard Body -->
+        <div class="overflow-y-auto thin-scroll p-5 sm:p-6 space-y-5 bg-[#F8FAFC]">
+          <!-- 4-Card Learning Performance Overview -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 tabular-nums">
+            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lượt thi</div>
+              <div id="profile-stat-count" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+              <div id="profile-stat-count-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa có bài</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cao nhất</div>
+              <div id="profile-stat-best" class="text-xl font-bold text-brand-900 mt-0.5">—</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Thang 1200</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mục tiêu</div>
+              <div id="profile-stat-target" class="text-xl font-bold text-emerald-700 mt-0.5">—</div>
+              <div id="profile-stat-target-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa đặt</div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Chính xác TB</div>
+              <div id="profile-stat-accuracy" class="text-xl font-bold text-slate-900 mt-0.5">—</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Tất cả lượt nộp</div>
+            </div>
+          </div>
+
+          <!-- Cập nhật hồ sơ & Mục tiêu -->
+          <form id="form-profile" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Thiết lập hồ sơ &amp; Mục tiêu</span>
+              </div>
+              <span class="text-[11px] text-slate-400 hidden sm:inline">Đồng bộ tự động lên tài khoản</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label for="profile-input-name" class="block text-xs font-semibold text-slate-700 mb-1">Tên hiển thị</label>
+                <label for="profile-input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên hiển thị</label>
                 <input
                   id="profile-input-name"
                   type="text"
                   maxlength="60"
                   required
-                  class="w-full px-3.5 py-2 min-h-[40px] rounded-lg border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+                  placeholder="Nhập họ tên của bạn"
+                  class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
                 />
               </div>
               <div>
-                <label for="profile-input-target" class="block text-xs font-semibold text-slate-700 mb-1">Điểm mục tiêu V-ACT (27–1200)</label>
+                <label for="profile-input-target" class="block text-xs font-semibold text-slate-700 mb-1.5">Điểm mục tiêu V-ACT (27–1200)</label>
                 <input
                   id="profile-input-target"
                   type="number"
@@ -1808,35 +1858,62 @@
                   max="1200"
                   step="1"
                   placeholder="VD: 950"
-                  class="w-full px-3.5 py-2 min-h-[40px] rounded-lg border border-slate-300 bg-white text-slate-900 text-sm sm:text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+                  class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
                 />
               </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span id="profile-feedback" class="text-xs font-medium"></span>
-              <button
-                id="btn-save-profile"
-                type="submit"
-                class="px-4 py-2 min-h-[36px] rounded-lg bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
-              >
-                Lưu thay đổi
-              </button>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5" id="profile-target-presets">
+                <span class="text-[11px] font-medium text-slate-500 mr-0.5">Gợi ý:</span>
+                <button type="button" data-target-preset="800" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">800</button>
+                <button type="button" data-target-preset="900" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">900</button>
+                <button type="button" data-target-preset="950" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">950</button>
+                <button type="button" data-target-preset="1000" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-[11px] font-semibold text-slate-600 hover:text-brand-900 tabular-nums transition cursor-pointer">1000</button>
+              </div>
+
+              <div class="flex items-center gap-3 ml-auto">
+                <span id="profile-feedback" class="text-xs font-semibold"></span>
+                <button
+                  id="btn-save-profile"
+                  type="submit"
+                  class="px-4 py-2 min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+                >
+                  Lưu thay đổi
+                </button>
+              </div>
             </div>
           </form>
 
           <!-- Lịch sử làm bài -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="font-bold text-sm sm:text-base text-slate-900">Lịch sử nộp bài gần đây</h4>
-              <button
-                id="btn-refresh-attempts"
-                type="button"
-                class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
-              >
-                Làm mới
-              </button>
+          <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm sm:text-[15px] text-slate-900">Lịch sử nộp bài gần đây</h4>
+                <span id="profile-attempts-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">0</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <div id="profile-attempt-filter-bar" class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px]">
+                  <button type="button" data-attempt-filter="all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer">Tất cả</button>
+                  <button type="button" data-attempt-filter="vact" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">120 câu</button>
+                  <button type="button" data-attempt-filter="quick" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer">15p</button>
+                </div>
+                <button
+                  id="btn-refresh-attempts"
+                  type="button"
+                  title="Tải lại lịch sử"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span class="hidden sm:inline">Làm mới</span>
+                </button>
+              </div>
             </div>
-            <div id="profile-attempts-list" class="space-y-2 tabular-nums">
+
+            <div id="profile-attempts-list" class="space-y-2.5 tabular-nums">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -2270,6 +2347,8 @@
       // Trạng thái Tài khoản Supabase & Quản trị Admin
       user: null,
       profile: null,
+      profileAttempts: [],
+      profileAttemptFilter: "all",
       authModalTab: "login",
       adminCodes: [],
       adminFilter: "all",
@@ -2348,14 +2427,25 @@
 
       // Modal Hồ sơ & Lịch sử làm bài
       profileModal: document.getElementById("profile-modal"),
+      profileAvatar: document.getElementById("profile-avatar"),
+      profileModalTitle: document.getElementById("profile-modal-title"),
       btnCloseProfileX: document.getElementById("btn-close-profile-x"),
       profilePlanBadge: document.getElementById("profile-plan-badge"),
       profileEmailDisplay: document.getElementById("profile-email-display"),
+      profileStatCount: document.getElementById("profile-stat-count"),
+      profileStatCountSub: document.getElementById("profile-stat-count-sub"),
+      profileStatBest: document.getElementById("profile-stat-best"),
+      profileStatTarget: document.getElementById("profile-stat-target"),
+      profileStatTargetSub: document.getElementById("profile-stat-target-sub"),
+      profileStatAccuracy: document.getElementById("profile-stat-accuracy"),
       formProfile: document.getElementById("form-profile"),
       profileInputName: document.getElementById("profile-input-name"),
       profileInputTarget: document.getElementById("profile-input-target"),
+      profileTargetPresets: document.getElementById("profile-target-presets"),
       profileFeedback: document.getElementById("profile-feedback"),
       btnSaveProfile: document.getElementById("btn-save-profile"),
+      profileAttemptsCount: document.getElementById("profile-attempts-count"),
+      profileAttemptFilterBar: document.getElementById("profile-attempt-filter-bar"),
       btnRefreshAttempts: document.getElementById("btn-refresh-attempts"),
       profileAttemptsList: document.getElementById("profile-attempts-list"),
 
@@ -2874,19 +2964,163 @@
     }
 
     // --- Modal Hồ sơ & Lịch sử làm bài ---
+    function syncProfileDashboardHeader() {
+      if (!state.profile) return;
+      const displayName = (state.profile.full_name || state.profile.email || "Học viên").trim();
+      const parts = displayName.split(/\s+/).filter(Boolean);
+      const lastWord = parts.length > 0 ? parts[parts.length - 1] : "H";
+      const initial = (lastWord.charAt(0) || "H").toUpperCase();
+
+      if (el.profileAvatar) el.profileAvatar.textContent = initial;
+      if (el.profileModalTitle) el.profileModalTitle.textContent = displayName;
+      el.profileEmailDisplay.textContent = state.profile.email || "";
+
+      if (state.profile.is_pro) {
+        el.profilePlanBadge.textContent = "PRO • Đã kích hoạt";
+        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0";
+      } else {
+        el.profilePlanBadge.textContent = "FREE";
+        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15 shrink-0";
+      }
+    }
+
+    function renderProfileDashboardStats() {
+      const items = state.profileAttempts || [];
+      const totalCount = items.length;
+      const vactCount = items.filter((it) => (it.mode || it.exam_mode || "quick") === "vact").length;
+      const quickCount = totalCount - vactCount;
+
+      if (el.profileStatCount) el.profileStatCount.textContent = String(totalCount);
+      if (el.profileStatCountSub) {
+        el.profileStatCountSub.textContent = totalCount > 0 ? `${vactCount} đề 120c • ${quickCount} test 15p` : "Chưa có lượt nộp";
+      }
+      if (el.profileAttemptsCount) el.profileAttemptsCount.textContent = String(totalCount);
+
+      // Tính điểm quy đổi cao nhất & độ chính xác trung bình
+      let bestScore = null;
+      let sumPct = 0;
+      items.forEach((it) => {
+        const correct = it.correct_count != null ? Number(it.correct_count) : Number(it.score || 0);
+        const total = Number(it.total_questions || 0);
+        const est = it.estimated_score != null ? Number(it.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : 0);
+        const pct = it.accuracy_pct != null ? Number(it.accuracy_pct) : (total > 0 ? Math.round((correct / total) * 100) : 0);
+        if (bestScore === null || est > bestScore) bestScore = est;
+        sumPct += pct;
+      });
+
+      if (el.profileStatBest) {
+        el.profileStatBest.textContent = bestScore !== null ? `~${bestScore}đ` : "—";
+      }
+      if (el.profileStatAccuracy) {
+        el.profileStatAccuracy.textContent = totalCount > 0 ? `${Math.round(sumPct / totalCount)}%` : "—";
+      }
+
+      const targetScore = state.profile && state.profile.target_score != null ? Number(state.profile.target_score) : null;
+      if (el.profileStatTarget) {
+        el.profileStatTarget.textContent = targetScore ? `${targetScore}đ` : "—";
+      }
+      if (el.profileStatTargetSub) {
+        if (!targetScore) {
+          el.profileStatTargetSub.textContent = "Chưa đặt mục tiêu";
+        } else if (window.VACT_LOOKUP_DATA && typeof window.VACT_LOOKUP_DATA.lookupPercentile === "function") {
+          const pctInfo = window.VACT_LOOKUP_DATA.lookupPercentile(targetScore);
+          el.profileStatTargetSub.textContent = `Tương đương Top ${pctInfo.p}%`;
+        } else {
+          el.profileStatTargetSub.textContent = "Thang 1200 điểm";
+        }
+      }
+    }
+
+    function renderProfileAttemptsList() {
+      const items = state.profileAttempts || [];
+      const activeCls = "px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer";
+      const idleCls = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer";
+      if (el.profileAttemptFilterBar) {
+        el.profileAttemptFilterBar.querySelectorAll("button[data-attempt-filter]").forEach((btn) => {
+          btn.className = btn.dataset.attemptFilter === state.profileAttemptFilter ? activeCls : idleCls;
+        });
+      }
+
+      const filtered =
+        state.profileAttemptFilter === "all"
+          ? items
+          : items.filter((it) => (it.mode || it.exam_mode || "quick") === state.profileAttemptFilter);
+
+      if (filtered.length === 0) {
+        el.profileAttemptsList.innerHTML = `
+          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
+            <div class="text-xs sm:text-sm font-semibold text-slate-700">Chưa có lượt nộp bài trong mục này</div>
+            <p class="text-xs text-slate-500">Hoàn thành bài Test Nhanh 15 Phút hoặc Đề V-ACT 120 câu để hệ thống tự động lưu điểm tại đây.</p>
+          </div>
+        `;
+        return;
+      }
+
+      el.profileAttemptsList.innerHTML = filtered
+        .map((item) => {
+          const mode = item.mode || item.exam_mode || "quick";
+          const correct = item.correct_count != null ? Number(item.correct_count) : Number(item.score || 0);
+          const total = Number(item.total_questions || 0);
+          const estScore = item.estimated_score != null ? Number(item.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : 0);
+          const pct =
+            item.accuracy_pct != null
+              ? Number(item.accuracy_pct)
+              : total > 0
+              ? Math.round((correct / total) * 100)
+              : 0;
+          const isProMode = mode === "vact";
+          const accentBorder = isProMode ? "border-l-brand-900" : "border-l-emerald-600";
+          const barColor = pct >= 80 ? "bg-emerald-600" : pct >= 55 ? "bg-brand-600" : "bg-amber-500";
+          const modeBadge = isProMode
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test 15p</span>`;
+
+          return `
+            <div class="rounded-xl border border-slate-200 border-l-4 ${accentBorder} bg-white hover:bg-slate-50/70 p-3.5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  ${modeBadge}
+                  <span class="text-[11px] text-slate-400 font-medium tabular-nums">${formatDateTimeVi(item.created_at)}</span>
+                  <span class="text-[11px] text-slate-300">•</span>
+                  <span class="text-[11px] text-slate-500 font-medium tabular-nums">${formatMMSS(item.duration_seconds || 0)}</span>
+                </div>
+                <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.exam_title || "Bài luyện tập V-ACT")}</div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 sm:w-44 tabular-nums">
+                <div class="flex-1 sm:flex-initial sm:w-20">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                    <span>${correct}/${total}</span>
+                    <span class="font-semibold text-slate-700">${pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full rounded-full ${barColor}" style="width: ${Math.max(4, pct)}%;"></div>
+                  </div>
+                </div>
+                <div class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-right shrink-0">
+                  <div class="text-sm font-bold text-brand-900 leading-tight">~${estScore}đ</div>
+                  <div class="text-[10px] text-slate-400 font-medium">Quy chiếu</div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
     async function openProfileModal() {
       await syncAuthAndProfile();
       if (!state.user || !state.profile) {
         openAuthModal("login");
         return;
       }
-      el.profileEmailDisplay.textContent = state.profile.email || "";
+      state.profileAttemptFilter = "all";
       el.profileInputName.value = state.profile.full_name || "";
       el.profileInputTarget.value = state.profile.target_score != null ? String(state.profile.target_score) : "";
 
       if (state.profile._error) {
         el.profileFeedback.textContent = "Lỗi đọc bảng profiles: " + state.profile._error;
-        el.profileFeedback.className = "text-xs font-semibold text-rose-600";
+        el.profileFeedback.className = "text-xs font-semibold text-red-600";
       } else if (state.profile._missingRow) {
         el.profileFeedback.textContent = "Chưa có dòng hồ sơ trong bảng public.profiles cho tài khoản này.";
         el.profileFeedback.className = "text-xs font-semibold text-amber-700";
@@ -2894,13 +3128,8 @@
         el.profileFeedback.textContent = "";
       }
 
-      if (state.profile.is_pro) {
-        el.profilePlanBadge.textContent = "PRO • Đã kích hoạt";
-        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-      } else {
-        el.profilePlanBadge.textContent = "FREE";
-        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-      }
+      syncProfileDashboardHeader();
+      renderProfileDashboardStats();
 
       el.profileModal.classList.remove("hidden");
       await loadProfileAttempts();
@@ -2932,7 +3161,9 @@
         el.inputName.value = state.profile.full_name;
       }
       renderAuthHeader();
-      el.profileFeedback.textContent = "✓ Đã cập nhật hồ sơ thành công!";
+      syncProfileDashboardHeader();
+      renderProfileDashboardStats();
+      el.profileFeedback.textContent = "✓ Đã cập nhật hồ sơ!";
       el.profileFeedback.className = "text-xs font-semibold text-emerald-700";
     }
 
@@ -2947,50 +3178,9 @@
         return;
       }
 
-      if (res.items.length === 0) {
-        el.profileAttemptsList.innerHTML = `
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm text-slate-500">
-            Bạn chưa có lượt nộp bài nào được lưu. Hoàn thành bài Test Nhanh 15 Phút hoặc Đề V-ACT 120 câu để lưu kết quả tại đây.
-          </div>
-        `;
-        return;
-      }
-
-      el.profileAttemptsList.innerHTML = res.items
-        .map((item) => {
-          const mode = item.mode || item.exam_mode || "quick";
-          const correct = item.correct_count != null ? Number(item.correct_count) : Number(item.score || 0);
-          const total = Number(item.total_questions || 0);
-          const estScore = item.estimated_score != null ? Number(item.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : null);
-          const pct =
-            item.accuracy_pct != null
-              ? Number(item.accuracy_pct)
-              : total > 0
-              ? Math.round((correct / total) * 100)
-              : 0;
-          const isProMode = mode === "vact";
-          const modeBadge = isProMode
-            ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`
-            : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test 15p</span>`;
-          return `
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                  ${modeBadge}
-                  <span class="text-[11px] text-slate-400 font-medium tabular-nums">${formatDateTimeVi(item.created_at)}</span>
-                </div>
-                <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.exam_title || "Bài luyện tập V-ACT")}</div>
-              </div>
-              <div class="flex items-center gap-3 shrink-0 text-xs sm:text-sm tabular-nums">
-                <div class="sm:text-right">
-                  <div class="font-bold text-brand-900">${correct}/${total}${estScore != null ? ` <span class="text-xs font-semibold text-slate-500">(~${estScore}đ)</span>` : ""}</div>
-                  <div class="text-[11px] text-slate-500">${pct}% • ${formatMMSS(item.duration_seconds || 0)}</div>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      state.profileAttempts = res.items || [];
+      renderProfileDashboardStats();
+      renderProfileAttemptsList();
     }
 
     // --- Modal Quản trị Mã VIP (Admin) ---
@@ -4863,6 +5053,22 @@
     });
     el.formProfile.addEventListener("submit", handleSaveProfile);
     el.btnRefreshAttempts.addEventListener("click", loadProfileAttempts);
+    if (el.profileTargetPresets) {
+      el.profileTargetPresets.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-target-preset]");
+        if (!btn) return;
+        el.profileInputTarget.value = btn.dataset.targetPreset;
+        el.profileInputTarget.focus();
+      });
+    }
+    if (el.profileAttemptFilterBar) {
+      el.profileAttemptFilterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-attempt-filter]");
+        if (!btn) return;
+        state.profileAttemptFilter = btn.dataset.attemptFilter;
+        renderProfileAttemptsList();
+      });
+    }
 
     // Sự kiện Modal Quản trị Mã VIP (Admin)
     el.btnOpenAdmin.addEventListener("click", openAdminModal);
