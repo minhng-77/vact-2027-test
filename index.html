@@ -60,47 +60,60 @@
   <div id="app" class="min-h-screen flex flex-col">
 
     <!-- =========================================================
-         THANH ĐIỀU HƯỚNG CHÍNH (2 TAB: MIỄN PHÍ & TRẢ PHÍ)
+         THANH ĐIỀU HƯỚNG CHÍNH (3 TAB)
          ========================================================= -->
     <nav id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-xs">
-      <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
         <!-- Brand -->
-        <div class="flex items-center justify-between sm:justify-start gap-2.5">
+        <div class="flex items-center justify-between md:justify-start gap-2.5">
           <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm">
+            <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
               VA
             </span>
             <div class="leading-tight">
               <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">V-ACT 2027</div>
-              <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Luyện thi ĐGNL ĐHQG TP.HCM</div>
+              <div class="text-[11px] text-slate-500 font-medium hidden md:block">Luyện thi ĐGNL ĐHQG TP.HCM</div>
             </div>
           </div>
-          <span class="sm:hidden text-[11px] font-semibold text-slate-400">ĐGNL ĐHQG TP.HCM</span>
+          <span class="md:hidden text-[11px] font-semibold text-slate-400">ĐGNL ĐHQG TP.HCM</span>
         </div>
 
-        <!-- 2 Navigation Tabs -->
-        <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/70 gap-1" role="tablist" aria-label="Chế độ luyện thi">
+        <!-- 3 Navigation Tabs -->
+        <div class="grid grid-cols-3 md:inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/70 gap-1" role="tablist" aria-label="Chức năng V-ACT 2027">
           <button
             id="nav-tab-quick"
             type="button"
             role="tab"
             aria-selected="true"
-            class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[11px] sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer min-w-0"
           >
-            <span class="truncate">Test Nhanh 15 Phút</span>
-            <span class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
+            <span class="sm:hidden truncate">Test 15p</span>
+            <span class="hidden sm:inline truncate">Test Nhanh 15 Phút</span>
+            <span class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
           </button>
           <button
             id="nav-tab-vact"
             type="button"
             role="tab"
             aria-selected="false"
-            class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[11px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer min-w-0"
           >
-            <span class="truncate">Phòng Luyện Đề V-ACT</span>
-            <span id="nav-vact-badge" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase shrink-0">
+            <span class="sm:hidden truncate">Luyện Đề</span>
+            <span class="hidden sm:inline truncate">Phòng Luyện Đề V-ACT</span>
+            <span id="nav-vact-badge" class="inline-flex items-center gap-0.5 px-1 sm:px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] sm:text-[10px] font-bold uppercase shrink-0">
               PRO
             </span>
+          </button>
+          <button
+            id="nav-tab-lookup"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[11px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer min-w-0"
+          >
+            <span class="sm:hidden truncate">Quy đổi</span>
+            <span class="hidden sm:inline truncate">Tra cứu &amp; Quy đổi</span>
+            <span class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
           </button>
         </div>
       </div>
@@ -394,6 +407,339 @@
 
           <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
             <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÀN HÌNH 1C: TAB TRA CỨU & QUY ĐỔI ĐIỂM (MIỄN PHÍ)
+         ========================================================= -->
+    <section id="screen-lookup" class="hidden flex-1 px-3.5 py-5 sm:px-4 sm:py-8">
+      <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- =======================================================
+             KHU VỰC 1: CÔNG CỤ QUY ĐỔI ĐIỂM 2 CHIỀU & BÁCH PHÂN VỊ
+             ======================================================= -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-md shadow-slate-200/50 overflow-hidden">
+          <div class="h-1.5 w-full bg-gradient-to-r from-brand-600 via-indigo-500 to-emerald-500"></div>
+          <div class="p-5 sm:p-8 space-y-5">
+
+            <!-- Header & 2-Way Direction Toggle -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold mb-2">
+                  <span>Miễn phí • Dữ liệu ĐHQG-HCM 2026</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                  Quy Đổi Điểm V-ACT ⇄ TN THPT
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Tra cứu thứ hạng bách phân vị toàn quốc và quy đổi tương đương 5 tổ hợp chuẩn A00, A01, B00, C00, D01.
+                </p>
+              </div>
+            </div>
+
+            <!-- Direction Toggle (V-ACT -> THPT vs THPT -> V-ACT) -->
+            <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 border border-slate-200/70 gap-1" role="tablist" aria-label="Chiều quy đổi điểm">
+              <button
+                id="lookup-mode-vact-to-thpt"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer"
+              >
+                V-ACT → TN THPT
+              </button>
+              <button
+                id="lookup-mode-thpt-to-vact"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+              >
+                TN THPT → V-ACT (Mục tiêu)
+              </button>
+            </div>
+
+            <!-- INPUT PANEL 1: V-ACT -> THPT -->
+            <div id="panel-vact-to-thpt" class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <label for="input-vact-score" class="text-sm font-bold text-slate-800">
+                  Nhập điểm thi V-ACT của bạn <span class="font-normal text-slate-500">(27 – 1200)</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="input-vact-score"
+                    type="number"
+                    min="27"
+                    max="1200"
+                    step="1"
+                    value="900"
+                    inputmode="numeric"
+                    class="w-28 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-display font-extrabold text-base text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600"
+                  />
+                  <span class="text-xs font-semibold text-slate-500">/ 1200 điểm</span>
+                </div>
+              </div>
+
+              <!-- Synced Range Slider -->
+              <div class="space-y-1">
+                <input
+                  id="slider-vact-score"
+                  type="range"
+                  min="27"
+                  max="1200"
+                  step="1"
+                  value="900"
+                  aria-label="Thanh trượt chọn điểm V-ACT"
+                  class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 tabular-nums">
+                  <span>27</span>
+                  <span>600</span>
+                  <span>850</span>
+                  <span>1000</span>
+                  <span>1200</span>
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="flex flex-wrap items-center gap-1.5" id="vact-presets">
+                <span class="text-xs font-semibold text-slate-500 mr-1">Mốc nhanh:</span>
+                <button type="button" data-vact="700" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">700</button>
+                <button type="button" data-vact="800" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">800</button>
+                <button type="button" data-vact="850" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">850</button>
+                <button type="button" data-vact="900" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">900</button>
+                <button type="button" data-vact="950" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">950</button>
+                <button type="button" data-vact="1000" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">1000</button>
+              </div>
+            </div>
+
+            <!-- INPUT PANEL 2: THPT -> V-ACT (Mục tiêu ngược) -->
+            <div id="panel-thpt-to-vact" class="hidden rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <label for="input-thpt-score" class="text-sm font-bold text-slate-800">
+                  Nhập điểm thi TN THPT mục tiêu <span class="font-normal text-slate-500">(5,00 – 30,00)</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="input-thpt-score"
+                    type="number"
+                    min="5"
+                    max="30"
+                    step="0.05"
+                    value="25.00"
+                    inputmode="decimal"
+                    class="w-28 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-display font-extrabold text-base text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600"
+                  />
+                  <span class="text-xs font-semibold text-slate-500">/ 30,00 điểm</span>
+                </div>
+              </div>
+
+              <!-- Synced Range Slider -->
+              <div class="space-y-1">
+                <input
+                  id="slider-thpt-score"
+                  type="range"
+                  min="5"
+                  max="30"
+                  step="0.05"
+                  value="25"
+                  aria-label="Thanh trượt chọn điểm TN THPT"
+                  class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+                />
+                <div class="flex justify-between text-[11px] font-medium text-slate-400 tabular-nums">
+                  <span>5,00</span>
+                  <span>15,00</span>
+                  <span>20,00</span>
+                  <span>25,00</span>
+                  <span>30,00</span>
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="flex flex-wrap items-center gap-1.5" id="thpt-presets">
+                <span class="text-xs font-semibold text-slate-500 mr-1">Mốc nhanh:</span>
+                <button type="button" data-thpt="20" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">20,00</button>
+                <button type="button" data-thpt="22.5" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">22,50</button>
+                <button type="button" data-thpt="24" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">24,00</button>
+                <button type="button" data-thpt="25" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">25,00</button>
+                <button type="button" data-thpt="26.5" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">26,50</button>
+                <button type="button" data-thpt="28" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-bold text-slate-700 hover:text-brand-700 transition cursor-pointer">28,00</button>
+              </div>
+            </div>
+
+            <!-- 5 Combo Selector Buttons -->
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Chọn tổ hợp xét tuyển</div>
+              <div id="lookup-combo-buttons" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                <!-- Rendered by JS -->
+              </div>
+              <p id="lookup-combo-desc" class="text-xs text-slate-500 mt-2">
+                <!-- Rendered by JS -->
+              </p>
+            </div>
+
+            <!-- MAIN RESULT CARD -->
+            <div id="lookup-result-card" class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950 text-white p-5 sm:p-6 space-y-5 shadow-lg">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="lookup-top-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold">
+                    Top 10% — vượt 90% thí sinh
+                  </span>
+                  <span id="lookup-tier-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+                    Rất cạnh tranh
+                  </span>
+                </div>
+                <button
+                  id="btn-copy-lookup"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-lookup-label">Sao chép kết quả</span>
+                </button>
+              </div>
+
+              <!-- Primary Readout -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                <div>
+                  <div id="lookup-primary-label" class="text-xs uppercase tracking-wider text-indigo-200 font-semibold mb-1">
+                    Điểm TN THPT tổ hợp A00 tương đương
+                  </div>
+                  <div id="lookup-official-range" class="font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
+                    25,50 – 25,75
+                  </div>
+                </div>
+                <div class="sm:text-right">
+                  <div class="text-xs text-slate-300">Ước lượng nội suy tuyến tính (tham khảo)</div>
+                  <div id="lookup-interpolated-val" class="font-display text-xl sm:text-2xl font-bold text-emerald-300 tabular-nums mt-0.5">
+                    ~25,60 điểm
+                  </div>
+                </div>
+              </div>
+
+              <p id="lookup-result-note" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                <!-- Rendered by JS -->
+              </p>
+
+              <!-- Visual Score Spectrum Bar -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-[11px] text-slate-300 mb-2">
+                  <span>Vị trí trên phổ điểm V-ACT 2026 (193.802 thí sinh)</span>
+                  <span id="lookup-spectrum-vact-label" class="font-bold text-white tabular-nums">900 điểm</span>
+                </div>
+                <div class="relative pt-2 pb-1">
+                  <div class="w-full h-3 rounded-full bg-gradient-to-r from-rose-500 via-amber-400 via-60% to-emerald-400 overflow-hidden opacity-90"></div>
+                  <!-- Marker Pin -->
+                  <div
+                    id="lookup-spectrum-marker"
+                    class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300"
+                    style="left: 75%;"
+                  >
+                    <span class="w-4 h-4 rounded-full bg-white border-2 border-brand-600 shadow-md"></span>
+                  </div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-400 tabular-nums mt-1">
+                  <span>Top 100% (27)</span>
+                  <span>Top 50% (~666)</span>
+                  <span>Top 10% (~885)</span>
+                  <span>Top 1% (1139)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5-COMBO QUICK COMPARISON (Hiển thị ở chiều V-ACT -> THPT) -->
+            <div id="lookup-5combo-wrapper" class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xs sm:text-sm font-bold text-slate-700">
+                  So sánh nhanh cùng mức điểm V-ACT trên cả 5 tổ hợp
+                </h2>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">Bấm vào thẻ để chọn tổ hợp</span>
+              </div>
+              <div id="lookup-5combo-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- DYNAMIC FUNNEL CTA BOX -->
+            <div id="lookup-cta-box" class="rounded-2xl bg-indigo-50/80 border border-indigo-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Official Source Footnote -->
+            <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed pt-1 border-t border-slate-100">
+              <em>Dữ liệu theo Công văn 1540/ĐHQG-ĐT ngày 03/07/2026 của ĐHQG-HCM (dùng tham khảo cho kỳ thi V-ACT 2027).</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- =======================================================
+             KHU VỰC 2: TRA CỨU 112 TRƯỜNG ĐH/CĐ XÉT TUYỂN V-ACT
+             ======================================================= -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+              Danh Sách 112 Trường ĐH/CĐ Sử Dụng Điểm V-ACT
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Tìm nhanh bằng tên tiếng Việt không dấu hoặc tên viết tắt (VD: <span class="font-semibold text-slate-700">Bach Khoa, UIT, UEH, FTU, FPT, Cao Thang...</span>)
+            </p>
+          </div>
+
+          <!-- Instant Search Box -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              id="input-uni-search"
+              type="text"
+              autocomplete="off"
+              placeholder="Nhập tên trường hoặc viết tắt (VD: UEL, UEH, Bach Khoa, DH Hue...)"
+              class="w-full pl-10 pr-10 py-3 rounded-2xl border border-slate-300 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+            <button
+              id="btn-clear-uni-search"
+              type="button"
+              aria-label="Xóa từ khóa tìm kiếm"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center transition cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- 4 Filter Pills with Live Counts -->
+          <div class="flex flex-wrap gap-1.5 sm:gap-2" id="uni-filter-bar">
+            <button id="uni-filter-all" type="button" data-group="all" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">Tất cả (112)</button>
+            <button id="uni-filter-dhqg" type="button" data-group="dhqg" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">ĐHQG-HCM (8)</button>
+            <button id="uni-filter-uni" type="button" data-group="uni" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">ĐH ngoài hệ thống (94)</button>
+            <button id="uni-filter-college" type="button" data-group="college" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">Cao đẳng (10)</button>
+          </div>
+
+          <!-- Result Count Line -->
+          <div id="uni-result-summary" class="text-xs font-semibold text-slate-500">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Universities List -->
+          <div id="uni-list" class="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 overflow-hidden bg-slate-50/30">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Show More / Collapse Button -->
+          <div id="uni-show-more-wrap" class="hidden flex justify-center pt-1">
+            <button
+              id="btn-uni-show-more"
+              type="button"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+            >
+              Xem thêm tất cả
+            </button>
           </div>
         </div>
 
@@ -919,6 +1265,8 @@
 
   </div>
 
+  <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
+  <script src="./vact-lookup-data.js"></script>
   <!-- Kho câu hỏi Phòng Luyện Đề V-ACT (tách riêng để dễ nạp thêm câu hỏi) -->
   <script src="./question-bank.js"></script>
 
@@ -1176,7 +1524,17 @@
       timerInterval: null,
       isSubmitted: false,
       autoSubmitted: false,
-      reviewFilter: "all" // "all" | "wrong" | "flagged"
+      reviewFilter: "all", // "all" | "wrong" | "flagged"
+
+      // Trạng thái Tab 3: Tra cứu & Quy đổi điểm
+      lookupDirection: "vact-to-thpt", // "vact-to-thpt" | "thpt-to-vact"
+      lookupVactScore: 900,
+      lookupThptScore: 25.0,
+      lookupCombo: "A00",
+      lastLookupSummaryText: "",
+      uniSearchQuery: "",
+      uniGroupFilter: "all", // "all" | "dhqg" | "uni" | "college"
+      uniShowAll: false
     };
 
     // =========================================================
@@ -1186,10 +1544,12 @@
       mainNavbar: document.getElementById("main-navbar"),
       navTabQuick: document.getElementById("nav-tab-quick"),
       navTabVact: document.getElementById("nav-tab-vact"),
+      navTabLookup: document.getElementById("nav-tab-lookup"),
       navVactBadge: document.getElementById("nav-vact-badge"),
 
       screenStart: document.getElementById("screen-start"),
       screenVact: document.getElementById("screen-vact"),
+      screenLookup: document.getElementById("screen-lookup"),
       screenQuiz: document.getElementById("screen-quiz"),
       screenResult: document.getElementById("screen-result"),
 
@@ -1209,6 +1569,45 @@
       btnStartRandomVact: document.getElementById("btn-start-random-vact"),
       btnRandomVactLabel: document.getElementById("btn-random-vact-label"),
       vactFixedExamsGrid: document.getElementById("vact-fixed-exams-grid"),
+
+      // Tab 3: Tra cứu & Quy đổi điểm
+      lookupModeVactToThpt: document.getElementById("lookup-mode-vact-to-thpt"),
+      lookupModeThptToVact: document.getElementById("lookup-mode-thpt-to-vact"),
+      panelVactToThpt: document.getElementById("panel-vact-to-thpt"),
+      panelThptToVact: document.getElementById("panel-thpt-to-vact"),
+      inputVactScore: document.getElementById("input-vact-score"),
+      sliderVactScore: document.getElementById("slider-vact-score"),
+      vactPresets: document.getElementById("vact-presets"),
+      inputThptScore: document.getElementById("input-thpt-score"),
+      sliderThptScore: document.getElementById("slider-thpt-score"),
+      thptPresets: document.getElementById("thpt-presets"),
+      lookupComboButtons: document.getElementById("lookup-combo-buttons"),
+      lookupComboDesc: document.getElementById("lookup-combo-desc"),
+      lookupTopBadge: document.getElementById("lookup-top-badge"),
+      lookupTierBadge: document.getElementById("lookup-tier-badge"),
+      btnCopyLookup: document.getElementById("btn-copy-lookup"),
+      copyLookupLabel: document.getElementById("copy-lookup-label"),
+      lookupPrimaryLabel: document.getElementById("lookup-primary-label"),
+      lookupOfficialRange: document.getElementById("lookup-official-range"),
+      lookupInterpolatedVal: document.getElementById("lookup-interpolated-val"),
+      lookupResultNote: document.getElementById("lookup-result-note"),
+      lookupSpectrumVactLabel: document.getElementById("lookup-spectrum-vact-label"),
+      lookupSpectrumMarker: document.getElementById("lookup-spectrum-marker"),
+      lookup5ComboWrapper: document.getElementById("lookup-5combo-wrapper"),
+      lookup5ComboGrid: document.getElementById("lookup-5combo-grid"),
+      lookupCtaBox: document.getElementById("lookup-cta-box"),
+
+      inputUniSearch: document.getElementById("input-uni-search"),
+      btnClearUniSearch: document.getElementById("btn-clear-uni-search"),
+      uniFilterBar: document.getElementById("uni-filter-bar"),
+      uniFilterAll: document.getElementById("uni-filter-all"),
+      uniFilterDhqg: document.getElementById("uni-filter-dhqg"),
+      uniFilterUni: document.getElementById("uni-filter-uni"),
+      uniFilterCollege: document.getElementById("uni-filter-college"),
+      uniResultSummary: document.getElementById("uni-result-summary"),
+      uniList: document.getElementById("uni-list"),
+      uniShowMoreWrap: document.getElementById("uni-show-more-wrap"),
+      btnUniShowMore: document.getElementById("btn-uni-show-more"),
 
       // Modal hướng dẫn Zalo
       zaloGuideModal: document.getElementById("zalo-guide-modal"),
@@ -1293,6 +1692,17 @@
         .replace(/'/g, "&#039;");
     }
 
+    /** Bỏ dấu tiếng Việt để tìm kiếm không dấu chính xác */
+    function normalizeVi(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+    }
+
     /** Định dạng câu hỏi: biến phần [từ] ở câu tìm lỗi sai thành gạch chân rõ đẹp */
     function formatQuestionText(rawText) {
       const safe = escapeHtml(rawText);
@@ -1321,6 +1731,7 @@
     function showScreen(screenName) {
       el.screenStart.classList.add("hidden");
       el.screenVact.classList.add("hidden");
+      el.screenLookup.classList.add("hidden");
       el.screenQuiz.classList.add("hidden");
       el.screenResult.classList.add("hidden");
 
@@ -1333,34 +1744,43 @@
 
       if (screenName === "start") el.screenStart.classList.remove("hidden");
       if (screenName === "vact") el.screenVact.classList.remove("hidden");
+      if (screenName === "lookup") el.screenLookup.classList.remove("hidden");
       if (screenName === "quiz") el.screenQuiz.classList.remove("hidden");
       if (screenName === "result") el.screenResult.classList.remove("hidden");
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /** Chuyển giữa 2 Tab chính trên thanh điều hướng */
+    /** Chuyển giữa 3 Tab chính trên thanh điều hướng */
     function switchTab(tabName) {
       stopTimer();
       state.activeTab = tabName;
 
       const activeTabClass =
-        "inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer";
+        "inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[11px] sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer min-w-0";
       const idleTabClass =
-        "inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        "inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[11px] sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer min-w-0";
+
+      const tabs = [
+        { key: "quick", node: el.navTabQuick },
+        { key: "vact", node: el.navTabVact },
+        { key: "lookup", node: el.navTabLookup }
+      ];
+
+      tabs.forEach(({ key, node }) => {
+        const isActive = key === tabName;
+        node.className = isActive ? activeTabClass : idleTabClass;
+        node.setAttribute("aria-selected", String(isActive));
+      });
 
       if (tabName === "vact") {
-        el.navTabQuick.className = idleTabClass;
-        el.navTabQuick.setAttribute("aria-selected", "false");
-        el.navTabVact.className = activeTabClass;
-        el.navTabVact.setAttribute("aria-selected", "true");
         renderVactRoom();
         showScreen("vact");
+      } else if (tabName === "lookup") {
+        renderLookupConverter();
+        renderUniversityList();
+        showScreen("lookup");
       } else {
-        el.navTabQuick.className = activeTabClass;
-        el.navTabQuick.setAttribute("aria-selected", "true");
-        el.navTabVact.className = idleTabClass;
-        el.navTabVact.setAttribute("aria-selected", "false");
         showScreen("start");
       }
     }
@@ -2481,12 +2901,471 @@
       }
     });
 
+    // =========================================================
+    // TAB 3: TRA CỨU & QUY ĐỔI ĐIỂM V-ACT 2026 (2 CHIỀU + 112 TRƯỜNG)
+    // =========================================================
+
+    function getTierMetaByPercentile(p) {
+      if (p <= 5) {
+        return {
+          label: "Xuất sắc • Top đầu",
+          badgeClass: "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30"
+        };
+      }
+      if (p <= 15) {
+        return {
+          label: "Rất cạnh tranh",
+          badgeClass: "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-sky-400/20 text-sky-200 border border-sky-400/30"
+        };
+      }
+      if (p <= 35) {
+        return {
+          label: "Khá tốt",
+          badgeClass: "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-400/20 text-indigo-200 border border-indigo-400/30"
+        };
+      }
+      if (p <= 60) {
+        return {
+          label: "Trung bình khá",
+          badgeClass: "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-400/30"
+        };
+      }
+      return {
+        label: "Cần bứt phá",
+        badgeClass: "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-rose-400/20 text-rose-200 border border-rose-400/30"
+      };
+    }
+
+    function renderLookupConverter() {
+      const data = window.VACT_LOOKUP_DATA;
+      if (!data) return;
+
+      const isVactToThpt = state.lookupDirection === "vact-to-thpt";
+
+      // 1. Toggle chiều quy đổi
+      const dirActive = "px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer";
+      const dirIdle = "px-3 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      el.lookupModeVactToThpt.className = isVactToThpt ? dirActive : dirIdle;
+      el.lookupModeVactToThpt.setAttribute("aria-selected", String(isVactToThpt));
+      el.lookupModeThptToVact.className = !isVactToThpt ? dirActive : dirIdle;
+      el.lookupModeThptToVact.setAttribute("aria-selected", String(!isVactToThpt));
+
+      if (isVactToThpt) {
+        el.panelVactToThpt.classList.remove("hidden");
+        el.panelThptToVact.classList.add("hidden");
+      } else {
+        el.panelVactToThpt.classList.add("hidden");
+        el.panelThptToVact.classList.remove("hidden");
+      }
+
+      // 2. Render 5 nút tổ hợp
+      el.lookupComboButtons.innerHTML = data.META.comboOrder
+        .map((code) => {
+          const active = code === state.lookupCombo;
+          const cls = active
+            ? "py-2.5 px-2 min-h-[42px] rounded-xl bg-brand-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            : "py-2.5 px-2 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-display font-bold text-xs sm:text-sm transition cursor-pointer";
+          return `<button type="button" data-combo="${code}" class="${cls}" aria-pressed="${active}">${code}</button>`;
+        })
+        .join("");
+
+      const activeComboMeta = data.CONVERSION_2026[state.lookupCombo];
+      el.lookupComboDesc.textContent = `Tổ hợp ${activeComboMeta.code}: ${activeComboMeta.name}`;
+
+      // 3. Tính toán kết quả theo chiều đang chọn
+      let refVactForSpectrum = state.lookupVactScore;
+      let nationalPct = null;
+
+      if (isVactToThpt) {
+        const vactScore = Math.max(27, Math.min(1200, Math.round(Number(state.lookupVactScore) || 900)));
+        refVactForSpectrum = vactScore;
+        nationalPct = data.lookupPercentile(vactScore);
+        const conv = data.convertVactToThpt(vactScore, state.lookupCombo);
+
+        if (nationalPct.status === "above_max") {
+          el.lookupTopBadge.textContent = "Top 1% (vượt mốc cao nhất 2026)";
+        } else {
+          el.lookupTopBadge.textContent = `Top ${nationalPct.p}% — vượt ${nationalPct.beatPct}% thí sinh`;
+        }
+
+        const tier = getTierMetaByPercentile(nationalPct.p);
+        el.lookupTierBadge.textContent = tier.label;
+        el.lookupTierBadge.className = tier.badgeClass;
+
+        el.lookupPrimaryLabel.textContent = `Điểm TN THPT tổ hợp ${conv.comboCode} tương đương`;
+        el.lookupOfficialRange.textContent = conv.officialRangeText;
+        el.lookupInterpolatedVal.textContent =
+          conv.status === "above_max"
+            ? `≥ ${data.formatVnScore(conv.interpolated)} điểm`
+            : conv.status === "below_min"
+            ? `≤ ${data.formatVnScore(conv.interpolated)} điểm`
+            : `~${data.formatVnScore(conv.interpolated)} điểm`;
+        el.lookupResultNote.textContent = `${conv.note} Giá trị ước lượng nội suy tuyến tính mang tính tham khảo trong khoảng chính thức.`;
+        el.lookupSpectrumVactLabel.textContent = `${vactScore} điểm V-ACT`;
+
+        // 5-combo comparison cards
+        el.lookup5ComboWrapper.classList.remove("hidden");
+        el.lookup5ComboGrid.innerHTML = data.META.comboOrder
+          .map((code) => {
+            const c = data.convertVactToThpt(vactScore, code);
+            const isSelected = code === state.lookupCombo;
+            const cardCls = isSelected
+              ? "p-3 rounded-2xl border-2 border-brand-600 bg-brand-50/70 text-left transition cursor-pointer"
+              : "p-3 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-brand-300 hover:bg-white text-left transition cursor-pointer";
+            const interpText =
+              c.status === "above_max"
+                ? `≥ ${data.formatVnScore(c.interpolated)}`
+                : c.status === "below_min"
+                ? `≤ ${data.formatVnScore(c.interpolated)}`
+                : `~${data.formatVnScore(c.interpolated)}`;
+            return `
+              <button type="button" data-compare-combo="${code}" class="${cardCls}">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="font-display font-extrabold text-xs ${isSelected ? "text-brand-700" : "text-slate-700"}">${code}</span>
+                  <span class="text-[10px] font-bold text-slate-400">Top ${c.p}%</span>
+                </div>
+                <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 tabular-nums">${c.officialRangeText}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Nội suy: ${interpText}</div>
+              </button>
+            `;
+          })
+          .join("");
+
+        state.lastLookupSummaryText =
+          `Điểm V-ACT ${vactScore}/1200 (${el.lookupTopBadge.textContent}) ≈ ${conv.officialRangeText} điểm TN THPT tổ hợp ${conv.comboCode} (ước lượng ~${data.formatVnScore(conv.interpolated)}). Tra cứu miễn phí tại: ${window.location.href}`;
+      } else {
+        const thptScore = Math.max(5, Math.min(30, Math.round((Number(state.lookupThptScore) || 25) * 100) / 100));
+        const rev = data.convertThptToVact(thptScore, state.lookupCombo);
+        refVactForSpectrum = rev.interpolated;
+        nationalPct = data.lookupPercentile(refVactForSpectrum);
+
+        if (nationalPct.status === "above_max") {
+          el.lookupTopBadge.textContent = "Top 1% (vượt mốc cao nhất 2026)";
+        } else {
+          el.lookupTopBadge.textContent = `Mục tiêu Top ${nationalPct.p}% — vượt ${nationalPct.beatPct}% thí sinh`;
+        }
+
+        const tier = getTierMetaByPercentile(nationalPct.p);
+        el.lookupTierBadge.textContent = tier.label;
+        el.lookupTierBadge.className = tier.badgeClass;
+
+        el.lookupPrimaryLabel.textContent = `Mức điểm V-ACT cần đạt (tương đương ${data.formatVnScore(thptScore)} điểm ${rev.comboCode})`;
+        el.lookupOfficialRange.textContent = `${rev.officialRangeText} điểm`;
+        el.lookupInterpolatedVal.textContent =
+          rev.status === "above_max"
+            ? `≥ ${rev.interpolated} điểm V-ACT`
+            : rev.status === "below_min"
+            ? `≤ ${rev.interpolated} điểm V-ACT`
+            : `~${rev.interpolated} điểm V-ACT`;
+        el.lookupResultNote.textContent = `${rev.note} Giá trị nội suy tuyến tính là điểm mục tiêu tham khảo để lập kế hoạch ôn tập V-ACT 2027.`;
+        el.lookupSpectrumVactLabel.textContent = `Mục tiêu ~${rev.interpolated} điểm V-ACT`;
+
+        el.lookup5ComboWrapper.classList.add("hidden");
+
+        state.lastLookupSummaryText =
+          `Mục tiêu ${data.formatVnScore(thptScore)} điểm TN THPT tổ hợp ${rev.comboCode} cần đạt ${rev.officialRangeText} điểm V-ACT (ước lượng ~${rev.interpolated} điểm, ${el.lookupTopBadge.textContent}). Tra cứu miễn phí tại: ${window.location.href}`;
+      }
+
+      // 4. Cập nhật vị trí marker trên thanh phổ điểm trực quan (theo bách phân vị: Top 100% -> 2%, Top 1% -> 98%)
+      const markerPct = Math.max(2, Math.min(98, 100 - nationalPct.p + 1));
+      el.lookupSpectrumMarker.style.left = `${markerPct}%`;
+
+      // 5. Khối dẫn phễu (CTA động dựa theo mức điểm người dùng vừa tra)
+      if (refVactForSpectrum < 800) {
+        el.lookupCtaBox.innerHTML = `
+          <div>
+            <div class="font-display font-bold text-slate-900 text-sm sm:text-base">
+              Muốn bứt phá vượt mốc 850+ điểm V-ACT 2027?
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Làm ngay bài Test Nhanh 15 Phút để bắt đúng điểm yếu Toán, Logic &amp; Tiếng Anh trước khi luyện đề full.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" data-goto-tab="quick" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+              Test Nhanh 15 Phút →
+            </button>
+            <button type="button" data-goto-tab="vact" class="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Phòng Luyện Đề 120 câu
+            </button>
+          </div>
+        `;
+      } else {
+        el.lookupCtaBox.innerHTML = `
+          <div>
+            <div class="font-display font-bold text-slate-900 text-sm sm:text-base">
+              Mục tiêu ${refVactForSpectrum}+ rất cạnh tranh — hãy rèn sức bền phòng thi 150 phút!
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Trải nghiệm Phòng Luyện Đề V-ACT 120 câu bấm giờ chuẩn ĐHQG-HCM hoặc kiểm tra phản xạ nhanh 15 phút ngay.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" data-goto-tab="vact" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+              Vào Phòng Luyện Đề 120 câu →
+            </button>
+            <button type="button" data-goto-tab="quick" class="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Test Nhanh 15 Phút
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    async function copyLookupSummary() {
+      const text = state.lastLookupSummaryText;
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        el.copyLookupLabel.textContent = "✓ Đã sao chép!";
+        setTimeout(() => {
+          el.copyLookupLabel.textContent = "Sao chép kết quả";
+        }, 2000);
+      } catch (err) {
+        console.warn("Không thể sao chép:", err);
+      }
+    }
+
+    /** Vẽ danh sách 112 trường ĐH/CĐ với tìm kiếm không dấu + từ khóa viết tắt + lọc nhóm */
+    function renderUniversityList() {
+      const data = window.VACT_LOOKUP_DATA;
+      if (!data) return;
+
+      const allUnis = data.UNIVERSITIES_2026;
+      const queryNorm = normalizeVi(state.uniSearchQuery);
+
+      // Hiện/ẩn nút xóa nhanh trong ô tìm kiếm
+      if (state.uniSearchQuery.length > 0) {
+        el.btnClearUniSearch.classList.remove("hidden");
+      } else {
+        el.btnClearUniSearch.classList.add("hidden");
+      }
+
+      // Lọc theo từ khóa trước để tính số lượng động cho từng nút nhóm
+      const matchedByQuery = queryNorm
+        ? allUnis.filter((u) => {
+            const haystack = normalizeVi(`${u.name} ${u.keywords || ""}`);
+            return queryNorm.split(/\s+/).every((token) => haystack.includes(token));
+          })
+        : allUnis;
+
+      const countAll = matchedByQuery.length;
+      const countDhqg = matchedByQuery.filter((u) => u.group === "dhqg").length;
+      const countUni = matchedByQuery.filter((u) => u.group === "uni").length;
+      const countCollege = matchedByQuery.filter((u) => u.group === "college").length;
+
+      el.uniFilterAll.textContent = `Tất cả (${countAll})`;
+      el.uniFilterDhqg.textContent = `ĐHQG-HCM (${countDhqg})`;
+      el.uniFilterUni.textContent = `ĐH ngoài hệ thống (${countUni})`;
+      el.uniFilterCollege.textContent = `Cao đẳng (${countCollege})`;
+
+      const pillActive = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer";
+      const pillIdle = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
+      el.uniFilterAll.className = state.uniGroupFilter === "all" ? pillActive : pillIdle;
+      el.uniFilterDhqg.className = state.uniGroupFilter === "dhqg" ? pillActive : pillIdle;
+      el.uniFilterUni.className = state.uniGroupFilter === "uni" ? pillActive : pillIdle;
+      el.uniFilterCollege.className = state.uniGroupFilter === "college" ? pillActive : pillIdle;
+
+      const filtered =
+        state.uniGroupFilter === "all"
+          ? matchedByQuery
+          : matchedByQuery.filter((u) => u.group === state.uniGroupFilter);
+
+      const DEFAULT_LIMIT = 20;
+      const visible = state.uniShowAll ? filtered : filtered.slice(0, DEFAULT_LIMIT);
+
+      if (filtered.length === 0) {
+        el.uniResultSummary.textContent = "Không tìm thấy đơn vị nào phù hợp.";
+        el.uniList.innerHTML = `
+          <div class="p-6 text-center text-sm text-slate-500 bg-white">
+            Không tìm thấy trường nào khớp với "<strong>${escapeHtml(state.uniSearchQuery)}</strong>". Hãy thử từ khóa ngắn hơn (VD: <em>Bach Khoa, UEH, FPT...</em>).
+          </div>
+        `;
+        el.uniShowMoreWrap.classList.add("hidden");
+        return;
+      }
+
+      el.uniResultSummary.textContent = `Đang hiển thị ${visible.length} / ${filtered.length} đơn vị`;
+
+      const groupMeta = {
+        dhqg: {
+          label: "ĐHQG-HCM",
+          badge: "bg-indigo-100 text-indigo-700 border border-indigo-200"
+        },
+        uni: {
+          label: "ĐH ngoài hệ thống",
+          badge: "bg-emerald-100 text-emerald-800 border border-emerald-200"
+        },
+        college: {
+          label: "Cao đẳng",
+          badge: "bg-amber-100 text-amber-800 border border-amber-200"
+        }
+      };
+
+      el.uniList.innerHTML = visible
+        .map((u) => {
+          const gm = groupMeta[u.group] || groupMeta.uni;
+          return `
+            <div class="px-3.5 sm:px-4 py-3 bg-white hover:bg-slate-50/80 flex items-center justify-between gap-3 transition">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                  ${u.stt}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(u.name)}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold shrink-0 whitespace-nowrap ${gm.badge}">
+                ${gm.label}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (filtered.length > DEFAULT_LIMIT) {
+        el.uniShowMoreWrap.classList.remove("hidden");
+        el.btnUniShowMore.textContent = state.uniShowAll
+          ? "Thu gọn danh sách"
+          : `Xem thêm tất cả (${filtered.length} đơn vị)`;
+      } else {
+        el.uniShowMoreWrap.classList.add("hidden");
+      }
+    }
+
+    // Sự kiện Tab 3: Điều hướng, Quy đổi 2 chiều & Tra cứu 112 trường
+    el.navTabLookup.addEventListener("click", () => switchTab("lookup"));
+
+    el.lookupModeVactToThpt.addEventListener("click", () => {
+      state.lookupDirection = "vact-to-thpt";
+      renderLookupConverter();
+    });
+
+    el.lookupModeThptToVact.addEventListener("click", () => {
+      state.lookupDirection = "thpt-to-vact";
+      renderLookupConverter();
+    });
+
+    el.inputVactScore.addEventListener("input", () => {
+      const val = Number(el.inputVactScore.value);
+      if (Number.isFinite(val)) {
+        state.lookupVactScore = val;
+        el.sliderVactScore.value = String(Math.max(27, Math.min(1200, Math.round(val))));
+        renderLookupConverter();
+      }
+    });
+
+    el.sliderVactScore.addEventListener("input", () => {
+      const val = Number(el.sliderVactScore.value);
+      state.lookupVactScore = val;
+      el.inputVactScore.value = String(val);
+      renderLookupConverter();
+    });
+
+    el.vactPresets.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-vact]");
+      if (!btn) return;
+      const val = Number(btn.dataset.vact);
+      state.lookupVactScore = val;
+      el.inputVactScore.value = String(val);
+      el.sliderVactScore.value = String(val);
+      renderLookupConverter();
+    });
+
+    el.inputThptScore.addEventListener("input", () => {
+      const val = Number(el.inputThptScore.value);
+      if (Number.isFinite(val)) {
+        state.lookupThptScore = val;
+        el.sliderThptScore.value = String(Math.max(5, Math.min(30, val)));
+        renderLookupConverter();
+      }
+    });
+
+    el.sliderThptScore.addEventListener("input", () => {
+      const val = Number(el.sliderThptScore.value);
+      state.lookupThptScore = val;
+      el.inputThptScore.value = val.toFixed(2);
+      renderLookupConverter();
+    });
+
+    el.thptPresets.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-thpt]");
+      if (!btn) return;
+      const val = Number(btn.dataset.thpt);
+      state.lookupThptScore = val;
+      el.inputThptScore.value = val.toFixed(2);
+      el.sliderThptScore.value = String(val);
+      renderLookupConverter();
+    });
+
+    el.lookupComboButtons.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-combo]");
+      if (!btn) return;
+      state.lookupCombo = btn.dataset.combo;
+      renderLookupConverter();
+    });
+
+    el.lookup5ComboGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-compare-combo]");
+      if (!btn) return;
+      state.lookupCombo = btn.dataset.compareCombo;
+      renderLookupConverter();
+    });
+
+    el.btnCopyLookup.addEventListener("click", copyLookupSummary);
+
+    el.lookupCtaBox.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-goto-tab]");
+      if (!btn) return;
+      switchTab(btn.dataset.gotoTab);
+    });
+
+    el.inputUniSearch.addEventListener("input", () => {
+      state.uniSearchQuery = el.inputUniSearch.value;
+      state.uniShowAll = false;
+      renderUniversityList();
+    });
+
+    el.btnClearUniSearch.addEventListener("click", () => {
+      state.uniSearchQuery = "";
+      el.inputUniSearch.value = "";
+      state.uniShowAll = false;
+      renderUniversityList();
+      el.inputUniSearch.focus();
+    });
+
+    el.uniFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-group]");
+      if (!btn) return;
+      state.uniGroupFilter = btn.dataset.group;
+      state.uniShowAll = false;
+      renderUniversityList();
+    });
+
+    el.btnUniShowMore.addEventListener("click", () => {
+      state.uniShowAll = !state.uniShowAll;
+      renderUniversityList();
+    });
+
     // Khởi tạo ứng dụng
     (function initApp() {
       loadProAccessState();
       el.btnContactZalo.href = CONTACT_ZALO_URL;
       el.btnGuideZaloLink.href = CONTACT_ZALO_URL;
       renderVactRoom();
+      renderLookupConverter();
+      renderUniversityList();
     })();
   </script>
 </body>
