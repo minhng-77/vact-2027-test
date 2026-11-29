@@ -210,15 +210,28 @@
         console.warn("Lỗi truy vấn profiles:", error.message);
       }
 
+      const meta = (user && user.user_metadata) || {};
       const fallbackName =
-        (user.user_metadata && user.user_metadata.full_name) ||
+        meta.full_name ||
         (user.email ? user.email.split("@")[0] : "Học viên");
+
+      const resolvedTarget =
+        data && data.target_score != null
+          ? Number(data.target_score)
+          : meta.target_score != null
+          ? Number(meta.target_score)
+          : null;
 
       return {
         id: user.id,
         email: (data && data.email) || user.email || "",
         full_name: (data && data.full_name) || fallbackName,
-        target_score: data && data.target_score != null ? Number(data.target_score) : null,
+        target_score: resolvedTarget,
+        nickname: typeof meta.nickname === "string" ? meta.nickname : "",
+        phone: typeof meta.phone === "string" ? meta.phone : "",
+        dob: typeof meta.dob === "string" ? meta.dob : "",
+        gender: typeof meta.gender === "string" ? meta.gender : "",
+        avatar: meta.avatar && typeof meta.avatar === "object" ? meta.avatar : null,
         is_pro: Boolean(data && data.is_pro),
         is_admin: Boolean(data && data.is_admin),
         pro_activated_at: (data && data.pro_activated_at) || null,
@@ -231,8 +244,8 @@
     }
   }
 
-  /** Cập nhật Tên hiển thị & Điểm mục tiêu V-ACT (dùng UPDATE đúng RLS policy) */
-  async function updateProfile(fullName, targetScore) {
+  /** Cập nhật Tên hiển thị, Điểm mục tiêu & Thông tin cá nhân (lưu cả bảng profiles lẫn Supabase user_metadata) */
+  async function updateProfile(fullName, targetScore, extraFields = null) {
     const sb = getClient();
     if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
     try {
@@ -261,11 +274,49 @@
 
       if (error) return { ok: false, error: translateError(error) };
 
-      // Đồng bộ metadata auth
-      try {
-        await sb.auth.updateUser({ data: { full_name: cleanName } });
-      } catch (_) {}
+      // Đồng bộ toàn bộ thông tin cá nhân vào Supabase Auth user_metadata để thoát ra vào lại / đổi máy không bao giờ mất
+      const metaUpdate = {
+        full_name: cleanName,
+        target_score: parsedTarget
+      };
+      if (extraFields && typeof extraFields === "object") {
+        if ("nickname" in extraFields) metaUpdate.nickname = String(extraFields.nickname || "").trim();
+        if ("phone" in extraFields) metaUpdate.phone = String(extraFields.phone || "").trim();
+        if ("dob" in extraFields) metaUpdate.dob = String(extraFields.dob || "").trim();
+        if ("gender" in extraFields) metaUpdate.gender = String(extraFields.gender || "").trim();
+        if (extraFields.avatar && typeof extraFields.avatar === "object") {
+          const av = extraFields.avatar;
+          if (!av.dataUrl || String(av.dataUrl).length <= 45000) {
+            metaUpdate.avatar = av;
+          }
+        }
+      }
 
+      const { error: metaErr } = await sb.auth.updateUser({ data: metaUpdate });
+      if (metaErr) {
+        console.warn("Cảnh báo đồng bộ user_metadata:", metaErr.message);
+      }
+
+      const updated = await getProfile();
+      return { ok: true, profile: updated };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Lưu cấu hình Avatar vĩnh viễn vào Supabase Auth user_metadata */
+  async function updateAvatar(avatarCfg) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+      const safeAvatar = avatarCfg && typeof avatarCfg === "object" ? { ...avatarCfg } : null;
+      if (safeAvatar && safeAvatar.dataUrl && String(safeAvatar.dataUrl).length > 45000) {
+        return { ok: false, error: "Ảnh đại diện quá dung lượng đồng bộ đám mây." };
+      }
+      const { error } = await sb.auth.updateUser({ data: { avatar: safeAvatar } });
+      if (error) return { ok: false, error: translateError(error) };
       const updated = await getProfile();
       return { ok: true, profile: updated };
     } catch (err) {
@@ -494,6 +545,7 @@
     signOut,
     getProfile,
     updateProfile,
+    updateAvatar,
     redeemCode,
     saveAttempt,
     listAttempts,

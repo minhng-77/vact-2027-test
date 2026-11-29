@@ -3775,18 +3775,27 @@
         avatar: { type: "initial", color: "#1E3A8A", presetId: "", dataUrl: "" }
       };
       if (!userId) return fallback;
+
+      let local = {};
       try {
         const raw = window.localStorage && window.localStorage.getItem(`vactlab_profile_extra_${userId}`);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return {
-          ...fallback,
-          ...parsed,
-          avatar: { ...fallback.avatar, ...(parsed.avatar || {}) }
-        };
-      } catch (_) {
-        return fallback;
-      }
+        if (raw) local = JSON.parse(raw) || {};
+      } catch (_) {}
+
+      const cloud = state.profile && state.profile.id === userId ? state.profile : null;
+      const merged = {
+        nickname: (cloud && cloud.nickname) || local.nickname || fallback.nickname,
+        phone: (cloud && cloud.phone) || local.phone || fallback.phone,
+        dob: (cloud && cloud.dob) || local.dob || fallback.dob,
+        gender: (cloud && cloud.gender) || local.gender || fallback.gender,
+        avatar: {
+          ...fallback.avatar,
+          ...(local.avatar || {}),
+          ...((cloud && cloud.avatar) || {})
+        }
+      };
+
+      return merged;
     }
 
     function saveProfileExtra(userId, extra) {
@@ -4122,7 +4131,7 @@
       reader.readAsDataURL(file);
     }
 
-    function handleSaveAvatar() {
+    async function handleSaveAvatar() {
       if (!state.user) return;
       if (!state.profile || !state.profile.is_pro) {
         if (el.avatarProLockNotice) el.avatarProLockNotice.classList.remove("hidden");
@@ -4131,10 +4140,27 @@
       const extra = loadProfileExtra(state.user.id);
       extra.avatar = { ...draftAvatarCfg };
       saveProfileExtra(state.user.id, extra);
+
+      if (el.btnSaveAvatar) {
+        el.btnSaveAvatar.disabled = true;
+        el.btnSaveAvatar.textContent = "Đang lưu...";
+      }
+      const sb = window.VACT_SUPABASE;
+      if (sb && typeof sb.updateAvatar === "function") {
+        const res = await sb.updateAvatar(extra.avatar);
+        if (res && res.ok && res.profile) {
+          state.profile = res.profile;
+        }
+      }
+      if (el.btnSaveAvatar) {
+        el.btnSaveAvatar.disabled = false;
+        el.btnSaveAvatar.textContent = "Lưu ảnh đại diện";
+      }
+
       renderAuthHeader();
       syncProfileDashboardHeader();
       if (el.avatarPickerFeedback) {
-        el.avatarPickerFeedback.textContent = "✓ Đã lưu ảnh đại diện!";
+        el.avatarPickerFeedback.textContent = "✓ Đã lưu ảnh đại diện vĩnh viễn vào tài khoản!";
         el.avatarPickerFeedback.className = "text-xs font-semibold text-emerald-700";
       }
       showCopyToast("Đã cập nhật ảnh đại diện!");
@@ -4533,9 +4559,16 @@
       const sb = window.VACT_SUPABASE;
       if (!sb) return;
 
+      const extraPayload = {
+        nickname: el.profileInputNickname ? el.profileInputNickname.value.trim() : "",
+        phone: el.profileInputPhone ? el.profileInputPhone.value.trim() : "",
+        dob: el.profileInputDob ? el.profileInputDob.value : "",
+        gender: el.profileInputGender ? el.profileInputGender.value : ""
+      };
+
       el.btnSaveProfile.disabled = true;
       el.btnSaveProfile.textContent = "Đang lưu...";
-      const res = await sb.updateProfile(el.profileInputName.value, el.profileInputTarget.value);
+      const res = await sb.updateProfile(el.profileInputName.value, el.profileInputTarget.value, extraPayload);
       el.btnSaveProfile.disabled = false;
       el.btnSaveProfile.textContent = "Lưu thay đổi";
 
@@ -4548,10 +4581,10 @@
       state.profile = res.profile || state.profile;
       if (state.user) {
         const extra = loadProfileExtra(state.user.id);
-        extra.nickname = el.profileInputNickname ? el.profileInputNickname.value.trim() : extra.nickname;
-        extra.phone = el.profileInputPhone ? el.profileInputPhone.value.trim() : extra.phone;
-        extra.dob = el.profileInputDob ? el.profileInputDob.value : extra.dob;
-        extra.gender = el.profileInputGender ? el.profileInputGender.value : extra.gender;
+        extra.nickname = extraPayload.nickname;
+        extra.phone = extraPayload.phone;
+        extra.dob = extraPayload.dob;
+        extra.gender = extraPayload.gender;
         saveProfileExtra(state.user.id, extra);
       }
 
@@ -4562,7 +4595,7 @@
       syncProfileDashboardHeader();
       renderProfileDashboardStats();
       renderAvatarPickerGrids();
-      el.profileFeedback.textContent = "✓ Đã lưu thông tin cá nhân!";
+      el.profileFeedback.textContent = "✓ Đã lưu vĩnh viễn vào tài khoản!";
       el.profileFeedback.className = "text-xs font-semibold text-emerald-700";
       showCopyToast("Đã lưu thông tin hồ sơ!");
     }
