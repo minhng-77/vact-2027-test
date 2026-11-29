@@ -1267,7 +1267,9 @@
 
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js"></script>
-  <!-- Kho câu hỏi Phòng Luyện Đề V-ACT (tách riêng để dễ nạp thêm câu hỏi) -->
+  <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT -->
+  <script src="./vact-2027-question-bank-120.js"></script>
+  <!-- Bộ điều phối kho câu hỏi Phòng Luyện Đề V-ACT -->
   <script src="./question-bank.js"></script>
 
   <!-- =========================================================
@@ -2073,18 +2075,21 @@
       });
     }
 
-    /** Bắt đầu Đề ngẫu nhiên bốc theo tỷ lệ chuẩn từ question-bank.js */
+    /** Bắt đầu Đề ngẫu nhiên bốc chuẩn theo khe kiến thức (buildBalancedExam) không tách rời ngữ liệu câu chùm */
     function startRandomVactExam() {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
         return;
       }
       const bank = window.VACT_BANK;
-      const randomQuestions = bank.generateRandomExam(120);
+      const randomQuestions =
+        typeof bank.buildBalancedExam === "function"
+          ? bank.buildBalancedExam()
+          : bank.generateRandomExam(120);
       state.lastVactLauncher = () => startRandomVactExam();
       startExamSession({
         mode: "vact",
-        title: "Đề Ngẫu Nhiên Từ Kho Đề V-ACT 2027",
+        title: "Đề Ngẫu Nhiên Chuẩn Khe Kiến Thức V-ACT 2027",
         questions: randomQuestions,
         sections: bank.SECTIONS,
         durationSeconds: 150 * 60
@@ -2268,7 +2273,10 @@
         el.flagBtnLabel.textContent = "Đánh dấu";
       }
 
-      const tableMarkup = q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
+      const passageMarkup = q.passage
+        ? `<div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 sm:p-5 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-72 sm:max-h-96 overflow-y-auto space-y-1.5">${q.passage}</div>`
+        : "";
+      const tableMarkup = passageMarkup || q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
       if (tableMarkup) {
         el.tableContainer.innerHTML = tableMarkup;
         el.tableContainer.classList.remove("hidden");
@@ -2277,8 +2285,8 @@
         el.tableContainer.classList.add("hidden");
       }
 
-      // 4. Question text
-      el.questionText.innerHTML = formatQuestionText(q.text);
+      // 4. Question text (hỗ trợ HTML <sup>, <sub>, <em>, <u> cho kho V2; giữ nguyên formatQuestionText cho Test Nhanh)
+      el.questionText.innerHTML = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
 
       // 5. Options cards
       const selectedIdx = state.answers[state.currentIndex];
@@ -2291,6 +2299,7 @@
           const badgeClass = isSelected
             ? "bg-brand-600 text-white border-brand-600"
             : "bg-slate-100 text-slate-600 border-slate-200";
+          const renderedOpt = q.isHtml ? optText : escapeHtml(optText);
 
           return `
             <button
@@ -2302,7 +2311,7 @@
                 ${OPTION_LABELS[optIdx]}
               </span>
               <span class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed pt-0.5">
-                ${escapeHtml(optText)}
+                ${renderedOpt}
               </span>
             </button>
           `;
@@ -2685,12 +2694,25 @@
               </span>`
             : "";
 
+          const renderOpt = (optText) => (q.isHtml ? optText : escapeHtml(optText));
           const userAnsDisplay = isUnanswered
             ? `<span class="text-amber-700 font-semibold">Chưa chọn đáp án</span>`
-            : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${OPTION_LABELS[userAns]}. ${escapeHtml(q.options[userAns])}</span>`;
+            : `<span class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-bold">${OPTION_LABELS[userAns]}. ${renderOpt(q.options[userAns])}</span>`;
 
-          const correctAnsDisplay = `<span class="text-emerald-700 font-bold">${OPTION_LABELS[q.correct]}. ${escapeHtml(q.options[q.correct])}</span>`;
-          const tableMarkup = q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
+          const correctAnsDisplay = `<span class="text-emerald-700 font-bold">${OPTION_LABELS[q.correct]}. ${renderOpt(q.options[q.correct])}</span>`;
+          const passageReviewMarkup = q.passage
+            ? `<details class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <summary class="px-3.5 py-2.5 text-xs font-bold text-brand-700 cursor-pointer select-none hover:bg-slate-50 transition">
+                  Xem ngữ liệu / bảng số liệu đính kèm
+                </summary>
+                <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-72 overflow-y-auto space-y-1.5">
+                  ${q.passage}
+                </div>
+              </details>`
+            : "";
+          const tableMarkup = passageReviewMarkup || q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
+          const renderedPrompt = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
+          const renderedExplanation = q.isHtml ? q.explanation : escapeHtml(q.explanation);
 
           return `
             <article class="rounded-2xl border ${cardBorder} bg-slate-50/50 p-4 sm:p-5 space-y-3">
@@ -2706,7 +2728,7 @@
               ${tableMarkup ? `<div class="pt-1">${tableMarkup}</div>` : ""}
 
               <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-                ${formatQuestionText(q.text)}
+                ${renderedPrompt}
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
@@ -2722,7 +2744,7 @@
 
               <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
                 <span class="font-bold text-brand-700">Lời giải chi tiết: </span>
-                ${escapeHtml(q.explanation)}
+                ${renderedExplanation}
               </div>
             </article>
           `;

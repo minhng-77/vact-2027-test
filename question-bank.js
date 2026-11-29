@@ -287,10 +287,45 @@
     }
   ];
 
+  // Nhãn hiển thị tiếng Việt cho subsection của kho câu hỏi V2
+  const SUBSECTION_LABELS = {
+    vietnamese: "Tiếng Việt",
+    english: "Tiếng Anh",
+    math: "Toán học",
+    logic_data: "Logic & Số liệu",
+    scientific_reasoning: "Suy luận khoa học"
+  };
+
+  /** Chuẩn hóa câu hỏi từ VACT_QUESTION_BANK_V2 (hỗ trợ passage & HTML trong prompt/options/explanation) */
+  function normalizeV2Question(q, idx) {
+    return {
+      id: q.id,
+      number: idx + 1,
+      unitId: q.unitId || null,
+      slot: q.slot || null,
+      section: q.section,
+      subSection: SUBSECTION_LABELS[q.subsection] || q.subSection || "",
+      topic: q.topic || "",
+      difficulty: q.difficulty || 1,
+      passage: q.passage || null,
+      text: q.prompt,
+      prompt: q.prompt,
+      options: q.options,
+      correct: q.answer,
+      answer: q.answer,
+      explanation: q.explanation,
+      isHtml: true
+    };
+  }
+
+  function getV2Bank() {
+    return global.VACT_QUESTION_BANK_V2 || null;
+  }
+
   /**
    * Danh sách các Đề mẫu cố định (hiển thị chuẩn 120 câu / 150 phút)
-   * Khi bạn nạp đủ 120 câu vào QUESTIONS, có thể điền mảng questionIds cụ thể cho từng đề,
-   * hoặc để questionIds: null để hệ thống tự động nạp theo bộ câu hỏi hiện có trong kho.
+   * Đề 01 sử dụng trọn bộ 120 câu đã kiểm định từ VACT_QUESTION_BANK_V2.UNITS.
+   * Sau này có thể nạp thêm UNITS cho Đề 02, Đề 03 theo đúng chuẩn SLOT_BLUEPRINT.
    */
   const FIXED_EXAMS = [
     {
@@ -298,13 +333,14 @@
       code: "ĐỀ SỐ 01",
       title: "Đề Minh Họa Chuẩn Cấu Trúc V-ACT 2027",
       description:
-        "Bám sát ma trận chính thức ĐHQG TP.HCM: 60 câu Ngôn ngữ, 30 câu Toán học và 30 câu Tư duy khoa học.",
+        "Trọn bộ 120 câu đã kiểm định bám sát ma trận ĐHQG-HCM: 60 câu Ngôn ngữ (Việt - Anh), 30 câu Toán học và 30 câu Tư duy khoa học.",
       officialQuestions: 120,
       officialMinutes: 150,
       durationSeconds: 150 * 60,
       difficulty: "Tiêu chuẩn",
-      badge: "Phổ biến nhất",
-      questionIds: null // Dùng toàn bộ kho câu hỏi mẫu theo đúng thứ tự 3 phần
+      badge: "Đủ 120 câu chuẩn",
+      useV2Full: true,
+      questionIds: null
     },
     {
       id: "vact-2027-de-02",
@@ -359,6 +395,12 @@
     const exam = FIXED_EXAMS.find((e) => e.id === examId);
     if (!exam) return [];
 
+    // Đề chuẩn V2 (trọn bộ 120 câu từ VACT_QUESTION_BANK_V2.UNITS)
+    const v2 = getV2Bank();
+    if (exam.useV2Full && v2 && typeof v2.flattenExamUnits === "function") {
+      return v2.flattenExamUnits(v2.UNITS).map((q, idx) => normalizeV2Question(q, idx));
+    }
+
     if (Array.isArray(exam.questionIds) && exam.questionIds.length > 0) {
       const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
       return exam.questionIds
@@ -367,7 +409,7 @@
         .map((q, idx) => ({ ...q, number: idx + 1 }));
     }
 
-    // Mặc định sắp xếp đúng thứ tự 3 phần: Ngôn ngữ -> Toán học -> Tư duy khoa học
+    // Fallback: sắp xếp đúng thứ tự 3 phần từ kho mẫu
     const ordered = [
       ...QUESTIONS.filter((q) => q.section === "language"),
       ...QUESTIONS.filter((q) => q.section === "math"),
@@ -377,12 +419,18 @@
   }
 
   /**
-   * Tự động bốc đề ngẫu nhiên từ Kho đề theo tỷ lệ chuẩn V-ACT:
-   *   50% Ngôn ngữ — 25% Toán học — 25% Tư duy khoa học.
-   * Nếu kho hiện có ít hơn targetCount (VD đang có 15 câu mẫu), hệ thống vẫn bốc
-   * tối đa theo đúng tỷ lệ chuẩn từ lượng câu hiện có.
+   * Tự động bốc đề ngẫu nhiên từ Kho đề theo chuẩn từng khe kiến thức (SLOT_BLUEPRINT)
+   * bằng VACT_QUESTION_BANK_V2.buildBalancedExam() — giữ nguyên ngữ liệu câu chùm.
    */
   function generateRandomExam(targetCount = 120) {
+    const v2 = getV2Bank();
+    if (v2 && typeof v2.buildBalancedExam === "function") {
+      const built = v2.buildBalancedExam();
+      const list = Array.isArray(built) ? built : (built && built.questions) || [];
+      return list.map((q, idx) => normalizeV2Question(q, idx));
+    }
+
+    // Fallback nếu không nạp tệp V2
     const langPool = shuffleArray(QUESTIONS.filter((q) => q.section === "language"));
     const mathPool = shuffleArray(QUESTIONS.filter((q) => q.section === "math"));
     const sciPool = shuffleArray(QUESTIONS.filter((q) => q.section === "science"));
@@ -390,12 +438,10 @@
     const totalAvailable = langPool.length + mathPool.length + sciPool.length;
     const effectiveTotal = Math.min(targetCount, totalAvailable);
 
-    // Tính số câu mục tiêu theo tỷ lệ 50% / 25% / 25%
     let wantLang = Math.min(langPool.length, Math.round(effectiveTotal * SECTIONS.language.ratio));
     let wantMath = Math.min(mathPool.length, Math.round(effectiveTotal * SECTIONS.math.ratio));
     let wantSci = Math.min(sciPool.length, Math.max(0, effectiveTotal - wantLang - wantMath));
 
-    // Nếu một phần thiếu câu so với tỷ lệ, bù từ các phần còn dư để đủ effectiveTotal
     let pickedLang = langPool.slice(0, wantLang);
     let pickedMath = mathPool.slice(0, wantMath);
     let pickedSci = sciPool.slice(0, wantSci);
@@ -414,13 +460,25 @@
       deficit -= take.length;
     }
 
-    // Ghép theo đúng trình tự đề thi V-ACT: Ngôn ngữ -> Toán học -> Tư duy khoa học
     const combined = [...pickedLang, ...pickedMath, ...pickedSci];
     return combined.map((q, idx) => ({ ...q, number: idx + 1 }));
   }
 
   /** Thống kê nhanh số lượng câu hỏi hiện có trong kho theo từng phần */
   function getBankStats() {
+    const v2 = getV2Bank();
+    if (v2 && typeof v2.flattenExamUnits === "function") {
+      const flat = v2.flattenExamUnits(v2.UNITS);
+      return {
+        total: flat.length,
+        language: flat.filter((q) => q.section === "language").length,
+        math: flat.filter((q) => q.section === "math").length,
+        science: flat.filter((q) => q.section === "science").length,
+        units: Array.isArray(v2.UNITS) ? v2.UNITS.length : 0,
+        slots: Array.isArray(v2.SLOT_BLUEPRINT) ? v2.SLOT_BLUEPRINT.length : 0
+      };
+    }
+
     const language = QUESTIONS.filter((q) => q.section === "language").length;
     const math = QUESTIONS.filter((q) => q.section === "math").length;
     const science = QUESTIONS.filter((q) => q.section === "science").length;
@@ -428,7 +486,9 @@
       total: QUESTIONS.length,
       language,
       math,
-      science
+      science,
+      units: 0,
+      slots: 0
     };
   }
 
@@ -438,6 +498,17 @@
     FIXED_EXAMS,
     getFixedExamQuestions,
     generateRandomExam,
-    getBankStats
+    getBankStats,
+    get UNITS() {
+      const v2 = getV2Bank();
+      return v2 ? v2.UNITS : [];
+    },
+    get SLOT_BLUEPRINT() {
+      const v2 = getV2Bank();
+      return v2 ? v2.SLOT_BLUEPRINT : [];
+    },
+    buildBalancedExam() {
+      return generateRandomExam(120);
+    }
   };
 })(window);
