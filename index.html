@@ -155,7 +155,7 @@
               aria-selected="false"
               class="inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 xl:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
             >
-              <span>Phòng Đề 120 câu</span>
+              <span>Phòng Đề</span>
               <span id="nav-vact-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0">
                 PRO
               </span>
@@ -544,52 +544,144 @@
           <span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-wide">PRO ĐÃ KÍCH HOẠT</span>
         </div>
 
-        <!-- PRO CONTENT WRAPPER (Ẩn khi chưa đăng nhập) -->
-        <div id="vact-pro-content" class="hidden space-y-6">
-          <!-- FEATURED RANDOM EXAM GENERATOR CARD -->
-          <div id="vact-random-card" class="bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-blue-200 text-[11px] font-semibold uppercase tracking-wider">
-                  <span>Thuật toán phân bổ cân bằng 68 khe kiến thức</span>
+        <!-- PHÒNG ĐỀ CONTENT WRAPPER (Hiển thị đầy đủ cả Full Đề 120 câu & Luyện Từng Phần 30 câu) -->
+        <div id="vact-pro-content" class="space-y-6">
+          <!-- SUB-TAB SWITCHER: FULL ĐỀ (120 CÂU) VS LUYỆN TỪNG PHẦN (30 CÂU) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5" role="tablist" aria-label="Chế độ luyện đề">
+            <button
+              id="vact-subtab-full"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Full Đề (120 câu • 150 phút)</span>
+            </button>
+            <button
+              id="vact-subtab-section"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>Luyện Từng Phần (30 câu)</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: FULL ĐỀ 120 CÂU -->
+          <div id="vact-panel-full" class="space-y-6">
+            <!-- FEATURED RANDOM EXAM GENERATOR CARD -->
+            <div id="vact-random-card" class="bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-2 max-w-2xl">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-blue-200 text-[11px] font-semibold uppercase tracking-wider">
+                    <span>Thuật toán phân bổ cân bằng 68 khe kiến thức</span>
+                  </div>
+                  <h2 class="text-lg sm:text-xl font-bold text-white">
+                    Tạo đề ngẫu nhiên từ Kho đề chuẩn hóa
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Mỗi lượt bấm tự động rút ngẫu nhiên đúng ma trận <strong class="text-white font-semibold tabular-nums">120 câu / 150 phút</strong> (60 Ngôn ngữ • 30 Toán • 30 Tư duy khoa học), bảo toàn nguyên vẹn ngữ liệu bài đọc và bảng số liệu.
+                  </p>
+                  <div id="bank-stats-text" class="text-xs font-medium text-emerald-300 pt-0.5 tabular-nums">
+                    <!-- Rendered by JS -->
+                  </div>
                 </div>
-                <h2 class="text-lg sm:text-xl font-bold text-white">
-                  Tạo đề ngẫu nhiên từ Kho đề chuẩn hóa
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Mỗi lượt bấm tự động rút ngẫu nhiên đúng ma trận <strong class="text-white font-semibold tabular-nums">120 câu / 150 phút</strong> (60 Ngôn ngữ • 30 Toán • 30 Tư duy khoa học), bảo toàn nguyên vẹn ngữ liệu bài đọc và bảng số liệu.
-                </p>
-                <div id="bank-stats-text" class="text-xs font-medium text-emerald-300 pt-0.5 tabular-nums">
-                  <!-- Rendered by JS -->
+
+                <button
+                  id="btn-start-random-vact"
+                  type="button"
+                  class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span id="btn-random-vact-label">Tạo đề ngẫu nhiên từ Kho đề</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FIXED EXAMS LIST (10 ĐỀ MẪU CỐ ĐỊNH) -->
+            <div class="space-y-3.5">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-0.5">
+                <div>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                    Danh sách 10 Đề chuẩn cố định (Đề số 01 → 10)
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500">Đề độc lập từ bộ gốc &amp; đề tổ hợp xác định chuẩn ma trận 120 câu • 150 phút</p>
                 </div>
               </div>
 
-              <button
-                id="btn-start-random-vact"
-                type="button"
-                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
-              >
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span id="btn-random-vact-label">Tạo đề ngẫu nhiên từ Kho đề</span>
-              </button>
+              <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Rendered by JS -->
+              </div>
             </div>
           </div>
 
-          <!-- FIXED EXAMS LIST (10 ĐỀ MẪU CỐ ĐỊNH) -->
-          <div class="space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-0.5">
-              <div>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
-                  Danh sách 10 Đề chuẩn cố định (Đề số 01 → 10)
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-500">Đề độc lập từ bộ gốc &amp; đề tổ hợp xác định chuẩn ma trận 120 câu • 150 phút</p>
+          <!-- PANEL 2: LUYỆN TỪNG PHẦN (30 CÂU) -->
+          <div id="vact-panel-section" class="hidden space-y-5">
+            <!-- 4 Subject Pills -->
+            <div id="vact-section-pills" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Chọn môn luyện từng phần">
+              <button type="button" data-section-key="vietnamese" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-900 text-white shadow-sm transition cursor-pointer">
+                Tiếng Việt (30 câu)
+              </button>
+              <button type="button" data-section-key="english" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand-300 transition cursor-pointer">
+                Tiếng Anh (30 câu)
+              </button>
+              <button type="button" data-section-key="math" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand-300 transition cursor-pointer">
+                Toán học (30 câu)
+              </button>
+              <button type="button" data-section-key="science" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand-300 transition cursor-pointer">
+                Tư duy khoa học (30 câu)
+              </button>
+            </div>
+
+            <!-- Random 30-Question Section Generator Card (VIP) -->
+            <div id="vact-random-section-card" class="bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5 max-w-2xl">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-blue-200 text-[11px] font-semibold uppercase tracking-wider">
+                    <span>Luyện chuyên sâu theo ma trận khe môn học</span>
+                  </div>
+                  <h2 id="vact-random-section-title" class="text-base sm:text-lg font-bold text-white">
+                    Tạo đề ngẫu nhiên 30 câu — Tiếng Việt
+                  </h2>
+                  <p id="vact-random-section-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Tự động bốc ngẫu nhiên đúng 30 câu chuẩn ma trận từ toàn bộ kho Multi-Pack (thời gian chuẩn 35 phút), bảo toàn nguyên vẹn ngữ liệu đọc hiểu &amp; bảng số liệu.
+                  </p>
+                </div>
+
+                <button
+                  id="btn-start-random-section"
+                  type="button"
+                  class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span id="btn-random-section-label">Tạo đề ngẫu nhiên 30 câu</span>
+                </button>
               </div>
             </div>
 
-            <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Rendered by JS -->
+            <!-- 10 Section Exams Grid -->
+            <div class="space-y-3">
+              <div class="px-0.5">
+                <h2 id="vact-section-grid-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+                  10 Đề Tiếng Việt (30 câu • 35 phút)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">Trích tự động từ 10 Đề chuẩn V-ACT 2027 — Mở miễn phí Đề số 01 cho tài khoản đã đăng nhập</p>
+              </div>
+
+              <div id="vact-section-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Rendered by JS -->
+              </div>
             </div>
           </div>
         </div>
@@ -1113,7 +1205,7 @@
             <!-- Timer + Submit Control Block -->
             <div class="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100 shrink-0">
               <div>
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Thời gian còn lại</div>
+                <div id="timer-mode-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Thời gian còn lại</div>
                 <div id="timer-box" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 font-bold text-lg tabular-nums transition-colors">
                   <svg class="w-4 h-4 text-brand-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1485,6 +1577,103 @@
         </div>
       </div>
     </footer>
+
+    <!-- =========================================================
+         MODAL CHỌN CHẾ ĐỘ LÀM BÀI (FOCUS VS LUYỆN TẬP)
+         ========================================================= -->
+    <div
+      id="exam-mode-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exam-mode-title"
+    >
+      <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <!-- Header -->
+        <div class="px-5 py-4 sm:px-6 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50/70">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-900 mb-0.5">Chọn chế độ phòng thi</p>
+            <h3 id="exam-mode-title" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              Đề chuẩn V-ACT 2027
+            </h3>
+            <p id="exam-mode-meta" class="text-xs text-slate-500 font-medium mt-0.5 tabular-nums">
+              120 câu • 150 phút chuẩn
+            </p>
+          </div>
+          <button
+            id="btn-close-exam-mode-x"
+            type="button"
+            aria-label="Đóng chọn chế độ"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- 2 Mode Cards -->
+        <div class="p-5 sm:p-6 space-y-3">
+          <!-- Option 1: Focus Mode (Default) -->
+          <button
+            id="mode-card-focus"
+            type="button"
+            data-exam-mode="focus"
+            aria-pressed="true"
+            class="w-full text-left rounded-xl border-2 border-brand-900 bg-brand-50/60 p-4 transition cursor-pointer flex items-start gap-3.5"
+          >
+            <span id="mode-radio-focus" class="w-5 h-5 rounded-full border-2 border-brand-900 bg-brand-900 flex items-center justify-center shrink-0 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-bold text-sm sm:text-[15px] text-slate-900">Chế độ Focus (Thi thật — Bấm giờ chuẩn)</span>
+                <span class="px-2 py-0.5 rounded-full bg-brand-900 text-white text-[10px] font-bold">Khuyên dùng</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                Đếm ngược đúng thời gian chuẩn (150 phút hoặc 35–40 phút), cảnh báo khi còn dưới 5 phút và tự động thu bài khi hết giờ. Mô phỏng áp lực phòng thi thật.
+              </p>
+            </div>
+          </button>
+
+          <!-- Option 2: Practice Mode (Untimed) -->
+          <button
+            id="mode-card-practice"
+            type="button"
+            data-exam-mode="practice"
+            aria-pressed="false"
+            class="w-full text-left rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70 p-4 transition cursor-pointer flex items-start gap-3.5"
+          >
+            <span id="mode-radio-practice" class="w-5 h-5 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5"></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-bold text-sm sm:text-[15px] text-slate-900">Chế độ Luyện tập (Không giới hạn thời gian)</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đếm xuôi</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                Thoải mái thời gian suy nghĩ, hệ thống không tự ngắt bài. Đồng hồ đếm xuôi giúp bạn tự theo dõi tốc độ làm bài thực tế và chủ động bấm Nộp bài.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Actions -->
+        <div class="px-5 py-4 sm:px-6 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+          <button
+            id="btn-cancel-exam-mode"
+            type="button"
+            class="w-full sm:w-auto px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+          >
+            Hủy
+          </button>
+          <button
+            id="btn-confirm-exam-mode"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            <span>Bắt đầu làm bài →</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- =========================================================
          MODAL XÁC NHẬN NỘP BÀI
@@ -2345,6 +2534,13 @@
       uniGroupFilter: "all",
       uniShowAll: false,
 
+      // Trạng thái Tab 2: Phòng Đề (Full Đề vs Luyện Từng Phần) & Chế độ làm bài (Focus vs Luyện tập)
+      vactSubTab: "full", // "full" | "section"
+      vactSectionKey: "vietnamese", // "vietnamese" | "english" | "math" | "science"
+      examTimerMode: "focus", // "focus" | "practice"
+      selectedExamMode: "focus", // "focus" | "practice"
+      pendingExamConfig: null,
+
       // Trạng thái Tài khoản Supabase & Quản trị Admin
       user: null,
       profile: null,
@@ -2391,7 +2587,7 @@
       inputName: document.getElementById("input-student-name"),
       btnStart: document.getElementById("btn-start-quiz"),
 
-      // Phòng Luyện Đề V-ACT
+      // Phòng Luyện Đề V-ACT (Full Đề & Luyện Từng Phần)
       vactGuestCard: document.getElementById("vact-guest-card"),
       btnVactOpenLogin: document.getElementById("btn-vact-open-login"),
       btnZaloGuideGuest: document.getElementById("btn-zalo-guide-guest"),
@@ -2400,6 +2596,18 @@
       vactUnlockedBanner: document.getElementById("vact-unlocked-banner"),
       proAccountEmail: document.getElementById("pro-account-email"),
       vactProContent: document.getElementById("vact-pro-content"),
+      vactSubtabFull: document.getElementById("vact-subtab-full"),
+      vactSubtabSection: document.getElementById("vact-subtab-section"),
+      vactPanelFull: document.getElementById("vact-panel-full"),
+      vactPanelSection: document.getElementById("vact-panel-section"),
+      vactSectionPills: document.getElementById("vact-section-pills"),
+      vactRandomSectionCard: document.getElementById("vact-random-section-card"),
+      vactRandomSectionTitle: document.getElementById("vact-random-section-title"),
+      vactRandomSectionDesc: document.getElementById("vact-random-section-desc"),
+      btnStartRandomSection: document.getElementById("btn-start-random-section"),
+      btnRandomSectionLabel: document.getElementById("btn-random-section-label"),
+      vactSectionGridHeading: document.getElementById("vact-section-grid-heading"),
+      vactSectionExamsGrid: document.getElementById("vact-section-exams-grid"),
       inputAccessCode: document.getElementById("input-access-code"),
       btnUnlockVact: document.getElementById("btn-unlock-vact"),
       unlockFeedback: document.getElementById("unlock-feedback"),
@@ -2408,6 +2616,19 @@
       btnStartRandomVact: document.getElementById("btn-start-random-vact"),
       btnRandomVactLabel: document.getElementById("btn-random-vact-label"),
       vactFixedExamsGrid: document.getElementById("vact-fixed-exams-grid"),
+
+      // Modal Chọn chế độ làm bài (Focus vs Luyện tập)
+      examModeModal: document.getElementById("exam-mode-modal"),
+      examModeTitle: document.getElementById("exam-mode-title"),
+      examModeMeta: document.getElementById("exam-mode-meta"),
+      btnCloseExamModeX: document.getElementById("btn-close-exam-mode-x"),
+      modeCardFocus: document.getElementById("mode-card-focus"),
+      modeRadioFocus: document.getElementById("mode-radio-focus"),
+      modeCardPractice: document.getElementById("mode-card-practice"),
+      modeRadioPractice: document.getElementById("mode-radio-practice"),
+      btnCancelExamMode: document.getElementById("btn-cancel-exam-mode"),
+      btnConfirmExamMode: document.getElementById("btn-confirm-exam-mode"),
+      timerModeLabel: document.getElementById("timer-mode-label"),
 
       // Modal Đăng nhập / Đăng ký
       authModal: document.getElementById("auth-modal"),
@@ -3517,6 +3738,144 @@
           </article>
         `;
       }).join("");
+
+      // 5. Đồng bộ 2 mục con: Full Đề (120 câu) vs Luyện Từng Phần (30 câu)
+      const isSectionTab = state.vactSubTab === "section";
+      const subActiveCls =
+        "flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
+      const subIdleCls =
+        "flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition cursor-pointer";
+
+      if (el.vactSubtabFull && el.vactSubtabSection) {
+        el.vactSubtabFull.className = !isSectionTab ? subActiveCls : subIdleCls;
+        el.vactSubtabFull.setAttribute("aria-selected", String(!isSectionTab));
+        el.vactSubtabSection.className = isSectionTab ? subActiveCls : subIdleCls;
+        el.vactSubtabSection.setAttribute("aria-selected", String(isSectionTab));
+      }
+      if (el.vactPanelFull && el.vactPanelSection) {
+        el.vactPanelFull.classList.toggle("hidden", isSectionTab);
+        el.vactPanelSection.classList.toggle("hidden", !isSectionTab);
+      }
+
+      // 6. Vẽ Mục Luyện Từng Phần (4 nút môn + Tạo đề ngẫu nhiên 30 câu + 10 Đề nhỏ)
+      if (typeof bank.buildSectionExams === "function" && bank.SECTION_CONFIGS) {
+        const activeKey = bank.SECTION_CONFIGS[state.vactSectionKey] ? state.vactSectionKey : "vietnamese";
+        const secCfg = bank.SECTION_CONFIGS[activeKey];
+
+        if (el.vactSectionPills) {
+          const pillActive =
+            "px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-900 text-white shadow-sm transition cursor-pointer";
+          const pillIdle =
+            "px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-900 transition cursor-pointer";
+          el.vactSectionPills.querySelectorAll("button[data-section-key]").forEach((btn) => {
+            const active = btn.dataset.sectionKey === activeKey;
+            btn.className = active ? pillActive : pillIdle;
+            btn.setAttribute("aria-selected", String(active));
+          });
+        }
+
+        if (el.vactRandomSectionTitle) {
+          el.vactRandomSectionTitle.textContent = `Tạo đề ngẫu nhiên ${secCfg.count} câu — ${secCfg.label}`;
+        }
+        if (el.vactRandomSectionDesc) {
+          el.vactRandomSectionDesc.textContent = `Tự động bốc ngẫu nhiên đúng ${secCfg.count} câu chuẩn khe ma trận môn ${secCfg.label} từ toàn bộ kho Multi-Pack (thời gian chuẩn ${secCfg.minutes} phút), giữ nguyên ngữ liệu đọc hiểu & bảng số liệu.`;
+        }
+        if (el.vactRandomSectionCard && el.btnStartRandomSection && el.btnRandomSectionLabel) {
+          if (isPro) {
+            el.vactRandomSectionCard.className =
+              "bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6 transition";
+            el.btnRandomSectionLabel.textContent = `Tạo đề ngẫu nhiên ${secCfg.count} câu`;
+            el.btnStartRandomSection.className =
+              "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0";
+          } else {
+            el.vactRandomSectionCard.className =
+              "bg-brand-950/90 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-6 opacity-90 hover:opacity-100 transition";
+            el.btnRandomSectionLabel.textContent = `🔒 VIP • Mở khóa Tạo đề ${secCfg.count} câu`;
+            el.btnStartRandomSection.className =
+              "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
+          }
+        }
+
+        if (el.vactSectionGridHeading) {
+          el.vactSectionGridHeading.textContent = `10 Đề ${secCfg.label} (${secCfg.count} câu • ${secCfg.minutes} phút)`;
+        }
+
+        if (el.vactSectionExamsGrid) {
+          const sectionExams = bank.buildSectionExams(activeKey);
+          el.vactSectionExamsGrid.innerHTML = sectionExams
+            .map((sExam) => {
+              const isFreeExam = Boolean(sExam.isFree);
+              const locked = !isFreeExam && !isPro;
+
+              let rightBadgesHtml = "";
+              if (isFreeExam) {
+                rightBadgesHtml = `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                    Miễn phí
+                  </span>
+                `;
+              } else if (locked) {
+                rightBadgesHtml = `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span>VIP</span>
+                  </span>
+                `;
+              } else {
+                const label = sExam.isOriginalPack ? "Bộ gốc chuẩn" : "Tổ hợp ma trận";
+                const cls = sExam.isOriginalPack
+                  ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
+                  : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium";
+                rightBadgesHtml = `<span class="${cls}">${label}</span>`;
+              }
+
+              const cardClass = locked
+                ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
+                : isFreeExam
+                ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
+                : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
+
+              const btnClass = locked
+                ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
+                : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
+
+              const btnInner = locked
+                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
+                : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
+
+              return `
+                <article class="${cardClass}">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
+                      ${rightBadgesHtml}
+                    </div>
+                    <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
+                      ${escapeHtml(sExam.title)}
+                    </h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
+                      ${escapeHtml(sExam.description)}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 tabular-nums">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 font-semibold">
+                        ${sExam.officialQuestions} câu • ${sExam.officialMinutes} phút
+                      </span>
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 font-medium text-slate-500">
+                        ${escapeHtml(sExam.sectionLabel)}
+                      </span>
+                    </div>
+                  </div>
+                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
+                    ${btnInner}
+                  </button>
+                </article>
+              `;
+            })
+            .join("");
+        }
+      }
     }
 
     function openZaloGuideModal() {
@@ -3529,19 +3888,95 @@
     }
 
     // =========================================================
-    // LOGIC ĐỒNG HỒ & LÀM BÀI (UNIFIED QUIZ ENGINE — FOCUS MODE)
+    // MODAL CHỌN CHẾ ĐỘ LÀM BÀI (FOCUS VS LUYỆN TẬP)
     // =========================================================
 
-    /** Khởi chạy một phiên làm bài bất kỳ (Test Nhanh 15 phút hoặc Phòng Luyện Đề V-ACT) */
-    function startExamSession({ mode, title, questions, sections, durationSeconds }) {
+    function setSelectedExamMode(mode) {
+      state.selectedExamMode = mode === "practice" ? "practice" : "focus";
+      const isFocus = state.selectedExamMode === "focus";
+
+      if (el.modeCardFocus && el.modeCardPractice) {
+        el.modeCardFocus.className = isFocus
+          ? "w-full text-left rounded-xl border-2 border-brand-900 bg-brand-50/60 p-4 transition cursor-pointer flex items-start gap-3.5"
+          : "w-full text-left rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70 p-4 transition cursor-pointer flex items-start gap-3.5";
+        el.modeCardFocus.setAttribute("aria-pressed", String(isFocus));
+
+        el.modeCardPractice.className = !isFocus
+          ? "w-full text-left rounded-xl border-2 border-emerald-600 bg-emerald-50/60 p-4 transition cursor-pointer flex items-start gap-3.5"
+          : "w-full text-left rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70 p-4 transition cursor-pointer flex items-start gap-3.5";
+        el.modeCardPractice.setAttribute("aria-pressed", String(!isFocus));
+      }
+
+      if (el.modeRadioFocus && el.modeRadioPractice) {
+        el.modeRadioFocus.className = isFocus
+          ? "w-5 h-5 rounded-full border-2 border-brand-900 bg-brand-900 flex items-center justify-center shrink-0 mt-0.5"
+          : "w-5 h-5 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5";
+        el.modeRadioFocus.innerHTML = isFocus ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : "";
+
+        el.modeRadioPractice.className = !isFocus
+          ? "w-5 h-5 rounded-full border-2 border-emerald-600 bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5"
+          : "w-5 h-5 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 mt-0.5";
+        el.modeRadioPractice.innerHTML = !isFocus ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : "";
+      }
+    }
+
+    function openExamModeModal(examConfig) {
+      state.pendingExamConfig = examConfig;
+      setSelectedExamMode("focus");
+      if (el.examModeTitle) el.examModeTitle.textContent = examConfig.title || "Bài thi V-ACT 2027";
+      if (el.examModeMeta) {
+        const mins = Math.round((examConfig.durationSeconds || 0) / 60);
+        const qCount = Array.isArray(examConfig.questions) ? examConfig.questions.length : 0;
+        el.examModeMeta.textContent = `${qCount} câu • ${mins} phút chuẩn`;
+      }
+      if (el.examModeModal) {
+        el.examModeModal.classList.remove("hidden");
+      }
+    }
+
+    function closeExamModeModal() {
+      state.pendingExamConfig = null;
+      if (el.examModeModal) {
+        el.examModeModal.classList.add("hidden");
+      }
+    }
+
+    function confirmStartPendingExam() {
+      const cfg = state.pendingExamConfig;
+      if (!cfg) return;
+      const chosenMode = state.selectedExamMode || "focus";
+      closeExamModeModal();
+      startExamSession({
+        ...cfg,
+        timerMode: chosenMode
+      });
+    }
+
+    // =========================================================
+    // LOGIC ĐỒNG HỒ & LÀM BÀI (UNIFIED QUIZ ENGINE — FOCUS & PRACTICE)
+    // =========================================================
+
+    /** Khởi chạy một phiên làm bài bất kỳ (Test Nhanh 15 phút hoặc Phòng Đề V-ACT) */
+    function startExamSession({ mode, title, questions, sections, durationSeconds, timerMode = "focus" }) {
       try {
         if (!Array.isArray(questions) || questions.length === 0) {
           console.error("Không có câu hỏi nào để bắt đầu bài thi.");
           return;
         }
 
+        // Dọn sạch timer cũ trước khi khởi tạo phiên mới (chống nhảy đồng hồ kép)
+        stopTimer();
+
+        const effectiveTimerMode = timerMode === "practice" ? "practice" : "focus";
+        const modeTag = effectiveTimerMode === "practice" ? "[Luyện tập]" : "[Focus]";
+        const finalTitle =
+          mode === "vact" && !/^\[(Focus|Luyện tập)\]/i.test(title)
+            ? `${modeTag} ${title}`
+            : title;
+
         state.activeMode = mode;
-        state.activeExamTitle = title;
+        state.examTimerMode = effectiveTimerMode;
+        state.activeExamTitle = finalTitle;
         state.activeQuestions = questions;
         state.activeSections = sections;
         state.activeDurationSeconds = durationSeconds;
@@ -3564,10 +3999,9 @@
         state.reviewFilter = "all";
 
         if (el.quizExamTitleBar) {
-          el.quizExamTitleBar.textContent = title;
+          el.quizExamTitleBar.textContent = finalTitle;
         }
 
-        stopTimer();
         syncPaletteMobileState();
         updateTimerUI();
         renderQuizView();
@@ -3583,15 +4017,21 @@
           state.sectionTimeSeconds[currentSection] =
             (state.sectionTimeSeconds[currentSection] || 0) + 1;
           state.totalElapsedSeconds += 1;
-          state.remainingSeconds -= 1;
 
-          updateTimerUI();
+          if (state.examTimerMode === "focus") {
+            state.remainingSeconds -= 1;
+            updateTimerUI();
 
-          if (state.remainingSeconds <= 0) {
-            state.remainingSeconds = 0;
-            state.autoSubmitted = true;
-            closeSubmitModal();
-            submitQuiz();
+            if (state.remainingSeconds <= 0) {
+              state.remainingSeconds = 0;
+              state.autoSubmitted = true;
+              stopTimer();
+              closeSubmitModal();
+              submitQuiz();
+            }
+          } else {
+            // Chế độ Luyện tập: đồng hồ đếm xuôi, không tự động thu bài
+            updateTimerUI();
           }
         }, 1000);
       } catch (err) {
@@ -3607,11 +4047,12 @@
         title: "Test Nhanh 15 Phút — Chẩn Đoán Năng Lực V-ACT 2027",
         questions: QUESTIONS,
         sections: SECTIONS,
-        durationSeconds: TOTAL_TIME_SECONDS
+        durationSeconds: TOTAL_TIME_SECONDS,
+        timerMode: "focus"
       });
     }
 
-    /** Bắt đầu Đề mẫu cố định trong Tab 2: Phòng Luyện Đề V-ACT (Đề 01 Miễn phí cho tài khoản đã đăng nhập) */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-10 VIP, mở Modal chọn chế độ */
     function startFixedVactExam(examId) {
       const bank = window.VACT_BANK;
       if (!bank || !Array.isArray(bank.FIXED_EXAMS)) return;
@@ -3636,7 +4077,7 @@
 
       const examQuestions = bank.getFixedExamQuestions(examId);
       state.lastVactLauncher = () => startFixedVactExam(examId);
-      startExamSession({
+      openExamModeModal({
         mode: "vact",
         title: `${exam.code} — ${exam.title}`,
         questions: examQuestions,
@@ -3645,7 +4086,7 @@
       });
     }
 
-    /** Bắt đầu Đề ngẫu nhiên bốc chuẩn theo khe kiến thức (buildBalancedExam) */
+    /** Bắt đầu Đề ngẫu nhiên Full 120 câu (VIP) — mở Modal chọn chế độ */
     function startRandomVactExam() {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
@@ -3657,12 +4098,67 @@
           ? bank.buildBalancedExam()
           : bank.generateRandomExam(120);
       state.lastVactLauncher = () => startRandomVactExam();
-      startExamSession({
+      openExamModeModal({
         mode: "vact",
         title: "Đề Ngẫu Nhiên Chuẩn Ma Trận 68 Khe — V-ACT 2027",
         questions: randomQuestions,
         sections: bank.SECTIONS,
         durationSeconds: 150 * 60
+      });
+    }
+
+    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-10 VIP) — mở Modal chọn chế độ */
+    function startSectionVactExam(sectionKey, sectionExamId) {
+      const bank = window.VACT_BANK;
+      if (!bank || typeof bank.buildSectionExams !== "function") return;
+
+      const list = bank.buildSectionExams(sectionKey);
+      const sExam = list.find((item) => item.id === sectionExamId);
+      if (!sExam) return;
+
+      if (sExam.isFree) {
+        if (!state.user) {
+          openAuthModal(
+            "register",
+            "Đăng ký tài khoản miễn phí để làm trọn bộ Đề số 01 và lưu lịch sử điểm"
+          );
+          return;
+        }
+      } else if (!state.isVactUnlocked) {
+        promptUnlockFocus();
+        return;
+      }
+
+      state.lastVactLauncher = () => startSectionVactExam(sectionKey, sectionExamId);
+      openExamModeModal({
+        mode: "vact",
+        title: `Luyện Từng Phần • ${sExam.title}`,
+        questions: sExam.questions,
+        sections: bank.SECTIONS,
+        durationSeconds: sExam.durationSeconds
+      });
+    }
+
+    /** Bắt đầu Đề Ngẫu Nhiên 30 câu theo môn (VIP) — mở Modal chọn chế độ */
+    function startRandomSectionVactExam(sectionKey) {
+      if (!state.isVactUnlocked) {
+        promptUnlockFocus();
+        return;
+      }
+      const bank = window.VACT_BANK;
+      if (!bank || typeof bank.buildRandomSectionExam !== "function" || !bank.SECTION_CONFIGS) return;
+
+      const cfg = bank.SECTION_CONFIGS[sectionKey];
+      if (!cfg) return;
+
+      const questions = bank.buildRandomSectionExam(sectionKey);
+      state.lastVactLauncher = () => startRandomSectionVactExam(sectionKey);
+      openExamModeModal({
+        mode: "vact",
+        title: `Luyện Từng Phần • Đề Ngẫu Nhiên ${cfg.label} (30 câu)`,
+        questions,
+        sections: bank.SECTIONS,
+        durationSeconds: cfg.durationSeconds
       });
     }
 
@@ -3674,12 +4170,33 @@
     }
 
     function updateTimerUI() {
+      if (state.examTimerMode === "practice") {
+        const elapsedText = formatMMSS(state.totalElapsedSeconds);
+        el.timerDisplay.textContent = elapsedText;
+        if (el.timerMobileDisplay) el.timerMobileDisplay.textContent = `${elapsedText} • Luyện tập`;
+        if (el.timerModeLabel) {
+          el.timerModeLabel.textContent = "Luyện tập • Không giới hạn";
+          el.timerModeLabel.className = "text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-0.5";
+        }
+        el.timerBox.className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-lg tabular-nums transition-colors";
+        if (el.timerMobileBox) {
+          el.timerMobileBox.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm tabular-nums shrink-0";
+        }
+        return;
+      }
+
+      // Chế độ Focus (Đếm ngược chuẩn phòng thi, cảnh báo khi còn dưới 5 phút)
       const formatted = formatMMSS(state.remainingSeconds);
       el.timerDisplay.textContent = formatted;
       if (el.timerMobileDisplay) el.timerMobileDisplay.textContent = formatted;
+      if (el.timerModeLabel) {
+        el.timerModeLabel.textContent = "Focus • Thời gian còn lại";
+        el.timerModeLabel.className = "text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5";
+      }
 
-      // Cảnh báo đỏ dịu (#DC2626) khi còn < 2 phút (Test nhanh) hoặc < 10 phút (Đề 150 phút)
-      const warnThreshold = state.activeDurationSeconds >= 60 * 60 ? 600 : 120;
+      const warnThreshold = state.activeDurationSeconds >= 20 * 60 ? 300 : 120;
       if (state.remainingSeconds < warnThreshold) {
         el.timerBox.className =
           "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 font-bold text-lg tabular-nums";
@@ -3808,8 +4325,8 @@
       el.paletteFilterUnanswered.className = state.paletteFilter === "unanswered" ? activeFilterClass : idleFilterClass;
       el.paletteFilterFlagged.className = state.paletteFilter === "flagged" ? activeFilterClass : idleFilterClass;
 
-      // 3. Thanh lọc nhanh theo 3 phần (chỉ bật khi làm đề V-ACT 120 câu)
-      const isFullVact = totalQ > 15 && state.activeMode === "vact";
+      // 3. Thanh lọc nhanh theo 3 phần (chỉ bật khi làm Full đề V-ACT 120 câu)
+      const isFullVact = totalQ >= 60 && state.activeMode === "vact";
       if (el.paletteSectionTabs) {
         if (isFullVact) {
           el.paletteSectionTabs.classList.remove("hidden");
@@ -4436,12 +4953,62 @@
     el.btnZaloGuideGuest.addEventListener("click", openZaloGuideModal);
     el.btnStartRandomVact.addEventListener("click", startRandomVactExam);
 
-    // Click Đề mẫu cố định (event delegation)
+    // Click Đề mẫu cố định (Full 120 câu)
     el.vactFixedExamsGrid.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-examid]");
       if (!btn) return;
       startFixedVactExam(btn.dataset.examid);
     });
+
+    // Tab 2: Chuyển mục con Full Đề vs Luyện Từng Phần
+    if (el.vactSubtabFull) {
+      el.vactSubtabFull.addEventListener("click", () => {
+        state.vactSubTab = "full";
+        renderVactRoom();
+      });
+    }
+    if (el.vactSubtabSection) {
+      el.vactSubtabSection.addEventListener("click", () => {
+        state.vactSubTab = "section";
+        renderVactRoom();
+      });
+    }
+    if (el.vactSectionPills) {
+      el.vactSectionPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-section-key]");
+        if (!btn) return;
+        state.vactSectionKey = btn.dataset.sectionKey;
+        renderVactRoom();
+      });
+    }
+    if (el.btnStartRandomSection) {
+      el.btnStartRandomSection.addEventListener("click", () => {
+        startRandomSectionVactExam(state.vactSectionKey);
+      });
+    }
+    if (el.vactSectionExamsGrid) {
+      el.vactSectionExamsGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-section-examid]");
+        if (!btn) return;
+        startSectionVactExam(btn.dataset.sectionKey, btn.dataset.sectionExamid);
+      });
+    }
+
+    // Modal Chọn Chế Độ Làm Bài (Focus vs Luyện tập)
+    if (el.modeCardFocus) {
+      el.modeCardFocus.addEventListener("click", () => setSelectedExamMode("focus"));
+    }
+    if (el.modeCardPractice) {
+      el.modeCardPractice.addEventListener("click", () => setSelectedExamMode("practice"));
+    }
+    if (el.btnCloseExamModeX) el.btnCloseExamModeX.addEventListener("click", closeExamModeModal);
+    if (el.btnCancelExamMode) el.btnCancelExamMode.addEventListener("click", closeExamModeModal);
+    if (el.btnConfirmExamMode) el.btnConfirmExamMode.addEventListener("click", confirmStartPendingExam);
+    if (el.examModeModal) {
+      el.examModeModal.addEventListener("click", (e) => {
+        if (e.target === el.examModeModal) closeExamModeModal();
+      });
+    }
 
     // Modal hướng dẫn mua mã qua Zalo
     el.btnZaloGuide.addEventListener("click", openZaloGuideModal);
@@ -4608,6 +5175,7 @@
     // Hỗ trợ phím tắt (Escape đóng modal/drawer; Mũi tên trái/phải, A-D, F khi đang làm bài)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeExamModeModal();
         closeSubmitModal();
         closeZaloGuideModal();
         closeAuthModal();

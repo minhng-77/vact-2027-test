@@ -680,12 +680,121 @@
     };
   }
 
+  // Cấu hình 4 môn Luyện Từng Phần (30 câu) trích tự động từ kho Multi-Pack
+  const SECTION_CONFIGS = {
+    vietnamese: {
+      key: "vietnamese",
+      label: "Tiếng Việt",
+      count: 30,
+      minutes: 35,
+      durationSeconds: 35 * 60,
+      rangeStart: 0,
+      rangeEnd: 30,
+      matchBlueprint: (bp) => bp.subsection === "vietnamese"
+    },
+    english: {
+      key: "english",
+      label: "Tiếng Anh",
+      count: 30,
+      minutes: 35,
+      durationSeconds: 35 * 60,
+      rangeStart: 30,
+      rangeEnd: 60,
+      matchBlueprint: (bp) => bp.subsection === "english"
+    },
+    math: {
+      key: "math",
+      label: "Toán học",
+      count: 30,
+      minutes: 40,
+      durationSeconds: 40 * 60,
+      rangeStart: 60,
+      rangeEnd: 90,
+      matchBlueprint: (bp) => bp.section === "math"
+    },
+    science: {
+      key: "science",
+      label: "Tư duy khoa học",
+      count: 30,
+      minutes: 40,
+      durationSeconds: 40 * 60,
+      rangeStart: 90,
+      rangeEnd: 120,
+      matchBlueprint: (bp) => bp.section === "science"
+    }
+  };
+
+  /**
+   * Trích tự động 10 Đề Từng Phần (30 câu/đề) từ FIXED_EXAMS (Đề 01 → Đề 10) mà không nhân bản dữ liệu.
+   * Giữ nguyên passage, bảng HTML và đánh số lại từ Câu 1 → 30.
+   */
+  function buildSectionExams(sectionKey) {
+    const cfg = SECTION_CONFIGS[sectionKey];
+    if (!cfg) return [];
+
+    return FIXED_EXAMS.map((exam, examIndex) => {
+      const fullQuestions = getFixedExamQuestions(exam.id);
+      const sliced = fullQuestions
+        .slice(cfg.rangeStart, cfg.rangeEnd)
+        .map((q, idx) => ({ ...q, number: idx + 1 }));
+      const padded = String(examIndex + 1).padStart(2, "0");
+
+      return {
+        id: `${exam.id}-${cfg.key}`,
+        parentExamId: exam.id,
+        examIndex,
+        sectionKey: cfg.key,
+        sectionLabel: cfg.label,
+        code: exam.code,
+        title: `${cfg.label} — Đề số ${padded}`,
+        description: exam.isOriginalPack
+          ? `Trọn bộ 30 câu phần ${cfg.label} từ Bộ gốc ${padded}, giữ nguyên ngữ liệu đọc hiểu & bảng số liệu.`
+          : `Bộ 30 câu phần ${cfg.label} trích từ Đề tổ hợp ${padded} chuẩn ma trận ĐHQG-HCM.`,
+        officialQuestions: cfg.count,
+        officialMinutes: cfg.minutes,
+        durationSeconds: cfg.durationSeconds,
+        isOriginalPack: Boolean(exam.isOriginalPack),
+        isFree: examIndex === 0,
+        questions: sliced
+      };
+    });
+  }
+
+  /**
+   * Tạo đề ngẫu nhiên 30 câu chuẩn khe ma trận của môn sectionKey từ toàn bộ kho Multi-Pack.
+   */
+  function buildRandomSectionExam(sectionKey) {
+    const cfg = SECTION_CONFIGS[sectionKey];
+    if (!cfg) return [];
+
+    const registry = buildMultiPackRegistry();
+    if (registry.blueprint.length > 0 && registry.allUnits.length > 0) {
+      const sectionSlots = registry.blueprint.filter(cfg.matchBlueprint);
+      const pickedUnits = [];
+      for (const bp of sectionSlots) {
+        const candidates = registry.unitsBySlot.get(bp.slot) || [];
+        if (candidates.length === 0) continue;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        pickedUnits.push(chosen);
+      }
+      return flattenUnitsSafe(pickedUnits).map((q, idx) => normalizeV2Question(q, idx));
+    }
+
+    const fallbackFull = generateRandomExam(120);
+    return fallbackFull
+      .slice(cfg.rangeStart, cfg.rangeEnd)
+      .map((q, idx) => ({ ...q, number: idx + 1 }));
+  }
+
   const API = {
     SECTIONS,
+    SECTION_CONFIGS,
     QUESTIONS,
     FIXED_EXAMS,
     buildFixedExams,
     getFixedExamQuestions,
+    buildSectionExams,
+    buildRandomSectionExam,
     generateRandomExam,
     getBankStats,
     get PACKS() {
