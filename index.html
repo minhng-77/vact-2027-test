@@ -60,26 +60,78 @@
   <div id="app" class="min-h-screen flex flex-col">
 
     <!-- =========================================================
-         THANH ĐIỀU HƯỚNG CHÍNH (3 TAB)
+         THANH ĐIỀU HƯỚNG CHÍNH (3 TAB + TÀI KHOẢN)
          ========================================================= -->
     <nav id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 shadow-xs">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-        <!-- Brand -->
-        <div class="flex items-center justify-between md:justify-start gap-2.5">
-          <div class="flex items-center gap-2">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 space-y-2.5">
+        <!-- Row 1: Brand + Account Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <!-- Brand -->
+          <div class="flex items-center gap-2 min-w-0">
             <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
               VA
             </span>
-            <div class="leading-tight">
-              <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">V-ACT 2027</div>
-              <div class="text-[11px] text-slate-500 font-medium hidden md:block">Luyện thi ĐGNL ĐHQG TP.HCM</div>
+            <div class="leading-tight min-w-0">
+              <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight truncate">V-ACT 2027</div>
+              <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Luyện thi ĐGNL ĐHQG TP.HCM</div>
             </div>
           </div>
-          <span class="md:hidden text-[11px] font-semibold text-slate-400">ĐGNL ĐHQG TP.HCM</span>
+
+          <!-- Account Area: Logged Out -->
+          <div id="auth-logged-out" class="flex items-center gap-2 shrink-0">
+            <button
+              id="btn-open-auth"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[36px] rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span>Đăng nhập / Đăng ký</span>
+            </button>
+          </div>
+
+          <!-- Account Area: Logged In -->
+          <div id="auth-logged-in" class="hidden flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <button
+              id="btn-open-profile"
+              type="button"
+              title="Mở Hồ sơ &amp; Lịch sử làm bài"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer max-w-[165px] sm:max-w-xs"
+            >
+              <span id="header-user-name" class="truncate">Học viên</span>
+              <span id="header-plan-badge" class="px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-extrabold uppercase shrink-0">FREE</span>
+            </button>
+
+            <button
+              id="btn-open-admin"
+              type="button"
+              class="hidden inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl bg-amber-100 hover:bg-amber-200/80 border border-amber-300 text-amber-900 text-xs font-bold transition cursor-pointer shrink-0"
+              title="Quản trị tạo mã VIP (Admin)"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              <span class="hidden sm:inline">Quản trị Mã VIP</span>
+              <span class="sm:hidden">Admin</span>
+            </button>
+
+            <button
+              id="btn-logout"
+              type="button"
+              title="Đăng xuất"
+              class="inline-flex items-center justify-center px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-xs font-semibold transition cursor-pointer shrink-0"
+            >
+              <span class="hidden sm:inline">Đăng xuất</span>
+              <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <!-- 3 Navigation Tabs -->
-        <div class="grid grid-cols-3 md:inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/70 gap-1" role="tablist" aria-label="Chức năng V-ACT 2027">
+        <!-- Row 2: 3 Navigation Tabs -->
+        <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-100 border border-slate-200/70 gap-1" role="tablist" aria-label="Chức năng V-ACT 2027">
           <button
             id="nav-tab-quick"
             type="button"
@@ -89,7 +141,7 @@
           >
             <span class="sm:hidden truncate">Test 15p</span>
             <span class="hidden sm:inline truncate">Test Nhanh 15 Phút</span>
-            <span class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
+            <span class="hidden md:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
           </button>
           <button
             id="nav-tab-vact"
@@ -113,7 +165,7 @@
           >
             <span class="sm:hidden truncate">Quy đổi</span>
             <span class="hidden sm:inline truncate">Tra cứu &amp; Quy đổi</span>
-            <span class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
+            <span class="hidden md:inline-flex px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase shrink-0">Miễn phí</span>
           </button>
         </div>
       </div>
@@ -279,8 +331,48 @@
           </div>
         </div>
 
-        <!-- ACCESS CODE LOCK GATE (Hiển thị khi chưa mở khóa) -->
-        <div id="vact-lock-card" class="bg-white rounded-2xl sm:rounded-3xl border-2 border-amber-200/90 shadow-lg shadow-amber-100/50 p-5 sm:p-7">
+        <!-- GUEST PROMPT CARD (Hiển thị khi chưa đăng nhập — ẩn danh sách đề Pro) -->
+        <div id="vact-guest-card" class="bg-white rounded-2xl sm:rounded-3xl border-2 border-brand-200 shadow-lg shadow-brand-100/60 p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+            <div class="flex-1 space-y-3">
+              <div>
+                <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                  Đăng nhập hoặc tạo tài khoản miễn phí để vào Phòng Luyện Đề
+                </h2>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Tài khoản giúp bạn <strong>gắn quyền VIP vĩnh viễn</strong>, đồng bộ trạng thái mở khóa trên mọi thiết bị (điện thoại, máy tính) và tự động lưu toàn bộ <strong>lịch sử làm bài</strong> để theo dõi tiến bộ.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+                <button
+                  id="btn-vact-open-login"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer"
+                >
+                  <span>Đăng nhập / Tạo tài khoản miễn phí</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <button
+                  id="btn-zalo-guide-guest"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-brand-700 font-semibold text-sm transition cursor-pointer"
+                >
+                  <span>Xem hướng dẫn mua mã VIP qua Zalo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCESS CODE LOCK GATE (Hiển thị khi đã đăng nhập nhưng is_pro === false) -->
+        <div id="vact-lock-card" class="hidden bg-white rounded-2xl sm:rounded-3xl border-2 border-amber-200/90 shadow-lg shadow-amber-100/50 p-5 sm:p-7">
           <div class="flex flex-col sm:flex-row sm:items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -290,12 +382,12 @@
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
-                  Nhập Mã Kích Hoạt Để Mở Khóa Phòng Luyện Đề
+                  Nhập Mã VIP Để Mở Khóa Phòng Luyện Đề
                 </h2>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Đang khóa</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Tài khoản FREE</span>
               </div>
               <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                Các Đề mẫu cố định và tính năng Tạo đề ngẫu nhiên từ Kho đề dành cho học viên đã kích hoạt gói PRO. Nhập mã kích hoạt của bạn bên dưới (trạng thái mở khóa sẽ được lưu tự động trên trình duyệt này).
+                Mỗi mã chỉ dùng 1 lần và gắn vĩnh viễn vào tài khoản đang đăng nhập (<strong id="lock-card-user-email" class="text-slate-800"></strong>).
               </p>
 
               <!-- Code Input Row -->
@@ -303,15 +395,15 @@
                 <input
                   id="input-access-code"
                   type="text"
-                  maxlength="32"
+                  maxlength="40"
                   autocomplete="off"
-                  placeholder="Nhập mã kích hoạt (VD: VACT-DEMO)"
+                  placeholder="NHẬP MÃ VIP (VD: VACT27-XXXX-XXXX)"
                   class="flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 text-base font-semibold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
                 />
                 <button
                   id="btn-unlock-vact"
                   type="button"
-                  class="px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer shrink-0"
+                  class="px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer shrink-0"
                 >
                   Mở Khóa Ngay
                 </button>
@@ -340,8 +432,8 @@
           </div>
         </div>
 
-        <!-- UNLOCKED STATUS BAR (Hiển thị khi đã kích hoạt thành công) -->
-        <div id="vact-unlocked-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- UNLOCKED STATUS BAR (Hiển thị khi profile.is_pro === true) -->
+        <div id="vact-unlocked-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -349,64 +441,61 @@
               </svg>
             </span>
             <div class="text-xs sm:text-sm text-emerald-900">
-              <span class="font-bold">Đã mở khóa Phòng Luyện Đề V-ACT PRO</span>
+              <span class="font-bold">Tài khoản PRO đã được kích hoạt vĩnh viễn</span>
               <span class="mx-1.5 text-emerald-400">•</span>
-              <span>Mã kích hoạt: <strong id="active-code-display" class="font-mono">VACT-DEMO</strong></span>
+              <span id="pro-account-email" class="font-medium"></span>
             </div>
           </div>
-          <button
-            id="btn-lock-vact"
-            type="button"
-            class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold transition cursor-pointer"
-          >
-            Khóa lại / Đổi mã
-          </button>
+          <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">VIP ĐÃ MỞ</span>
         </div>
 
-        <!-- RANDOM EXAM GENERATOR CARD -->
-        <div id="vact-random-card" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-bold uppercase tracking-wider">
-                <span>Kho câu hỏi thông minh</span>
+        <!-- PRO CONTENT WRAPPER (Ẩn khi chưa đăng nhập) -->
+        <div id="vact-pro-content" class="hidden space-y-5 sm:space-y-6">
+          <!-- RANDOM EXAM GENERATOR CARD -->
+          <div id="vact-random-card" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-bold uppercase tracking-wider">
+                  <span>Kho câu hỏi thông minh</span>
+                </div>
+                <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                  Tạo đề ngẫu nhiên từ Kho đề
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Hệ thống tự động bốc đề chuẩn <strong>120 câu</strong> theo từng khe kiến thức (50% Ngôn ngữ • 25% Toán học • 25% Tư duy khoa học), giữ nguyên ngữ liệu câu chùm.
+                </p>
+                <div id="bank-stats-text" class="text-xs font-semibold text-slate-500 pt-0.5">
+                  <!-- Rendered by JS -->
+                </div>
               </div>
-              <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
-                Tạo đề ngẫu nhiên từ Kho đề
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Hệ thống tự động bốc đề chuẩn <strong>120 câu</strong> theo từng khe kiến thức (50% Ngôn ngữ • 25% Toán học • 25% Tư duy khoa học), giữ nguyên ngữ liệu câu chùm.
-              </p>
-              <div id="bank-stats-text" class="text-xs font-semibold text-slate-500 pt-0.5">
-                <!-- Rendered by JS -->
-              </div>
-            </div>
 
-            <button
-              id="btn-start-random-vact"
-              type="button"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer shrink-0"
-            >
-              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span id="btn-random-vact-label">Tạo đề ngẫu nhiên từ Kho đề</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- FIXED EXAMS LIST (ĐỀ MẪU CỐ ĐỊNH) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3.5 px-0.5">
-            <div>
-              <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
-                Danh sách Đề mẫu cố định
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-500">Cấu trúc tiêu chuẩn 120 câu • Thời gian làm bài 150 phút</p>
+              <button
+                id="btn-start-random-vact"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer shrink-0"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span id="btn-random-vact-label">Tạo đề ngẫu nhiên từ Kho đề</span>
+              </button>
             </div>
           </div>
 
-          <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            <!-- Rendered by JS -->
+          <!-- FIXED EXAMS LIST (ĐỀ MẪU CỐ ĐỊNH) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5 px-0.5">
+              <div>
+                <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                  Danh sách Đề mẫu cố định
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">Cấu trúc tiêu chuẩn 120 câu • Thời gian làm bài 150 phút</p>
+              </div>
+            </div>
+
+            <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+              <!-- Rendered by JS -->
+            </div>
           </div>
         </div>
 
@@ -1263,14 +1352,379 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         MODAL 1: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN (SUPABASE AUTH)
+         ========================================================= -->
+    <div
+      id="auth-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
+      <div class="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 p-5 sm:p-7 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="auth-modal-title" class="font-display text-xl font-extrabold text-slate-900">
+              Tài Khoản V-ACT 2027
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Đồng bộ quyền VIP &amp; lịch sử luyện đề trên mọi thiết bị</p>
+          </div>
+          <button
+            id="btn-close-auth-x"
+            type="button"
+            aria-label="Đóng cửa sổ đăng nhập"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- 2 Tabs: Đăng nhập / Đăng ký -->
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200/70 gap-1 mb-5" role="tablist">
+          <button
+            id="auth-tab-login"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer"
+          >
+            Đăng nhập
+          </button>
+          <button
+            id="auth-tab-register"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            Đăng ký
+          </button>
+        </div>
+
+        <!-- Feedback Alert -->
+        <div id="auth-feedback" class="hidden mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold"></div>
+
+        <!-- Form Đăng nhập -->
+        <form id="form-login" class="space-y-3.5">
+          <div>
+            <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="ban@example.com"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+              placeholder="Nhập mật khẩu"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+          <button
+            id="btn-submit-login"
+            type="submit"
+            class="w-full py-3.5 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer"
+          >
+            Đăng nhập ngay
+          </button>
+        </form>
+
+        <!-- Form Đăng ký -->
+        <form id="form-register" class="hidden space-y-3.5">
+          <div>
+            <label for="register-name" class="block text-xs font-bold text-slate-700 mb-1.5">Họ và tên</label>
+            <input
+              id="register-name"
+              type="text"
+              required
+              maxlength="60"
+              autocomplete="name"
+              placeholder="Nguyễn Minh Anh"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+          <div>
+            <label for="register-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label>
+            <input
+              id="register-email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="ban@example.com"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+          <div>
+            <label for="register-password" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Mật khẩu <span class="font-normal text-slate-400">(tối thiểu 6 ký tự)</span>
+            </label>
+            <input
+              id="register-password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Tạo mật khẩu ít nhất 6 ký tự"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 focus:bg-white transition"
+            />
+          </div>
+          <button
+            id="btn-submit-register"
+            type="submit"
+            class="w-full py-3.5 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer"
+          >
+            Tạo tài khoản miễn phí
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: HỒ SƠ & LỊCH SỬ LÀM BÀI
+         ========================================================= -->
+    <div
+      id="profile-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="profile-modal-title"
+    >
+      <div class="w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 p-5 sm:p-7 max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100 shrink-0">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="profile-modal-title" class="font-display text-xl font-extrabold text-slate-900">
+                Hồ sơ &amp; Lịch sử làm bài
+              </h3>
+              <span id="profile-plan-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700">FREE</span>
+            </div>
+            <p id="profile-email-display" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button
+            id="btn-close-profile-x"
+            type="button"
+            aria-label="Đóng hồ sơ"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="overflow-y-auto pt-4 space-y-6 pr-0.5">
+          <!-- Cập nhật hồ sơ -->
+          <form id="form-profile" class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Thông tin cá nhân</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="profile-input-name" class="block text-xs font-semibold text-slate-700 mb-1">Tên hiển thị</label>
+                <input
+                  id="profile-input-name"
+                  type="text"
+                  maxlength="60"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div>
+                <label for="profile-input-target" class="block text-xs font-semibold text-slate-700 mb-1">Điểm mục tiêu V-ACT (27–1200)</label>
+                <input
+                  id="profile-input-target"
+                  type="number"
+                  min="27"
+                  max="1200"
+                  step="1"
+                  placeholder="VD: 950"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="profile-feedback" class="text-xs font-semibold"></span>
+              <button
+                id="btn-save-profile"
+                type="submit"
+                class="px-4 py-2 min-h-[38px] rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                Lưu thay đổi
+              </button>
+            </div>
+          </form>
+
+          <!-- Lịch sử làm bài -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-base text-slate-900">Lịch sử làm bài gần đây</h4>
+              <button
+                id="btn-refresh-attempts"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
+              >
+                Làm mới
+              </button>
+            </div>
+            <div id="profile-attempts-list" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: QUẢN TRỊ MÃ VIP (CHỈ DÀNH CHO ADMIN)
+         ========================================================= -->
+    <div
+      id="admin-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-modal-title"
+    >
+      <div class="w-full max-w-3xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 p-5 sm:p-7 max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100 shrink-0">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase mb-1">
+              <span>Admin Panel</span>
+            </div>
+            <h3 id="admin-modal-title" class="font-display text-xl font-extrabold text-slate-900">
+              Quản trị Mã VIP (Dùng 1 lần)
+            </h3>
+          </div>
+          <button
+            id="btn-close-admin-x"
+            type="button"
+            aria-label="Đóng bảng quản trị"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="overflow-y-auto pt-4 space-y-5 pr-0.5">
+          <!-- Khu vực tạo mã ngẫu nhiên -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Tạo mã kích hoạt ngẫu nhiên</div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-4 space-y-1.5">
+                <label for="admin-code-count" class="block text-xs font-semibold text-slate-700">Số lượng (1–50)</label>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="admin-code-count"
+                    type="number"
+                    min="1"
+                    max="50"
+                    value="1"
+                    class="w-20 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-base text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-600"
+                  />
+                  <div id="admin-count-presets" class="flex items-center gap-1">
+                    <button type="button" data-qty="1" class="px-2.5 py-2 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">1</button>
+                    <button type="button" data-qty="5" class="px-2.5 py-2 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">5</button>
+                    <button type="button" data-qty="10" class="px-2.5 py-2 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">10</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sm:col-span-5">
+                <label for="admin-code-note" class="block text-xs font-semibold text-slate-700 mb-1.5">Ghi chú khách hàng (tùy chọn)</label>
+                <input
+                  id="admin-code-note"
+                  type="text"
+                  maxlength="100"
+                  placeholder="VD: Khách Zalo Nguyễn An"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-600"
+                />
+              </div>
+              <div class="sm:col-span-3">
+                <button
+                  id="btn-admin-generate"
+                  type="button"
+                  class="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-display font-bold text-sm shadow-sm transition cursor-pointer"
+                >
+                  Tạo mã ngẫu nhiên
+                </button>
+              </div>
+            </div>
+
+            <div id="admin-feedback" class="hidden text-xs sm:text-sm font-semibold"></div>
+
+            <!-- Các mã vừa sinh -->
+            <div id="admin-new-codes-box" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-emerald-900">Mã vừa tạo (bấm Copy để gửi khách qua Zalo):</span>
+                <button
+                  id="btn-admin-copy-all"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  Copy tất cả
+                </button>
+              </div>
+              <div id="admin-new-codes-list" class="space-y-1.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng danh sách mã đã tạo -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex p-1 rounded-xl bg-slate-100 gap-1" id="admin-filter-bar">
+                <button id="admin-filter-all" type="button" data-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm cursor-pointer">Tất cả (0)</button>
+                <button id="admin-filter-unused" type="button" data-filter="unused" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Chưa dùng (0)</button>
+                <button id="admin-filter-used" type="button" data-filter="used" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Đã dùng (0)</button>
+              </div>
+              <button
+                id="btn-admin-refresh"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                Tải lại danh sách
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                    <tr>
+                      <th class="py-2.5 px-3 font-semibold">Mã VIP</th>
+                      <th class="py-2.5 px-3 font-semibold">Trạng thái</th>
+                      <th class="py-2.5 px-3 font-semibold">Ghi chú</th>
+                      <th class="py-2.5 px-3 font-semibold">Tài khoản kích hoạt</th>
+                      <th class="py-2.5 px-3 font-semibold">Thời gian</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-codes-tbody" class="divide-y divide-slate-100 bg-white">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
+  <!-- Supabase JS SDK v2 + Wrapper -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js?v=20260703-sb1"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
-  <script src="./vact-lookup-data.js?v=20260703-120"></script>
+  <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT -->
-  <script src="./vact-2027-question-bank-120.js?v=20260703-120"></script>
+  <script src="./vact-2027-question-bank-120.js?v=20260703-sb1"></script>
   <!-- Bộ điều phối kho câu hỏi Phòng Luyện Đề V-ACT -->
-  <script src="./question-bank.js?v=20260703-120"></script>
+  <script src="./question-bank.js?v=20260703-sb1"></script>
 
   <!-- =========================================================
        APPLICATION LOGIC (VANILLA JAVASCRIPT)
@@ -1284,10 +1738,6 @@
      * =========================================================================
      */
     const CONTACT_ZALO_URL = "https://zalo.me/0702342701";
-
-    // Cấu hình Mã kích hoạt Phòng Luyện Đề V-ACT (Trả phí)
-    const ACCESS_STORAGE_KEY = "vact_2027_pro_access";
-    const VALID_ACCESS_CODES = ["VACT-DEMO", "VACT-PRO2027"];
 
     // Tổng thời gian làm bài Test Nhanh: 15 phút = 900 giây
     const TOTAL_TIME_SECONDS = 15 * 60;
@@ -1536,7 +1986,15 @@
       lastLookupSummaryText: "",
       uniSearchQuery: "",
       uniGroupFilter: "all", // "all" | "dhqg" | "uni" | "college"
-      uniShowAll: false
+      uniShowAll: false,
+
+      // Trạng thái Tài khoản Supabase & Quản trị Admin
+      user: null,
+      profile: null,
+      authModalTab: "login", // "login" | "register"
+      adminCodes: [],
+      adminFilter: "all", // "all" | "unused" | "used"
+      adminLatestCodes: []
     };
 
     // =========================================================
@@ -1549,6 +2007,16 @@
       navTabLookup: document.getElementById("nav-tab-lookup"),
       navVactBadge: document.getElementById("nav-vact-badge"),
 
+      // Khu vực tài khoản trên Header
+      authLoggedOut: document.getElementById("auth-logged-out"),
+      authLoggedIn: document.getElementById("auth-logged-in"),
+      btnOpenAuth: document.getElementById("btn-open-auth"),
+      btnOpenProfile: document.getElementById("btn-open-profile"),
+      headerUserName: document.getElementById("header-user-name"),
+      headerPlanBadge: document.getElementById("header-plan-badge"),
+      btnOpenAdmin: document.getElementById("btn-open-admin"),
+      btnLogout: document.getElementById("btn-logout"),
+
       screenStart: document.getElementById("screen-start"),
       screenVact: document.getElementById("screen-vact"),
       screenLookup: document.getElementById("screen-lookup"),
@@ -1559,18 +2027,69 @@
       btnStart: document.getElementById("btn-start-quiz"),
 
       // Phòng Luyện Đề V-ACT
+      vactGuestCard: document.getElementById("vact-guest-card"),
+      btnVactOpenLogin: document.getElementById("btn-vact-open-login"),
+      btnZaloGuideGuest: document.getElementById("btn-zalo-guide-guest"),
       vactLockCard: document.getElementById("vact-lock-card"),
+      lockCardUserEmail: document.getElementById("lock-card-user-email"),
       vactUnlockedBanner: document.getElementById("vact-unlocked-banner"),
-      activeCodeDisplay: document.getElementById("active-code-display"),
+      proAccountEmail: document.getElementById("pro-account-email"),
+      vactProContent: document.getElementById("vact-pro-content"),
       inputAccessCode: document.getElementById("input-access-code"),
       btnUnlockVact: document.getElementById("btn-unlock-vact"),
-      btnLockVact: document.getElementById("btn-lock-vact"),
       unlockFeedback: document.getElementById("unlock-feedback"),
       btnZaloGuide: document.getElementById("btn-zalo-guide"),
       bankStatsText: document.getElementById("bank-stats-text"),
       btnStartRandomVact: document.getElementById("btn-start-random-vact"),
       btnRandomVactLabel: document.getElementById("btn-random-vact-label"),
       vactFixedExamsGrid: document.getElementById("vact-fixed-exams-grid"),
+
+      // Modal Đăng nhập / Đăng ký
+      authModal: document.getElementById("auth-modal"),
+      btnCloseAuthX: document.getElementById("btn-close-auth-x"),
+      authTabLogin: document.getElementById("auth-tab-login"),
+      authTabRegister: document.getElementById("auth-tab-register"),
+      authFeedback: document.getElementById("auth-feedback"),
+      formLogin: document.getElementById("form-login"),
+      loginEmail: document.getElementById("login-email"),
+      loginPassword: document.getElementById("login-password"),
+      btnSubmitLogin: document.getElementById("btn-submit-login"),
+      formRegister: document.getElementById("form-register"),
+      registerName: document.getElementById("register-name"),
+      registerEmail: document.getElementById("register-email"),
+      registerPassword: document.getElementById("register-password"),
+      btnSubmitRegister: document.getElementById("btn-submit-register"),
+
+      // Modal Hồ sơ & Lịch sử làm bài
+      profileModal: document.getElementById("profile-modal"),
+      btnCloseProfileX: document.getElementById("btn-close-profile-x"),
+      profilePlanBadge: document.getElementById("profile-plan-badge"),
+      profileEmailDisplay: document.getElementById("profile-email-display"),
+      formProfile: document.getElementById("form-profile"),
+      profileInputName: document.getElementById("profile-input-name"),
+      profileInputTarget: document.getElementById("profile-input-target"),
+      profileFeedback: document.getElementById("profile-feedback"),
+      btnSaveProfile: document.getElementById("btn-save-profile"),
+      btnRefreshAttempts: document.getElementById("btn-refresh-attempts"),
+      profileAttemptsList: document.getElementById("profile-attempts-list"),
+
+      // Modal Quản trị Mã VIP (Admin)
+      adminModal: document.getElementById("admin-modal"),
+      btnCloseAdminX: document.getElementById("btn-close-admin-x"),
+      adminCodeCount: document.getElementById("admin-code-count"),
+      adminCountPresets: document.getElementById("admin-count-presets"),
+      adminCodeNote: document.getElementById("admin-code-note"),
+      btnAdminGenerate: document.getElementById("btn-admin-generate"),
+      adminFeedback: document.getElementById("admin-feedback"),
+      adminNewCodesBox: document.getElementById("admin-new-codes-box"),
+      btnAdminCopyAll: document.getElementById("btn-admin-copy-all"),
+      adminNewCodesList: document.getElementById("admin-new-codes-list"),
+      adminFilterBar: document.getElementById("admin-filter-bar"),
+      adminFilterAll: document.getElementById("admin-filter-all"),
+      adminFilterUnused: document.getElementById("admin-filter-unused"),
+      adminFilterUsed: document.getElementById("admin-filter-used"),
+      btnAdminRefresh: document.getElementById("btn-admin-refresh"),
+      adminCodesTbody: document.getElementById("admin-codes-tbody"),
 
       // Tab 3: Tra cứu & Quy đổi điểm
       lookupModeVactToThpt: document.getElementById("lookup-mode-vact-to-thpt"),
@@ -1788,46 +2307,443 @@
     }
 
     // =========================================================
-    // LOGIC MỞ KHÓA & PHÒNG LUYỆN ĐỀ V-ACT (PRO + LOCALSTORAGE)
+    // LOGIC TÀI KHOẢN, MỞ KHÓA VIP (1 LẦN) & QUẢN TRỊ ADMIN (SUPABASE)
     // =========================================================
 
-    function loadProAccessState() {
+    function formatDateTimeVi(isoStr) {
+      if (!isoStr) return "—";
       try {
-        const raw = localStorage.getItem(ACCESS_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.unlocked && VALID_ACCESS_CODES.includes(String(parsed.code || "").toUpperCase())) {
-          state.isVactUnlocked = true;
-          state.unlockedCode = String(parsed.code).toUpperCase();
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "—";
+      }
+    }
+
+    async function copyPlainText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    /** Đồng bộ phiên đăng nhập & hồ sơ từ Supabase */
+    async function syncAuthAndProfile() {
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable()) {
+        state.user = null;
+        state.profile = null;
+        state.isVactUnlocked = false;
+        renderAuthHeader();
+        renderVactRoom();
+        return;
+      }
+
+      try {
+        const user = await sb.getCurrentUser();
+        state.user = user;
+        if (user) {
+          state.profile = await sb.getProfile();
+          state.isVactUnlocked = Boolean(state.profile && state.profile.is_pro);
+          // Tự động điền tên học viên trên Tab 1 nếu đang trống
+          if (state.profile && state.profile.full_name && !el.inputName.value.trim()) {
+            el.inputName.value = state.profile.full_name;
+          }
+        } else {
+          state.profile = null;
+          state.isVactUnlocked = false;
         }
       } catch (err) {
-        console.warn("Không thể đọc trạng thái mở khóa từ localStorage:", err);
+        console.warn("Lỗi đồng bộ tài khoản:", err);
+        state.user = null;
+        state.profile = null;
+        state.isVactUnlocked = false;
+      }
+
+      renderAuthHeader();
+      renderVactRoom();
+    }
+
+    /** Cập nhật khu vực Tài khoản trên thanh Header */
+    function renderAuthHeader() {
+      if (state.user && state.profile) {
+        el.authLoggedOut.classList.add("hidden");
+        el.authLoggedIn.classList.remove("hidden");
+
+        el.headerUserName.textContent = state.profile.full_name || state.profile.email || "Học viên";
+
+        if (state.profile.is_pro) {
+          el.headerPlanBadge.textContent = "PRO";
+          el.headerPlanBadge.className =
+            "px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold uppercase shrink-0";
+        } else {
+          el.headerPlanBadge.textContent = "FREE";
+          el.headerPlanBadge.className =
+            "px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700 text-[10px] font-extrabold uppercase shrink-0";
+        }
+
+        if (state.profile.is_admin) {
+          el.btnOpenAdmin.classList.remove("hidden");
+        } else {
+          el.btnOpenAdmin.classList.add("hidden");
+        }
+      } else {
+        el.authLoggedOut.classList.remove("hidden");
+        el.authLoggedIn.classList.add("hidden");
+        el.btnOpenAdmin.classList.add("hidden");
       }
     }
 
-    function saveProAccessState(code) {
-      try {
-        localStorage.setItem(
-          ACCESS_STORAGE_KEY,
-          JSON.stringify({
-            unlocked: true,
-            code,
-            unlockedAt: new Date().toISOString()
-          })
-        );
-      } catch (err) {
-        console.warn("Không thể lưu trạng thái mở khóa vào localStorage:", err);
+    // --- Modal Đăng nhập / Đăng ký ---
+    function setAuthModalTab(tab) {
+      state.authModalTab = tab;
+      el.authFeedback.classList.add("hidden");
+      const activeCls = "py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition cursor-pointer";
+      const idleCls = "py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+
+      if (tab === "register") {
+        el.authTabLogin.className = idleCls;
+        el.authTabLogin.setAttribute("aria-selected", "false");
+        el.authTabRegister.className = activeCls;
+        el.authTabRegister.setAttribute("aria-selected", "true");
+        el.formLogin.classList.add("hidden");
+        el.formRegister.classList.remove("hidden");
+      } else {
+        el.authTabLogin.className = activeCls;
+        el.authTabLogin.setAttribute("aria-selected", "true");
+        el.authTabRegister.className = idleCls;
+        el.authTabRegister.setAttribute("aria-selected", "false");
+        el.formLogin.classList.remove("hidden");
+        el.formRegister.classList.add("hidden");
       }
     }
 
-    function clearProAccessState() {
-      try {
-        localStorage.removeItem(ACCESS_STORAGE_KEY);
-      } catch (err) {
-        console.warn("Không thể xóa trạng thái mở khóa:", err);
+    function showAuthFeedback(msg, isSuccess) {
+      el.authFeedback.textContent = msg;
+      el.authFeedback.className = isSuccess
+        ? "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800"
+        : "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-700";
+      el.authFeedback.classList.remove("hidden");
+    }
+
+    function openAuthModal(defaultTab = "login") {
+      setAuthModalTab(defaultTab);
+      el.authModal.classList.remove("hidden");
+      setTimeout(() => {
+        if (defaultTab === "register") el.registerName.focus();
+        else el.loginEmail.focus();
+      }, 50);
+    }
+
+    function closeAuthModal() {
+      el.authModal.classList.add("hidden");
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable()) {
+        showAuthFeedback("Không thể kết nối máy chủ tài khoản. Vui lòng kiểm tra kết nối mạng.", false);
+        return;
+      }
+
+      el.btnSubmitLogin.disabled = true;
+      el.btnSubmitLogin.textContent = "Đang đăng nhập...";
+      const res = await sb.signIn(el.loginEmail.value, el.loginPassword.value);
+      el.btnSubmitLogin.disabled = false;
+      el.btnSubmitLogin.textContent = "Đăng nhập ngay";
+
+      if (!res.ok) {
+        showAuthFeedback(res.error || "Đăng nhập thất bại.", false);
+        return;
+      }
+
+      el.formLogin.reset();
+      await syncAuthAndProfile();
+      closeAuthModal();
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable()) {
+        showAuthFeedback("Không thể kết nối máy chủ tài khoản. Vui lòng kiểm tra kết nối mạng.", false);
+        return;
+      }
+
+      el.btnSubmitRegister.disabled = true;
+      el.btnSubmitRegister.textContent = "Đang tạo tài khoản...";
+      const res = await sb.signUp(
+        el.registerName.value,
+        el.registerEmail.value,
+        el.registerPassword.value
+      );
+      el.btnSubmitRegister.disabled = false;
+      el.btnSubmitRegister.textContent = "Tạo tài khoản miễn phí";
+
+      if (!res.ok) {
+        showAuthFeedback(res.error || "Đăng ký thất bại.", false);
+        return;
+      }
+
+      if (res.needsEmailConfirm) {
+        showAuthFeedback(res.message, true);
+        el.formRegister.reset();
+      } else {
+        el.formRegister.reset();
+        await syncAuthAndProfile();
+        closeAuthModal();
       }
     }
 
+    async function handleLogout() {
+      const sb = window.VACT_SUPABASE;
+      if (sb) await sb.signOut();
+      closeProfileModal();
+      closeAdminModal();
+      await syncAuthAndProfile();
+    }
+
+    // --- Modal Hồ sơ & Lịch sử làm bài ---
+    async function openProfileModal() {
+      if (!state.user || !state.profile) {
+        openAuthModal("login");
+        return;
+      }
+      el.profileEmailDisplay.textContent = state.profile.email || "";
+      el.profileInputName.value = state.profile.full_name || "";
+      el.profileInputTarget.value = state.profile.target_score != null ? String(state.profile.target_score) : "";
+      el.profileFeedback.textContent = "";
+
+      if (state.profile.is_pro) {
+        el.profilePlanBadge.textContent = "PRO • VIP Vĩnh viễn";
+        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200";
+      } else {
+        el.profilePlanBadge.textContent = "FREE";
+        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700";
+      }
+
+      el.profileModal.classList.remove("hidden");
+      await loadProfileAttempts();
+    }
+
+    function closeProfileModal() {
+      el.profileModal.classList.add("hidden");
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      const sb = window.VACT_SUPABASE;
+      if (!sb) return;
+
+      el.btnSaveProfile.disabled = true;
+      el.btnSaveProfile.textContent = "Đang lưu...";
+      const res = await sb.updateProfile(el.profileInputName.value, el.profileInputTarget.value);
+      el.btnSaveProfile.disabled = false;
+      el.btnSaveProfile.textContent = "Lưu thay đổi";
+
+      if (!res.ok) {
+        el.profileFeedback.textContent = res.error || "Không thể lưu hồ sơ.";
+        el.profileFeedback.className = "text-xs font-semibold text-rose-600";
+        return;
+      }
+
+      state.profile = res.profile || state.profile;
+      if (state.profile && state.profile.full_name) {
+        el.inputName.value = state.profile.full_name;
+      }
+      renderAuthHeader();
+      el.profileFeedback.textContent = "✓ Đã cập nhật hồ sơ thành công!";
+      el.profileFeedback.className = "text-xs font-semibold text-emerald-700";
+    }
+
+    async function loadProfileAttempts() {
+      const sb = window.VACT_SUPABASE;
+      if (!sb) return;
+      el.profileAttemptsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">Đang tải lịch sử làm bài...</div>`;
+      const res = await sb.listAttempts(30);
+
+      if (!res.ok) {
+        el.profileAttemptsList.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">${escapeHtml(res.error || "Không tải được lịch sử.")}</div>`;
+        return;
+      }
+
+      if (res.items.length === 0) {
+        el.profileAttemptsList.innerHTML = `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center text-xs sm:text-sm text-slate-500">
+            Bạn chưa có lượt nộp bài nào được lưu. Hoàn thành bài Test Nhanh 15 Phút hoặc Đề V-ACT 120 câu để lưu kết quả tại đây!
+          </div>
+        `;
+        return;
+      }
+
+      el.profileAttemptsList.innerHTML = res.items
+        .map((item) => {
+          const isProMode = item.exam_mode === "vact";
+          const modeBadge = isProMode
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">V-ACT PRO</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Test 15p</span>`;
+          return `
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  ${modeBadge}
+                  <span class="text-[11px] text-slate-400 font-medium">${formatDateTimeVi(item.created_at)}</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.exam_title || "Bài luyện tập V-ACT")}</div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 text-xs sm:text-sm">
+                <div class="text-right">
+                  <div class="font-display font-extrabold text-brand-600 tabular-nums">${item.score}/${item.total_questions}</div>
+                  <div class="text-[11px] text-slate-500">${item.accuracy_pct}% • ${formatMMSS(item.duration_seconds || 0)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // --- Modal Quản trị Mã VIP (Admin) ---
+    async function openAdminModal() {
+      if (!state.profile || !state.profile.is_admin) return;
+      el.adminFeedback.classList.add("hidden");
+      el.adminModal.classList.remove("hidden");
+      await loadAdminCodes();
+    }
+
+    function closeAdminModal() {
+      el.adminModal.classList.add("hidden");
+    }
+
+    function showAdminFeedback(msg, isSuccess) {
+      el.adminFeedback.textContent = msg;
+      el.adminFeedback.className = isSuccess
+        ? "text-xs sm:text-sm font-semibold text-emerald-700"
+        : "text-xs sm:text-sm font-semibold text-rose-600";
+      el.adminFeedback.classList.remove("hidden");
+    }
+
+    async function handleAdminGenerateCodes() {
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !state.profile || !state.profile.is_admin) return;
+
+      const qty = Math.max(1, Math.min(50, Math.round(Number(el.adminCodeCount.value) || 1)));
+      el.adminCodeCount.value = String(qty);
+      const note = el.adminCodeNote.value.trim();
+
+      el.btnAdminGenerate.disabled = true;
+      el.btnAdminGenerate.textContent = "Đang tạo...";
+      const res = await sb.adminGenerateCodes(qty, note);
+      el.btnAdminGenerate.disabled = false;
+      el.btnAdminGenerate.textContent = "Tạo mã ngẫu nhiên";
+
+      if (!res.ok) {
+        showAdminFeedback(res.error || "Không thể tạo mã VIP.", false);
+        return;
+      }
+
+      state.adminLatestCodes = res.codes;
+      showAdminFeedback(`✓ Đã tạo thành công ${res.codes.length} mã VIP ngẫu nhiên!`, true);
+      renderAdminLatestCodes();
+      await loadAdminCodes();
+    }
+
+    function renderAdminLatestCodes() {
+      if (!state.adminLatestCodes.length) {
+        el.adminNewCodesBox.classList.add("hidden");
+        return;
+      }
+      el.adminNewCodesBox.classList.remove("hidden");
+      el.adminNewCodesList.innerHTML = state.adminLatestCodes
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-emerald-200">
+            <code class="font-mono font-bold text-xs sm:text-sm text-slate-900 select-all">${escapeHtml(item.code)}</code>
+            <button type="button" data-copy-code="${escapeHtml(item.code)}" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-xs font-bold transition cursor-pointer shrink-0">
+              Copy
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function loadAdminCodes() {
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !state.profile || !state.profile.is_admin) return;
+      el.adminCodesTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">Đang tải danh sách mã...</td></tr>`;
+      const res = await sb.adminListCodes();
+      if (!res.ok) {
+        el.adminCodesTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-rose-600">${escapeHtml(res.error || "Lỗi tải danh sách mã.")}</td></tr>`;
+        return;
+      }
+      state.adminCodes = res.items;
+      renderAdminCodesTable();
+    }
+
+    function renderAdminCodesTable() {
+      const all = state.adminCodes;
+      const unused = all.filter((c) => !c.is_used);
+      const used = all.filter((c) => c.is_used);
+
+      el.adminFilterAll.textContent = `Tất cả (${all.length})`;
+      el.adminFilterUnused.textContent = `Chưa dùng (${unused.length})`;
+      el.adminFilterUsed.textContent = `Đã dùng (${used.length})`;
+
+      const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm cursor-pointer";
+      const idleCls = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
+      el.adminFilterAll.className = state.adminFilter === "all" ? activeCls : idleCls;
+      el.adminFilterUnused.className = state.adminFilter === "unused" ? activeCls : idleCls;
+      el.adminFilterUsed.className = state.adminFilter === "used" ? activeCls : idleCls;
+
+      const list =
+        state.adminFilter === "unused" ? unused : state.adminFilter === "used" ? used : all;
+
+      if (list.length === 0) {
+        el.adminCodesTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">Chưa có mã nào trong mục này.</td></tr>`;
+        return;
+      }
+
+      el.adminCodesTbody.innerHTML = list
+        .map((row) => {
+          const statusBadge = row.is_used
+            ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Đã dùng</span>`
+            : `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Chưa dùng</span>`;
+          return `
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="flex items-center gap-1.5">
+                  <code class="font-mono font-bold text-slate-900">${escapeHtml(row.code)}</code>
+                  <button type="button" data-copy-code="${escapeHtml(row.code)}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-brand-50 text-[10px] font-bold text-slate-600 hover:text-brand-700 cursor-pointer">Copy</button>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge}</td>
+              <td class="py-2.5 px-3 text-slate-600 max-w-[160px] truncate">${escapeHtml(row.note || "—")}</td>
+              <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">${escapeHtml(row.used_by_email || "—")}</td>
+              <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${row.is_used ? formatDateTimeVi(row.used_at) : formatDateTimeVi(row.created_at)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // --- Kích hoạt mã VIP ở Tab 2 ---
     function showUnlockFeedback(message, isSuccess) {
       el.unlockFeedback.textContent = message;
       el.unlockFeedback.className = isSuccess
@@ -1836,72 +2752,98 @@
       el.unlockFeedback.classList.remove("hidden");
     }
 
-    function handleUnlockSubmit() {
+    async function handleUnlockSubmit() {
+      if (!state.user) {
+        openAuthModal("login");
+        return;
+      }
       const normalized = el.inputAccessCode.value.trim().toUpperCase();
       if (!normalized) {
-        showUnlockFeedback("Vui lòng nhập Mã kích hoạt trước khi bấm Mở khóa.", false);
+        showUnlockFeedback("Vui lòng nhập Mã VIP trước khi bấm Mở khóa.", false);
         el.inputAccessCode.focus();
         return;
       }
 
-      if (VALID_ACCESS_CODES.includes(normalized)) {
-        state.isVactUnlocked = true;
-        state.unlockedCode = normalized;
-        saveProAccessState(normalized);
-        el.inputAccessCode.value = "";
-        el.unlockFeedback.classList.add("hidden");
-        renderVactRoom();
-      } else {
-        showUnlockFeedback(
-          "Mã kích hoạt không hợp lệ. Vui lòng kiểm tra lại hoặc nhắn Zalo để nhận mã mới.",
-          false
-        );
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable()) {
+        showUnlockFeedback("Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.", false);
+        return;
       }
-    }
 
-    function handleLockVact() {
-      state.isVactUnlocked = false;
-      state.unlockedCode = "";
-      clearProAccessState();
+      el.btnUnlockVact.disabled = true;
+      el.btnUnlockVact.textContent = "Đang kiểm tra...";
+      const res = await sb.redeemCode(normalized);
+      el.btnUnlockVact.disabled = false;
+      el.btnUnlockVact.textContent = "Mở Khóa Ngay";
+
+      if (!res.ok) {
+        showUnlockFeedback(res.error || "Mã kích hoạt không hợp lệ.", false);
+        return;
+      }
+
+      el.inputAccessCode.value = "";
       el.unlockFeedback.classList.add("hidden");
-      renderVactRoom();
+      await syncAuthAndProfile();
     }
 
     function promptUnlockFocus() {
+      if (!state.user) {
+        openAuthModal("login");
+        return;
+      }
       el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      showUnlockFeedback("Vui lòng nhập Mã kích hoạt để mở khóa phòng luyện đề.", false);
+      showUnlockFeedback("Vui lòng nhập Mã VIP dùng 1 lần để mở khóa phòng luyện đề.", false);
       setTimeout(() => {
         el.inputAccessCode.focus();
       }, 300);
     }
 
-    /** Vẽ giao diện Phòng Luyện Đề V-ACT (trạng thái khóa/mở khóa, thống kê kho đề & danh sách đề mẫu) */
+    /** Vẽ giao diện Phòng Luyện Đề V-ACT theo 3 trạng thái: Chưa đăng nhập / FREE / PRO */
     function renderVactRoom() {
       const bank = window.VACT_BANK;
       if (!bank) return;
 
-      // 1. Cập nhật huy hiệu trên thanh điều hướng
-      if (state.isVactUnlocked) {
+      const isLoggedIn = Boolean(state.user && state.profile);
+      const isPro = Boolean(isLoggedIn && state.profile.is_pro);
+      state.isVactUnlocked = isPro;
+
+      // 1. Cập nhật huy hiệu trên thanh điều hướng & 3 trạng thái hiển thị Tab 2
+      if (!isLoggedIn) {
+        el.navVactBadge.textContent = "PRO";
+        el.navVactBadge.className =
+          "inline-flex items-center gap-0.5 px-1 sm:px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] sm:text-[10px] font-bold uppercase shrink-0";
+        el.vactGuestCard.classList.remove("hidden");
+        el.vactLockCard.classList.add("hidden");
+        el.vactUnlockedBanner.classList.add("hidden");
+        el.vactProContent.classList.add("hidden");
+        return;
+      }
+
+      el.vactGuestCard.classList.add("hidden");
+      el.vactProContent.classList.remove("hidden");
+
+      if (isPro) {
         el.navVactBadge.textContent = "ĐÃ MỞ";
         el.navVactBadge.className =
-          "inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase shrink-0";
+          "inline-flex items-center gap-0.5 px-1 sm:px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-[9px] sm:text-[10px] font-bold uppercase shrink-0";
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.remove("hidden");
-        el.activeCodeDisplay.textContent = state.unlockedCode;
+        el.proAccountEmail.textContent = state.profile.email || "";
       } else {
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
-          "inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase shrink-0";
+          "inline-flex items-center gap-0.5 px-1 sm:px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 text-[9px] sm:text-[10px] font-bold uppercase shrink-0";
         el.vactLockCard.classList.remove("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
+        el.lockCardUserEmail.textContent = state.profile.email || "";
       }
 
-      // 2. Thống kê kho câu hỏi hiện có trong question-bank.js
+      // 2. Thống kê kho câu hỏi hiện có
       const stats = bank.getBankStats();
       el.bankStatsText.textContent = `Kho đề hiện có ${stats.total} câu (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
 
       // 3. Nút Tạo đề ngẫu nhiên từ Kho đề
-      if (state.isVactUnlocked) {
+      if (isPro) {
         el.btnRandomVactLabel.textContent = "Tạo đề ngẫu nhiên từ Kho đề";
         el.btnStartRandomVact.className =
           "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-display font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition cursor-pointer shrink-0";
@@ -1915,14 +2857,14 @@
       el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam) => {
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
-        const locked = !state.isVactUnlocked;
+        const locked = !isPro;
 
         const btnClass = locked
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[44px] rounded-xl bg-slate-100 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-sm transition cursor-pointer"
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[44px] rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer";
 
         const btnInner = locked
-          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Nhập mã để mở khóa</span>`
+          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Nhập mã VIP để mở khóa</span>`
           : `<span>Vào phòng thi ngay</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
         return `
@@ -2539,6 +3481,19 @@
         // 8. Render Detailed Answer Review
         renderReviewList();
 
+        // 9. Tự động lưu lịch sử làm bài lên Supabase nếu người dùng đã đăng nhập
+        if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+          window.VACT_SUPABASE.saveAttempt({
+            mode: state.activeMode,
+            title: state.activeExamTitle,
+            score: totalCorrect,
+            total: totalQ,
+            accuracyPct,
+            durationSeconds: state.totalElapsedSeconds,
+            sectionStats
+          });
+        }
+
         showScreen("result");
       } catch (err) {
         console.error("Lỗi khi chấm bài:", err);
@@ -2777,7 +3732,8 @@
         handleUnlockSubmit();
       }
     });
-    el.btnLockVact.addEventListener("click", handleLockVact);
+    el.btnVactOpenLogin.addEventListener("click", () => openAuthModal("login"));
+    el.btnZaloGuideGuest.addEventListener("click", openZaloGuideModal);
     el.btnStartRandomVact.addEventListener("click", startRandomVactExam);
 
     // Click Đề mẫu cố định (event delegation)
@@ -3380,14 +4336,93 @@
       renderUniversityList();
     });
 
-    // Khởi tạo ứng dụng
+    // Sự kiện Tài khoản (Header + Modal Đăng nhập / Đăng ký)
+    el.btnOpenAuth.addEventListener("click", () => openAuthModal("login"));
+    el.btnCloseAuthX.addEventListener("click", closeAuthModal);
+    el.authModal.addEventListener("click", (e) => {
+      if (e.target === el.authModal) closeAuthModal();
+    });
+    el.authTabLogin.addEventListener("click", () => setAuthModalTab("login"));
+    el.authTabRegister.addEventListener("click", () => setAuthModalTab("register"));
+    el.formLogin.addEventListener("submit", handleLoginSubmit);
+    el.formRegister.addEventListener("submit", handleRegisterSubmit);
+    el.btnLogout.addEventListener("click", handleLogout);
+
+    // Sự kiện Modal Hồ sơ & Lịch sử làm bài
+    el.btnOpenProfile.addEventListener("click", openProfileModal);
+    el.btnCloseProfileX.addEventListener("click", closeProfileModal);
+    el.profileModal.addEventListener("click", (e) => {
+      if (e.target === el.profileModal) closeProfileModal();
+    });
+    el.formProfile.addEventListener("submit", handleSaveProfile);
+    el.btnRefreshAttempts.addEventListener("click", loadProfileAttempts);
+
+    // Sự kiện Modal Quản trị Mã VIP (Admin)
+    el.btnOpenAdmin.addEventListener("click", openAdminModal);
+    el.btnCloseAdminX.addEventListener("click", closeAdminModal);
+    el.adminModal.addEventListener("click", (e) => {
+      if (e.target === el.adminModal) closeAdminModal();
+    });
+    el.adminCountPresets.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-qty]");
+      if (!btn) return;
+      el.adminCodeCount.value = btn.dataset.qty;
+    });
+    el.btnAdminGenerate.addEventListener("click", handleAdminGenerateCodes);
+    el.btnAdminRefresh.addEventListener("click", loadAdminCodes);
+
+    el.btnAdminCopyAll.addEventListener("click", async () => {
+      if (!state.adminLatestCodes.length) return;
+      try {
+        const allText = state.adminLatestCodes.map((c) => c.code).join("\n");
+        await copyPlainText(allText);
+        el.btnAdminCopyAll.textContent = "✓ Đã copy tất cả!";
+        setTimeout(() => {
+          el.btnAdminCopyAll.textContent = "Copy tất cả";
+        }, 1800);
+      } catch (_) {}
+    });
+
+    // Event delegation cho nút Copy từng mã trong Admin panel
+    const handleAdminCopyClick = async (e) => {
+      const btn = e.target.closest("button[data-copy-code]");
+      if (!btn) return;
+      try {
+        await copyPlainText(btn.dataset.copyCode);
+        const oldText = btn.textContent;
+        btn.textContent = "✓";
+        setTimeout(() => {
+          btn.textContent = oldText;
+        }, 1400);
+      } catch (_) {}
+    };
+    el.adminNewCodesList.addEventListener("click", handleAdminCopyClick);
+    el.adminCodesTbody.addEventListener("click", handleAdminCopyClick);
+
+    el.adminFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      state.adminFilter = btn.dataset.filter;
+      renderAdminCodesTable();
+    });
+
+    // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
     (function initApp() {
-      loadProAccessState();
       el.btnContactZalo.href = CONTACT_ZALO_URL;
       el.btnGuideZaloLink.href = CONTACT_ZALO_URL;
+      renderAuthHeader();
       renderVactRoom();
       renderLookupConverter();
       renderUniversityList();
+
+      if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+        syncAuthAndProfile();
+        window.VACT_SUPABASE.onAuthStateChange((event) => {
+          if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+            syncAuthAndProfile();
+          }
+        });
+      }
     })();
   </script>
 </body>

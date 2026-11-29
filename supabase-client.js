@@ -1,0 +1,498 @@
+/**
+ * =============================================================================
+ * SUPABASE CLIENT MODULE (supabase-client.js)
+ * =============================================================================
+ * Đóng gói toàn bộ xác thực người dùng, hồ sơ, kích hoạt mã VIP dùng 1 lần,
+ * lưu lịch sử làm bài và bảng quản trị tạo mã (Admin) qua Supabase.
+ * An toàn khi mất mạng hoặc SDK chưa tải: Tab 1 & Tab 3 vẫn hoạt động bình thường.
+ * =============================================================================
+ */
+
+(function (global) {
+  "use strict";
+
+  const SUPABASE_URL = "https://plxkhrxnegzwlvaxveko.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_omt_UbiKNY4xUK8wIEDo8Q_pETnRhJf";
+
+  let client = null;
+
+  /** Khởi tạo Supabase client an toàn (không throw nếu offline / thiếu CDN) */
+  function getClient() {
+    if (client) return client;
+    try {
+      if (global.supabase && typeof global.supabase.createClient === "function") {
+        client = global.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        });
+        return client;
+      }
+    } catch (err) {
+      console.warn("Không thể khởi tạo Supabase client:", err);
+    }
+    return null;
+  }
+
+  function isAvailable() {
+    return getClient() !== null;
+  }
+
+  /** Chuyển đổi thông báo lỗi Supabase sang tiếng Việt dễ hiểu */
+  function translateError(err, fallback = "Đã xảy ra lỗi kết nối. Vui lòng thử lại sau.") {
+    const raw = (err && (err.message || err.error_description || err.details)) ? String(err.message || err.error_description || err.details) : "";
+    const lower = raw.toLowerCase();
+
+    if (!raw) return fallback;
+    if (lower.includes("invalid login credentials")) {
+      return "Email hoặc mật khẩu không chính xác. Vui lòng kiểm tra lại.";
+    }
+    if (lower.includes("user already registered") || lower.includes("already been registered")) {
+      return "Email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.";
+    }
+    if (lower.includes("password should be at least") || lower.includes("weak password")) {
+      return "Mật khẩu phải có ít nhất 6 ký tự.";
+    }
+    if (lower.includes("invalid email") || lower.includes("unable to validate email")) {
+      return "Địa chỉ email không hợp lệ.";
+    }
+    if (lower.includes("email not confirmed")) {
+      return "Tài khoản chưa xác nhận email. Vui lòng kiểm tra hộp thư (hoặc thư rác) để xác nhận.";
+    }
+    if (lower.includes("rate limit") || lower.includes("too many requests")) {
+      return "Bạn thao tác quá nhanh. Vui lòng đợi một lát rồi thử lại.";
+    }
+    if (lower.includes("failed to fetch") || lower.includes("networkerror") || lower.includes("network")) {
+      return "Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.";
+    }
+    if (lower.includes("already used") || lower.includes("đã được sử dụng")) {
+      return "Mã VIP này đã được sử dụng cho một tài khoản khác.";
+    }
+    if (lower.includes("not found") || lower.includes("invalid code") || lower.includes("không tồn tại") || lower.includes("không hợp lệ")) {
+      return "Mã kích hoạt không hợp lệ hoặc không tồn tại.";
+    }
+    if (lower.includes("not authorized") || lower.includes("permission denied") || lower.includes("admin")) {
+      return "Bạn không có quyền thực hiện thao tác quản trị này.";
+    }
+    return raw;
+  }
+
+  /** Lấy session / user hiện tại an toàn */
+  async function getCurrentUser() {
+    const sb = getClient();
+    if (!sb) return null;
+    try {
+      const { data, error } = await sb.auth.getSession();
+      if (error || !data || !data.session) return null;
+      return data.session.user || null;
+    } catch (err) {
+      console.warn("Lỗi lấy session:", err);
+      return null;
+    }
+  }
+
+  /** Lắng nghe thay đổi trạng thái đăng nhập */
+  function onAuthStateChange(callback) {
+    const sb = getClient();
+    if (!sb) return { unsubscribe: () => {} };
+    try {
+      const { data } = sb.auth.onAuthStateChange((event, session) => {
+        callback(event, session);
+      });
+      return data && data.subscription ? data.subscription : { unsubscribe: () => {} };
+    } catch (err) {
+      console.warn("Lỗi đăng ký onAuthStateChange:", err);
+      return { unsubscribe: () => {} };
+    }
+  }
+
+  /** Đăng ký tài khoản mới */
+  async function signUp(fullName, email, password) {
+    const sb = getClient();
+    if (!sb) {
+      return { ok: false, error: "Không thể kết nối dịch vụ tài khoản (đang ngoại tuyến)." };
+    }
+    const cleanName = String(fullName || "").trim();
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPass = String(password || "");
+
+    if (!cleanName) return { ok: false, error: "Vui lòng nhập họ và tên." };
+    if (!cleanEmail || !cleanEmail.includes("@")) return { ok: false, error: "Vui lòng nhập email hợp lệ." };
+    if (cleanPass.length < 6) return { ok: false, error: "Mật khẩu phải có ít nhất 6 ký tự." };
+
+    try {
+      const { data, error } = await sb.auth.signUp({
+        email: cleanEmail,
+        password: cleanPass,
+        options: {
+          data: { full_name: cleanName }
+        }
+      });
+      if (error) {
+        return { ok: false, error: translateError(error) };
+      }
+
+      // Nếu đăng nhập ngay (không bật xác nhận email), đồng bộ luôn tên vào bảng profiles
+      if (data && data.session && data.user) {
+        try {
+          await sb.from("profiles").upsert(
+            { id: data.user.id, full_name: cleanName, email: cleanEmail },
+            { onConflict: "id" }
+          );
+        } catch (_) {
+          // Bỏ qua nếu trigger đã tự tạo profile
+        }
+      }
+
+      const needsEmailConfirm = Boolean(data && data.user && !data.session);
+      return {
+        ok: true,
+        user: data ? data.user : null,
+        session: data ? data.session : null,
+        needsEmailConfirm,
+        message: needsEmailConfirm
+          ? "Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản trước khi đăng nhập."
+          : "Đăng ký và đăng nhập thành công!"
+      };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Đăng nhập bằng Email + Mật khẩu */
+  async function signIn(email, password) {
+    const sb = getClient();
+    if (!sb) {
+      return { ok: false, error: "Không thể kết nối dịch vụ tài khoản (đang ngoại tuyến)." };
+    }
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPass = String(password || "");
+
+    if (!cleanEmail || !cleanPass) {
+      return { ok: false, error: "Vui lòng nhập đầy đủ email và mật khẩu." };
+    }
+
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: cleanEmail,
+        password: cleanPass
+      });
+      if (error) {
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true, user: data.user, session: data.session };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Đăng xuất */
+  async function signOut() {
+    const sb = getClient();
+    if (!sb) return { ok: true };
+    try {
+      const { error } = await sb.auth.signOut();
+      if (error) return { ok: false, error: translateError(error) };
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Lấy hồ sơ người dùng hiện tại từ bảng profiles (kèm is_pro, is_admin, target_score) */
+  async function getProfile() {
+    const sb = getClient();
+    if (!sb) return null;
+    try {
+      const user = await getCurrentUser();
+      if (!user) return null;
+
+      const { data, error } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        console.warn("Lỗi truy vấn profiles:", error.message);
+      }
+
+      const fallbackName =
+        (user.user_metadata && user.user_metadata.full_name) ||
+        (user.email ? user.email.split("@")[0] : "Học viên");
+
+      return {
+        id: user.id,
+        email: (data && data.email) || user.email || "",
+        full_name: (data && data.full_name) || fallbackName,
+        target_score: data && data.target_score != null ? Number(data.target_score) : null,
+        is_pro: Boolean(data && data.is_pro),
+        is_admin: Boolean(data && data.is_admin),
+        pro_activated_at: (data && data.pro_activated_at) || null
+      };
+    } catch (err) {
+      console.warn("Lỗi getProfile:", err);
+      return null;
+    }
+  }
+
+  /** Cập nhật Tên hiển thị & Điểm mục tiêu V-ACT */
+  async function updateProfile(fullName, targetScore) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      const cleanName = String(fullName || "").trim();
+      if (!cleanName) return { ok: false, error: "Tên hiển thị không được để trống." };
+
+      let parsedTarget = null;
+      if (targetScore !== "" && targetScore !== null && targetScore !== undefined) {
+        const n = Math.round(Number(targetScore));
+        if (!Number.isFinite(n) || n < 27 || n > 1200) {
+          return { ok: false, error: "Điểm mục tiêu V-ACT phải nằm trong khoảng 27 – 1200." };
+        }
+        parsedTarget = n;
+      }
+
+      const { error } = await sb
+        .from("profiles")
+        .upsert(
+          {
+            id: user.id,
+            full_name: cleanName,
+            target_score: parsedTarget
+          },
+          { onConflict: "id" }
+        );
+
+      if (error) return { ok: false, error: translateError(error) };
+
+      // Đồng bộ metadata auth
+      try {
+        await sb.auth.updateUser({ data: { full_name: cleanName } });
+      } catch (_) {}
+
+      const updated = await getProfile();
+      return { ok: true, profile: updated };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Helper gọi RPC với fallback tên tham số khi gặp PGRST202 */
+  async function callRpcWithFallback(fnName, paramCandidates) {
+    const sb = getClient();
+    if (!sb) return { data: null, error: new Error("Không thể kết nối máy chủ.") };
+
+    let lastRes = { data: null, error: null };
+    for (const params of paramCandidates) {
+      const res = await sb.rpc(fnName, params);
+      lastRes = res;
+      if (!res.error) return res;
+      if (res.error.code !== "PGRST202") {
+        return res;
+      }
+    }
+    return lastRes;
+  }
+
+  /** Kích hoạt mã VIP dùng 1 lần gắn vào tài khoản đang đăng nhập */
+  async function redeemCode(rawCode) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) {
+      return { ok: false, error: "Vui lòng nhập mã kích hoạt VIP." };
+    }
+
+    try {
+      const user = await getCurrentUser();
+      if (!user) {
+        return { ok: false, error: "Vui lòng đăng nhập trước khi nhập mã kích hoạt." };
+      }
+
+      const { data, error } = await callRpcWithFallback("redeem_activation_code", [
+        { p_code: code },
+        { input_code: code },
+        { code_input: code },
+        { code }
+      ]);
+
+      if (error) {
+        return { ok: false, error: translateError(error) };
+      }
+
+      // Hỗ trợ cả kiểu trả về object { success/ok, message } hoặc boolean hoặc array
+      const payload = Array.isArray(data) ? data[0] : data;
+      if (payload && typeof payload === "object") {
+        if (payload.success === false || payload.ok === false) {
+          return {
+            ok: false,
+            error: translateError({ message: payload.message || payload.error || "Mã kích hoạt không hợp lệ." })
+          };
+        }
+        return {
+          ok: true,
+          message: payload.message || "Kích hoạt tài khoản VIP thành công!",
+          data: payload
+        };
+      }
+      if (payload === false) {
+        return { ok: false, error: "Mã kích hoạt không hợp lệ hoặc đã được sử dụng." };
+      }
+
+      return { ok: true, message: "Kích hoạt tài khoản VIP thành công!", data: payload };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Lưu lịch sử làm bài (Tab 1 hoặc Tab 2) vào bảng exam_attempts */
+  async function saveAttempt(payload) {
+    const sb = getClient();
+    if (!sb) return { ok: false, skipped: true };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, skipped: true };
+
+      const record = {
+        user_id: user.id,
+        exam_mode: payload.mode || "quick",
+        exam_title: payload.title || "Bài luyện tập V-ACT",
+        score: Number(payload.score) || 0,
+        total_questions: Number(payload.total) || 0,
+        accuracy_pct: Number(payload.accuracyPct) || 0,
+        duration_seconds: Number(payload.durationSeconds) || 0,
+        section_stats: payload.sectionStats || null
+      };
+
+      const { data, error } = await sb.from("exam_attempts").insert(record).select().maybeSingle();
+      if (error) {
+        console.warn("Không thể lưu exam_attempts:", error.message);
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true, data };
+    } catch (err) {
+      console.warn("Lỗi saveAttempt:", err);
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Lấy lịch sử làm bài của người dùng hiện tại */
+  async function listAttempts(limit = 30) {
+    const sb = getClient();
+    if (!sb) return { ok: false, items: [], error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: true, items: [] };
+
+      const { data, error } = await sb
+        .from("exam_attempts")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(limit);
+
+      if (error) return { ok: false, items: [], error: translateError(error) };
+      return { ok: true, items: Array.isArray(data) ? data : [] };
+    } catch (err) {
+      return { ok: false, items: [], error: translateError(err) };
+    }
+  }
+
+  /** Admin: Tạo hàng loạt mã VIP ngẫu nhiên qua RPC admin_generate_codes */
+  async function adminGenerateCodes(count, note = "") {
+    const sb = getClient();
+    if (!sb) return { ok: false, codes: [], error: "Không thể kết nối máy chủ." };
+
+    const qty = Math.max(1, Math.min(50, Math.round(Number(count) || 1)));
+    const cleanNote = String(note || "").trim();
+
+    try {
+      const { data, error } = await callRpcWithFallback("admin_generate_codes", [
+        { p_count: qty, p_note: cleanNote || null },
+        { count: qty, note: cleanNote || null },
+        { qty, note: cleanNote || null },
+        { p_quantity: qty, p_note: cleanNote || null }
+      ]);
+
+      if (error) {
+        return { ok: false, codes: [], error: translateError(error) };
+      }
+
+      const rawList = Array.isArray(data)
+        ? data
+        : data && Array.isArray(data.codes)
+        ? data.codes
+        : [];
+
+      const codes = rawList
+        .map((item) => {
+          if (typeof item === "string") return { code: item, note: cleanNote };
+          return {
+            code: item.code || item.activation_code || "",
+            note: item.note || cleanNote,
+            created_at: item.created_at || null
+          };
+        })
+        .filter((x) => x.code);
+
+      return { ok: true, codes };
+    } catch (err) {
+      return { ok: false, codes: [], error: translateError(err) };
+    }
+  }
+
+  /** Admin: Lấy danh sách toàn bộ mã VIP đã tạo qua RPC admin_list_codes */
+  async function adminListCodes() {
+    const sb = getClient();
+    if (!sb) return { ok: false, items: [], error: "Không thể kết nối máy chủ." };
+    try {
+      const { data, error } = await sb.rpc("admin_list_codes");
+      if (error) {
+        return { ok: false, items: [], error: translateError(error) };
+      }
+      const list = Array.isArray(data) ? data : [];
+      const normalized = list.map((row) => {
+        const usedAt = row.used_at || row.redeemed_at || null;
+        const usedByEmail = row.used_by_email || row.redeemed_by_email || row.user_email || row.email || null;
+        const isUsed =
+          typeof row.is_used === "boolean"
+            ? row.is_used
+            : Boolean(usedAt || row.used_by || row.redeemed_by || row.status === "used");
+        return {
+          code: row.code || row.activation_code || "",
+          note: row.note || "",
+          is_used: isUsed,
+          used_by_email: usedByEmail,
+          used_at: usedAt,
+          created_at: row.created_at || null
+        };
+      });
+      return { ok: true, items: normalized };
+    } catch (err) {
+      return { ok: false, items: [], error: translateError(err) };
+    }
+  }
+
+  global.VACT_SUPABASE = {
+    isAvailable,
+    getCurrentUser,
+    onAuthStateChange,
+    signUp,
+    signIn,
+    signOut,
+    getProfile,
+    updateProfile,
+    redeemCode,
+    saveAttempt,
+    listAttempts,
+    adminGenerateCodes,
+    adminListCodes
+  };
+})(window);
