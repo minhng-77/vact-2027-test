@@ -787,11 +787,12 @@
   }
 
   /**
-   * Tạo đề Test nhanh ngẫu nhiên 15 câu dành cho PRO từ toàn bộ kho VACT_QUESTION_PACKS:
-   * - 5 câu Toán học đơn (M01–M12)
+   * Tạo đề Test nhanh ngẫu nhiên 20 câu • 25 phút dành cho PRO từ toàn bộ kho VACT_QUESTION_PACKS:
+   * - 5 câu Tiếng Việt đơn (TV-VH*, TV-TH*)
+   * - 5 câu Tiếng Anh đơn (EN-MC*, EN-ER*, EN-RW*)
+   * - 4 câu Toán học đơn (M01–M12)
    * - 1 chùm Logic (LG*, 3 câu nguyên chùm) + 1 chùm Phân tích số liệu (DA*, 3 câu nguyên chùm)
-   * - 4 câu Tiếng Anh đơn (EN-MC*, EN-ER*, EN-RW*)
-   * Giữ nguyên trọn vẹn passage, bảng HTML, không cắt lẻ câu trong chùm và đánh số lại 1 → 15.
+   * Tuyệt đối không tách lẻ câu trong chùm; giữ nguyên trọn vẹn passage, bảng HTML và đánh số lại 1 → 20.
    */
   function buildRandomQuickTest() {
     const registry = buildMultiPackRegistry();
@@ -828,11 +829,14 @@
       return picked;
     };
 
-    const mathSinglePool = registry.allUnits.filter(
-      (u) => /^M\d{2}$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
+    const vietnameseSinglePool = registry.allUnits.filter(
+      (u) => /^TV-(VH|TH)\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
     );
     const englishSinglePool = registry.allUnits.filter(
       (u) => /^EN-(MC|ER|RW)\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
+    );
+    const mathSinglePool = registry.allUnits.filter(
+      (u) => /^M\d{2}$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
     );
     const logicClusterPool = registry.allUnits.filter(
       (u) => /^LG\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 3
@@ -841,19 +845,32 @@
       (u) => /^DA\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 3
     );
 
-    const pickedMath = pickDistinctUnits(mathSinglePool, 5);
+    const pickedVietnamese = pickDistinctUnits(vietnameseSinglePool, 5);
+    const pickedEnglish = pickDistinctUnits(englishSinglePool, 5);
+    const pickedMath = pickDistinctUnits(mathSinglePool, 4);
     const pickedLogic = pickDistinctUnits(logicClusterPool, 1);
     const pickedData = pickDistinctUnits(dataClusterPool, 1);
-    const pickedEnglish = pickDistinctUnits(englishSinglePool, 4);
 
-    const pickedUnits = [...pickedMath, ...pickedLogic, ...pickedData, ...pickedEnglish];
+    const pickedUnits = [
+      ...pickedVietnamese,
+      ...pickedEnglish,
+      ...pickedMath,
+      ...pickedLogic,
+      ...pickedData
+    ];
     const flat = flattenUnitsSafe(pickedUnits).map((q, idx) => normalizeV2Question(q, idx));
 
     return flat.map((q, idx) => {
       const slot = String(q.slot || "");
-      let quickSection = "math";
+      let quickSection = "vietnamese";
       let quickSub = q.subSection || "";
-      if (/^M\d{2}$/.test(slot)) {
+      if (/^TV-/.test(slot)) {
+        quickSection = "vietnamese";
+        quickSub = quickSub || "Tiếng Việt";
+      } else if (/^EN-/.test(slot)) {
+        quickSection = "english";
+        quickSub = quickSub || "Tiếng Anh";
+      } else if (/^M\d{2}$/.test(slot)) {
         quickSection = "math";
         quickSub = quickSub || "Toán học";
       } else if (/^LG\d+$/.test(slot)) {
@@ -862,9 +879,6 @@
       } else if (/^DA\d+$/.test(slot)) {
         quickSection = "logic";
         quickSub = "Phân tích số liệu";
-      } else if (/^EN-/.test(slot)) {
-        quickSection = "english";
-        quickSub = quickSub || "Tiếng Anh";
       }
       return {
         ...q,
