@@ -2879,8 +2879,14 @@
       el.authFeedback.classList.remove("hidden");
     }
 
-    function openAuthModal(defaultTab = "login") {
+    function openAuthModal(defaultTab = "login", noticeMsg = "") {
       setAuthModalTab(defaultTab);
+      if (noticeMsg) {
+        el.authFeedback.textContent = noticeMsg;
+        el.authFeedback.className =
+          "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-brand-50 border border-brand-200 text-brand-900";
+        el.authFeedback.classList.remove("hidden");
+      }
       el.authModal.classList.remove("hidden");
       setTimeout(() => {
         if (defaultTab === "register") el.registerName.focus();
@@ -3352,17 +3358,22 @@
 
     function promptUnlockFocus() {
       if (!state.user) {
-        openAuthModal("login");
+        openAuthModal(
+          "login",
+          "Đăng nhập tài khoản để nhập Mã kích hoạt VIP mở khóa Đề 02 → 10 và chế độ Tạo đề ngẫu nhiên."
+        );
         return;
       }
-      el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      showUnlockFeedback("Vui lòng nhập Mã VIP dùng 1 lần để mở khóa phòng luyện đề.", false);
+      if (typeof el.vactLockCard.scrollIntoView === "function") {
+        el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showUnlockFeedback("Đề 02 → 10 và Tạo đề ngẫu nhiên dành cho tài khoản VIP. Vui lòng nhập Mã VIP bên trên hoặc xem hướng dẫn qua Zalo.", false);
       setTimeout(() => {
         el.inputAccessCode.focus();
       }, 300);
     }
 
-    /** Vẽ giao diện Phòng Luyện Đề V-ACT theo 3 trạng thái: Chưa đăng nhập / FREE / PRO */
+    /** Vẽ giao diện Phòng Luyện Đề V-ACT theo mô hình Freemium: Đề 01 Miễn phí, Đề 02-10 & Đề ngẫu nhiên VIP */
     function renderVactRoom() {
       const bank = window.VACT_BANK;
       if (!bank) return;
@@ -3371,25 +3382,22 @@
       const isPro = Boolean(isLoggedIn && state.profile.is_pro);
       state.isVactUnlocked = isPro;
 
-      // 1. Cập nhật huy hiệu trên thanh điều hướng & 3 trạng thái hiển thị Tab 2
+      // Luôn hiển thị danh sách 10 Đề chuẩn & khối Tạo đề ngẫu nhiên
+      el.vactProContent.classList.remove("hidden");
+
+      // 1. Cập nhật huy hiệu trên thanh điều hướng & Banner trạng thái tài khoản
       if (!isLoggedIn) {
-        el.navVactBadge.textContent = "PRO";
+        el.navVactBadge.textContent = "FREE 01";
         el.navVactBadge.className =
-          "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
+          "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
         el.vactGuestCard.classList.remove("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
-        el.vactProContent.classList.add("hidden");
-        return;
-      }
-
-      el.vactGuestCard.classList.add("hidden");
-      el.vactProContent.classList.remove("hidden");
-
-      if (isPro) {
+      } else if (isPro) {
         el.navVactBadge.textContent = "VIP";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
+        el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.remove("hidden");
         el.proAccountEmail.textContent = state.profile.email || "";
@@ -3397,6 +3405,7 @@
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
+        el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.remove("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
         el.lockCardUserEmail.textContent = state.profile.email || "";
@@ -3407,45 +3416,78 @@
       const packInfo = stats.packs > 0 ? ` — ${stats.packs} bộ gốc` : "";
       el.bankStatsText.textContent = `Kho đề hiện có: ${stats.total} câu chuẩn hóa${packInfo} (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
 
-      // 3. Nút Tạo đề ngẫu nhiên từ Kho đề
+      // 3. Khối & Nút Tạo đề ngẫu nhiên từ Kho đề (chỉ mở cho VIP)
+      const randomCard = document.getElementById("vact-random-card");
       if (isPro) {
+        if (randomCard) {
+          randomCard.className = "bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7 transition";
+        }
         el.btnRandomVactLabel.textContent = "Tạo đề ngẫu nhiên từ Kho đề";
         el.btnStartRandomVact.className =
           "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0";
       } else {
-        el.btnRandomVactLabel.textContent = "Mở khóa để Tạo đề ngẫu nhiên";
+        if (randomCard) {
+          randomCard.className = "bg-brand-950/90 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7 opacity-90 hover:opacity-100 transition";
+        }
+        el.btnRandomVactLabel.textContent = "🔒 VIP • Mở khóa Tạo đề ngẫu nhiên";
         el.btnStartRandomVact.className =
-          "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition cursor-pointer shrink-0";
+          "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
       }
 
-      // 4. Danh sách 10 Đề chuẩn cố định (lưới 2 cột đều nhau trên máy tính, 1 cột mobile)
-      el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam) => {
+      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02 -> 10 khóa VIP khi chưa is_pro)
+      el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam, idx) => {
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
-        const locked = !isPro;
+        const isFreeExam = idx === 0;
+        const locked = !isFreeExam && !isPro;
         const isOriginal = Boolean(exam.isOriginalPack);
 
-        const typeBadgeLabel = isOriginal ? "Bộ gốc chuẩn" : "Tổ hợp chuẩn ma trận";
-        const typeBadgeClass = isOriginal
-          ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
-          : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium";
+        let rightBadgesHtml = "";
+        if (isFreeExam) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+              Miễn phí
+            </span>
+          `;
+        } else if (locked) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
+              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>VIP</span>
+            </span>
+          `;
+        } else {
+          const typeBadgeLabel = isOriginal ? "Bộ gốc chuẩn" : "Tổ hợp chuẩn ma trận";
+          const typeBadgeClass = isOriginal
+            ? "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold"
+            : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium";
+          rightBadgesHtml = `<span class="${typeBadgeClass}">${escapeHtml(typeBadgeLabel)}</span>`;
+        }
+
+        const cardClass = locked
+          ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
+          : isFreeExam
+          ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
+          : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
         const btnClass = locked
-          ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
+          ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
         const btnInner = locked
-          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Nhập mã VIP để mở khóa</span>`
+          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP để làm đề này</span>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
         return `
-          <article class="bg-white rounded-2xl border ${locked ? "border-slate-200" : "border-slate-200 hover:border-brand-600/50"} shadow-sm p-5 flex flex-col justify-between gap-4 transition">
+          <article class="${cardClass}">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-brand-50 border border-brand-100 text-brand-900 text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
-                <span class="${typeBadgeClass}">${escapeHtml(typeBadgeLabel)}</span>
+                <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
+                ${rightBadgesHtml}
               </div>
-              <h3 class="font-bold text-base text-slate-900 leading-snug mb-1.5">
+              <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
                 ${escapeHtml(exam.title)}
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
@@ -3568,13 +3610,26 @@
       });
     }
 
-    /** Bắt đầu Đề mẫu cố định trong Tab 2: Phòng Luyện Đề V-ACT */
+    /** Bắt đầu Đề mẫu cố định trong Tab 2: Phòng Luyện Đề V-ACT (Đề 01 Miễn phí cho tài khoản đã đăng nhập) */
     function startFixedVactExam(examId) {
-      if (!state.isVactUnlocked) {
+      const bank = window.VACT_BANK;
+      if (!bank || !Array.isArray(bank.FIXED_EXAMS)) return;
+
+      const isFreeExam = bank.FIXED_EXAMS.length > 0 && bank.FIXED_EXAMS[0].id === examId;
+
+      if (isFreeExam) {
+        if (!state.user) {
+          openAuthModal(
+            "register",
+            "Đăng ký tài khoản miễn phí để làm trọn bộ Đề số 01 và lưu lịch sử điểm"
+          );
+          return;
+        }
+      } else if (!state.isVactUnlocked) {
         promptUnlockFocus();
         return;
       }
-      const bank = window.VACT_BANK;
+
       const exam = bank.FIXED_EXAMS.find((e) => e.id === examId);
       if (!exam) return;
 
