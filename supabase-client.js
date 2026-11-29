@@ -73,8 +73,11 @@
     if (lower.includes("not found") || lower.includes("invalid code") || lower.includes("không tồn tại") || lower.includes("không hợp lệ")) {
       return "Mã kích hoạt không hợp lệ hoặc không tồn tại.";
     }
-    if (lower.includes("not authorized") || lower.includes("permission denied") || lower.includes("admin")) {
+    if (lower.includes("not authorized") || lower.includes("admin")) {
       return "Bạn không có quyền thực hiện thao tác quản trị này.";
+    }
+    if (lower.includes("permission denied")) {
+      return "Chưa được cấp quyền truy cập bảng dữ liệu trên máy chủ (" + raw + ").";
     }
     return raw;
   }
