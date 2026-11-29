@@ -786,6 +786,97 @@
       .map((q, idx) => ({ ...q, number: idx + 1 }));
   }
 
+  /**
+   * Tạo đề Test nhanh ngẫu nhiên 15 câu dành cho PRO từ toàn bộ kho VACT_QUESTION_PACKS:
+   * - 5 câu Toán học đơn (M01–M12)
+   * - 1 chùm Logic (LG*, 3 câu nguyên chùm) + 1 chùm Phân tích số liệu (DA*, 3 câu nguyên chùm)
+   * - 4 câu Tiếng Anh đơn (EN-MC*, EN-ER*, EN-RW*)
+   * Giữ nguyên trọn vẹn passage, bảng HTML, không cắt lẻ câu trong chùm và đánh số lại 1 → 15.
+   */
+  function buildRandomQuickTest() {
+    const registry = buildMultiPackRegistry();
+    if (!registry || !Array.isArray(registry.allUnits) || registry.allUnits.length === 0) {
+      return [];
+    }
+
+    const pickDistinctUnits = (pool, count) => {
+      const shuffled = shuffleArray(pool);
+      const picked = [];
+      const usedSlots = new Set();
+      const usedQIds = new Set();
+
+      // Ưu tiên chọn các khe (slot) khác nhau để đa dạng dạng bài
+      for (const u of shuffled) {
+        if (picked.length >= count) break;
+        const firstId = u.questions && u.questions[0] ? u.questions[0].id : u.unitId;
+        if (usedSlots.has(u.slot) || usedQIds.has(firstId)) continue;
+        picked.push(u);
+        usedSlots.add(u.slot);
+        usedQIds.add(firstId);
+      }
+
+      // Fallback nếu số khe ít hơn count
+      if (picked.length < count) {
+        for (const u of shuffled) {
+          if (picked.length >= count) break;
+          const firstId = u.questions && u.questions[0] ? u.questions[0].id : u.unitId;
+          if (usedQIds.has(firstId)) continue;
+          picked.push(u);
+          usedQIds.add(firstId);
+        }
+      }
+      return picked;
+    };
+
+    const mathSinglePool = registry.allUnits.filter(
+      (u) => /^M\d{2}$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
+    );
+    const englishSinglePool = registry.allUnits.filter(
+      (u) => /^EN-(MC|ER|RW)\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 1
+    );
+    const logicClusterPool = registry.allUnits.filter(
+      (u) => /^LG\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 3
+    );
+    const dataClusterPool = registry.allUnits.filter(
+      (u) => /^DA\d+$/.test(u.slot) && Array.isArray(u.questions) && u.questions.length === 3
+    );
+
+    const pickedMath = pickDistinctUnits(mathSinglePool, 5);
+    const pickedLogic = pickDistinctUnits(logicClusterPool, 1);
+    const pickedData = pickDistinctUnits(dataClusterPool, 1);
+    const pickedEnglish = pickDistinctUnits(englishSinglePool, 4);
+
+    const pickedUnits = [...pickedMath, ...pickedLogic, ...pickedData, ...pickedEnglish];
+    const flat = flattenUnitsSafe(pickedUnits).map((q, idx) => normalizeV2Question(q, idx));
+
+    return flat.map((q, idx) => {
+      const slot = String(q.slot || "");
+      let quickSection = "math";
+      let quickSub = q.subSection || "";
+      if (/^M\d{2}$/.test(slot)) {
+        quickSection = "math";
+        quickSub = quickSub || "Toán học";
+      } else if (/^LG\d+$/.test(slot)) {
+        quickSection = "logic";
+        quickSub = "Logic";
+      } else if (/^DA\d+$/.test(slot)) {
+        quickSection = "logic";
+        quickSub = "Phân tích số liệu";
+      } else if (/^EN-/.test(slot)) {
+        quickSection = "english";
+        quickSub = quickSub || "Tiếng Anh";
+      }
+      return {
+        ...q,
+        number: idx + 1,
+        originalSection: q.section,
+        section: quickSection,
+        subSection: quickSub,
+        topic: q.topic || quickSub
+      };
+    });
+  }
+
   const API = {
     SECTIONS,
     SECTION_CONFIGS,
@@ -795,6 +886,7 @@
     getFixedExamQuestions,
     buildSectionExams,
     buildRandomSectionExam,
+    buildRandomQuickTest,
     generateRandomExam,
     getBankStats,
     get PACKS() {

@@ -146,7 +146,7 @@
               aria-selected="true"
               class="inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 xl:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap"
             >
-              <span>Test 15p</span>
+              <span>Test nhanh</span>
             </button>
             <button
               id="nav-tab-vact"
@@ -275,14 +275,23 @@
       <div class="w-full max-w-3xl">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-5 sm:p-8 md:p-10">
-            <!-- Academic Eyebrow -->
-            <p class="text-xs font-bold uppercase tracking-wider text-brand-900 mb-2">
-              VACTLab • Bài đánh giá chẩn đoán miễn phí
-            </p>
+            <!-- Academic Eyebrow + PRO Random Badge -->
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-900">
+                VACTLab • Bài đánh giá chẩn đoán nhanh
+              </p>
+              <span
+                id="quick-pro-random-badge"
+                class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                PRO • Đề ngẫu nhiên từ kho đề
+              </span>
+            </div>
 
             <!-- Headline -->
             <h1 class="text-2xl sm:text-3xl md:text-[32px] font-bold text-slate-900 tracking-tight leading-tight text-balance max-w-2xl mb-3.5">
-              Test Nhanh 15 Phút — Chẩn Đoán Năng Lực Nền Tảng
+              Test Nhanh 15 Câu — Chẩn Đoán Năng Lực Nền Tảng
             </h1>
 
             <!-- Subtitle -->
@@ -1121,7 +1130,15 @@
         <div class="lg:col-span-8 flex flex-col gap-4 min-w-0">
           <!-- Top Context Bar (Exam Title + Subtle Exit) -->
           <div class="flex items-center justify-between gap-2 px-0.5 text-xs text-slate-500">
-            <span id="quiz-exam-title-bar" class="font-medium text-slate-600 truncate">Bài làm V-ACT 2027</span>
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="quiz-exam-title-bar" class="font-medium text-slate-600 truncate">Bài làm V-ACT 2027</span>
+              <span
+                id="quiz-pro-random-badge"
+                class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold whitespace-nowrap shrink-0"
+              >
+                PRO • Đề ngẫu nhiên từ kho đề
+              </span>
+            </div>
             <button
               id="btn-exit-quiz"
               type="button"
@@ -1491,6 +1508,9 @@
           </div>
         </div>
 
+        <!-- 5B. Quick Test Tier Banner / PRO Next Random CTA -->
+        <div id="result-quick-tier-bar" class="hidden"></div>
+
         <!-- 6. Retake Test / Back to Room Footer Action -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 pb-8">
           <button
@@ -1552,7 +1572,7 @@
             <ul class="space-y-2 text-xs sm:text-[13px]">
               <li>
                 <button type="button" data-footer-tab="quick" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
-                  Test nhanh 15 phút
+                  Test nhanh
                 </button>
               </li>
               <li>
@@ -2966,6 +2986,7 @@
 
       inputName: document.getElementById("input-student-name"),
       btnStart: document.getElementById("btn-start-quiz"),
+      quickProRandomBadge: document.getElementById("quick-pro-random-badge"),
 
       // Phòng Luyện Đề V-ACT (Full Đề & Luyện Từng Phần)
       vactGuestCard: document.getElementById("vact-guest-card"),
@@ -3163,6 +3184,7 @@
       btnOpenSubmitMobile: document.getElementById("btn-open-submit-mobile"),
       progressBarMobile: document.getElementById("quiz-progress-bar-mobile"),
       quizExamTitleBar: document.getElementById("quiz-exam-title-bar"),
+      quizProRandomBadge: document.getElementById("quiz-pro-random-badge"),
       btnExitQuiz: document.getElementById("btn-exit-quiz"),
 
       timerBox: document.getElementById("timer-box"),
@@ -3230,6 +3252,7 @@
       filterWrong: document.getElementById("filter-wrong"),
       filterFlagged: document.getElementById("filter-flagged"),
       reviewList: document.getElementById("review-list"),
+      resultQuickTierBar: document.getElementById("result-quick-tier-bar"),
       btnBackVact: document.getElementById("btn-back-vact"),
       btnRetake: document.getElementById("btn-retake"),
       btnRetakeLabel: document.getElementById("btn-retake-label"),
@@ -3415,6 +3438,116 @@
       document.body.removeChild(ta);
     }
 
+    // --- Lưu tạm kết quả Test nhanh cho khách chưa đăng nhập (sessionStorage) ---
+    const PENDING_QUICK_RESULT_KEY = "vactlab_pending_quick_result_v1";
+
+    function savePendingQuickResult(snapshot) {
+      try {
+        sessionStorage.setItem(PENDING_QUICK_RESULT_KEY, JSON.stringify(snapshot));
+      } catch (_) {}
+    }
+
+    function loadPendingQuickResult() {
+      try {
+        const raw = sessionStorage.getItem(PENDING_QUICK_RESULT_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearPendingQuickResult() {
+      try {
+        sessionStorage.removeItem(PENDING_QUICK_RESULT_KEY);
+      } catch (_) {}
+    }
+
+    async function flushPendingQuickResultIfLoggedIn() {
+      if (!state.user || !window.VACT_SUPABASE || !window.VACT_SUPABASE.isAvailable()) return false;
+      const pending = loadPendingQuickResult();
+      if (!pending || pending.savedToSupabase) return false;
+
+      // Đánh dấu ngay để tránh lưu trùng nếu syncAuthAndProfile được gọi song song
+      pending.savedToSupabase = true;
+      savePendingQuickResult(pending);
+
+      try {
+        await window.VACT_SUPABASE.saveAttempt({
+          mode: "quick",
+          title: pending.title || "Test nhanh — Chẩn Đoán Năng Lực V-ACT 2027",
+          score: pending.score,
+          total: pending.total,
+          accuracyPct: pending.accuracyPct,
+          durationSeconds: pending.durationSeconds,
+          sectionStats: pending.sectionStats
+        });
+        clearPendingQuickResult();
+        return true;
+      } catch (err) {
+        console.warn("Không thể lưu kết quả Test nhanh tạm lên Supabase:", err);
+        return false;
+      }
+    }
+
+    function renderQuickIntroState() {
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+      if (el.quickProRandomBadge) {
+        el.quickProRandomBadge.classList.toggle("hidden", !isPro);
+      }
+    }
+
+    function renderQuickResultTierBar() {
+      if (!el.resultQuickTierBar) return;
+      if (state.activeMode !== "quick") {
+        el.resultQuickTierBar.classList.add("hidden");
+        el.resultQuickTierBar.innerHTML = "";
+        return;
+      }
+
+      const isLoggedIn = Boolean(state.user);
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+
+      if (isLoggedIn && isPro) {
+        el.resultQuickTierBar.classList.remove("hidden");
+        el.resultQuickTierBar.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-brand-900 to-brand-800 text-white p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/15 text-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+                PRO • Đề ngẫu nhiên từ kho đề
+              </div>
+              <div class="text-sm sm:text-base font-bold">Luyện phản xạ liên tục với bộ câu hỏi mới</div>
+              <p class="text-xs text-slate-200/90">Rút ngẫu nhiên 15 câu mới (5 Toán + 4 Anh + 1 chùm Logic + 1 chùm Số liệu) không trùng lặp.</p>
+            </div>
+            <button
+              type="button"
+              data-action="quick-new-random"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 text-brand-900 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0"
+            >
+              <span>Làm bộ 15 câu ngẫu nhiên mới →</span>
+            </button>
+          </div>
+        `;
+      } else if (isLoggedIn && !isPro) {
+        el.resultQuickTierBar.classList.remove("hidden");
+        el.resultQuickTierBar.innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+            <span>Nâng cấp <strong>PRO</strong> để mở chế độ <strong>Test nhanh ngẫu nhiên không giới hạn</strong> từ toàn bộ kho đề.</span>
+            <button
+              type="button"
+              data-action="quick-upgrade-pro"
+              class="self-start sm:self-auto font-bold text-brand-800 hover:text-brand-900 hover:underline transition cursor-pointer whitespace-nowrap"
+            >
+              Nhập mã PRO →
+            </button>
+          </div>
+        `;
+      } else {
+        el.resultQuickTierBar.classList.add("hidden");
+        el.resultQuickTierBar.innerHTML = "";
+      }
+    }
+
     /** Đồng bộ phiên đăng nhập & hồ sơ từ Supabase */
     async function syncAuthAndProfile() {
       const sb = window.VACT_SUPABASE;
@@ -3423,6 +3556,7 @@
         state.profile = null;
         state.isVactUnlocked = false;
         renderAuthHeader();
+        renderQuickIntroState();
         renderVactRoom();
         return;
       }
@@ -3448,7 +3582,25 @@
       }
 
       renderAuthHeader();
+      renderQuickIntroState();
       renderVactRoom();
+
+      // Nếu khách vừa đăng nhập/đăng ký thành công: tự động mở khóa lời giải bài vừa làm & lưu lên Supabase
+      if (state.user) {
+        const flushed = await flushPendingQuickResultIfLoggedIn();
+        const isViewingQuickResult =
+          el.screenResult &&
+          !el.screenResult.classList.contains("hidden") &&
+          state.activeMode === "quick" &&
+          state.isSubmitted;
+        if (isViewingQuickResult) {
+          renderReviewList();
+          renderQuickResultTierBar();
+          if (flushed) {
+            showCopyToast("Đã mở khóa toàn bộ lời giải chi tiết & lưu kết quả vào lịch sử!");
+          }
+        }
+      }
     }
 
     // =========================================================
@@ -4182,7 +4334,7 @@
         el.profileAttemptsList.innerHTML = `
           <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
             <div class="text-xs sm:text-sm font-semibold text-slate-700">Chưa có lượt nộp bài trong mục này</div>
-            <p class="text-xs text-slate-500">Hoàn thành Test 15p, Luyện Từng Phần 30 câu hoặc Full Đề 120 câu để hệ thống tự động lưu điểm tại đây.</p>
+            <p class="text-xs text-slate-500">Hoàn thành Test nhanh, Luyện Từng Phần 30 câu hoặc Full Đề 120 câu để hệ thống tự động lưu điểm tại đây.</p>
           </div>
         `;
         return;
@@ -4202,7 +4354,7 @@
               : 0;
 
           let accentBorder = "border-l-emerald-600";
-          let modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test 15p</span>`;
+          let modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test nhanh</span>`;
           if (cat === "full120") {
             accentBorder = "border-l-brand-900";
             modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`;
@@ -4966,6 +5118,10 @@
         if (el.quizExamTitleBar) {
           el.quizExamTitleBar.textContent = finalTitle;
         }
+        if (el.quizProRandomBadge) {
+          const showProQuickBadge = Boolean(mode === "quick" && state.isQuickRandomPro);
+          el.quizProRandomBadge.classList.toggle("hidden", !showProQuickBadge);
+        }
 
         syncPaletteMobileState();
         updateTimerUI();
@@ -5004,13 +5160,29 @@
       }
     }
 
-    /** Bắt đầu Tab 1: Test Nhanh 15 Phút (Miễn phí) */
+    /** Bắt đầu Tab 1: Test nhanh (Khách/Free dùng bộ 15 câu cố định; PRO rút ngẫu nhiên 15 câu không gãy chùm) */
     function startQuiz() {
       state.lastVactLauncher = null;
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+      const bank = window.VACT_BANK;
+      let quickQuestions = QUESTIONS;
+      let isRandomPro = false;
+
+      if (isPro && bank && typeof bank.buildRandomQuickTest === "function") {
+        const generated = bank.buildRandomQuickTest();
+        if (Array.isArray(generated) && generated.length === 15) {
+          quickQuestions = generated;
+          isRandomPro = true;
+        }
+      }
+
+      state.isQuickRandomPro = isRandomPro;
       startExamSession({
         mode: "quick",
-        title: "Test Nhanh 15 Phút — Chẩn Đoán Năng Lực V-ACT 2027",
-        questions: QUESTIONS,
+        title: isRandomPro
+          ? "Test nhanh (PRO • Đề ngẫu nhiên từ kho đề)"
+          : "Test nhanh — Chẩn Đoán Năng Lực V-ACT 2027",
+        questions: quickQuestions,
         sections: SECTIONS,
         durationSeconds: TOTAL_TIME_SECONDS,
         timerMode: "focus"
@@ -5667,11 +5839,13 @@
           el.btnRetakeLabel.textContent = "Làm lại bài kiểm tra";
         }
 
-        // 8. Render Detailed Answer Review
+        // 8. Render Detailed Answer Review & Quick Test Tier Bar
         renderReviewList();
+        renderQuickResultTierBar();
 
-        // 9. Tự động lưu lịch sử làm bài lên Supabase nếu người dùng đã đăng nhập
+        // 9. Tự động lưu lịch sử làm bài lên Supabase nếu đã đăng nhập; nếu là Khách ở Test nhanh thì lưu tạm vào sessionStorage
         if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+          if (state.activeMode === "quick") clearPendingQuickResult();
           window.VACT_SUPABASE.saveAttempt({
             mode: state.activeMode,
             title: state.activeExamTitle,
@@ -5680,6 +5854,18 @@
             accuracyPct,
             durationSeconds: state.totalElapsedSeconds,
             sectionStats
+          });
+        } else if (!state.user && state.activeMode === "quick") {
+          savePendingQuickResult({
+            title: state.activeExamTitle,
+            score: totalCorrect,
+            total: totalQ,
+            accuracyPct,
+            durationSeconds: state.totalElapsedSeconds,
+            sectionStats,
+            answers: state.answers.slice(),
+            savedToSupabase: false,
+            submittedAt: Date.now()
           });
         }
 
@@ -5851,6 +6037,32 @@
           const renderedPrompt = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
           const renderedExplanation = q.isHtml ? q.explanation : escapeHtml(q.explanation);
 
+          const isGuestQuickLock = state.activeMode === "quick" && !state.user;
+          const explanationBlockMarkup = isGuestQuickLock
+            ? `
+              <div class="p-3.5 rounded-xl bg-brand-50/60 border border-brand-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <svg class="w-4 h-4 text-brand-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span><strong class="text-brand-900">Lời giải chi tiết đang ẩn:</strong> Đăng nhập tài khoản miễn phí để xem lời giải chi tiết từng câu và lưu lịch sử điểm.</span>
+                </div>
+                <button
+                  type="button"
+                  data-action="unlock-quick-explanation"
+                  class="w-full sm:w-auto px-3.5 py-2 min-h-[36px] rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold shadow-xs transition cursor-pointer shrink-0"
+                >
+                  Đăng nhập / Đăng ký miễn phí →
+                </button>
+              </div>
+            `
+            : `
+              <div class="p-3.5 rounded-lg bg-slate-50 border-l-4 border-l-brand-800 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <span class="font-bold text-brand-900">Giải thích: </span>
+                ${renderedExplanation}
+              </div>
+            `;
+
           return `
             <article class="rounded-xl border ${cardBorder} bg-white p-4 sm:p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
@@ -5879,10 +6091,7 @@
                 </div>
               </div>
 
-              <div class="p-3.5 rounded-lg bg-slate-50 border-l-4 border-l-brand-800 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <span class="font-bold text-brand-900">Giải thích: </span>
-                ${renderedExplanation}
-              </div>
+              ${explanationBlockMarkup}
             </article>
           `;
         })
@@ -5892,6 +6101,36 @@
     // =========================================================
     // GẮN SỰ KIỆN (EVENT LISTENERS)
     // =========================================================
+
+    // Sự kiện nút mở khóa lời giải trong danh sách đáp án (Khách chưa đăng nhập)
+    if (el.reviewList) {
+      el.reviewList.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-action="unlock-quick-explanation"]');
+        if (!btn) return;
+        openAuthModal(
+          "register",
+          "Đăng nhập hoặc đăng ký tài khoản miễn phí để mở khóa ngay toàn bộ lời giải chi tiết của bài vừa làm và lưu lịch sử điểm."
+        );
+      });
+    }
+
+    // Sự kiện thanh phân tầng kết quả Test nhanh (FREE nâng cấp PRO / PRO tạo bộ 15 câu ngẫu nhiên mới)
+    if (el.resultQuickTierBar) {
+      el.resultQuickTierBar.addEventListener("click", (e) => {
+        const newRandomBtn = e.target.closest('button[data-action="quick-new-random"]');
+        if (newRandomBtn) {
+          startQuiz();
+          return;
+        }
+        const upgradeBtn = e.target.closest('button[data-action="quick-upgrade-pro"]');
+        if (upgradeBtn) {
+          switchTab("vact");
+          setTimeout(() => {
+            promptUnlockFocus();
+          }, 120);
+        }
+      });
+    }
 
     // Thanh điều hướng 3 tab
     el.navTabQuick.addEventListener("click", () => switchTab("quick"));
