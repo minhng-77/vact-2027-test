@@ -19,7 +19,7 @@ Website ôn luyện và thi thử mô phỏng kỳ thi Đánh giá năng lực (
 
 ## Tác giả & Liên hệ
 
-- **Tác giả:** Khởi Minh (951 điểm V-ACT)
+- **Tác giả:** minh.ng_77
 - **Email hỗ trợ:** hotro.vactlab@gmail.com
 
 ## Miễn trừ trách nhiệm
