@@ -536,7 +536,7 @@
     }
   }
 
-  /** Ghi nhận các câu làm sai/bỏ trống qua RPC record_wrong_questions(p_items jsonb) */
+  /** Ghi nhận các câu làm sai (chỉ câu đã chọn sai, không gồm câu bỏ trống) qua RPC + fallback upsert trực tiếp */
   async function recordWrongQuestions(items) {
     const sb = getClient();
     if (!sb || !Array.isArray(items) || items.length === 0) return { ok: false, skipped: true };
@@ -544,25 +544,67 @@
       const user = await getCurrentUser();
       if (!user) return { ok: false, skipped: true };
 
-      const cleanItems = items
-        .filter((it) => it && it.question_id)
-        .map((it) => ({
-          question_id: String(it.question_id),
+      // Khử trùng theo question_id trong cùng 1 phiên nộp
+      const uniqueMap = new Map();
+      items.forEach((it) => {
+        if (!it || !it.question_id) return;
+        const qId = String(it.question_id);
+        uniqueMap.set(qId, {
+          question_id: qId,
           section: String(it.section || ""),
           subsection: String(it.subsection || ""),
           topic: String(it.topic || ""),
           unit_id: String(it.unit_id || ""),
           exam_title: String(it.exam_title || "")
-        }));
+        });
+      });
 
+      const cleanItems = Array.from(uniqueMap.values());
       if (cleanItems.length === 0) return { ok: false, skipped: true };
 
       const { data, error } = await sb.rpc("record_wrong_questions", { p_items: cleanItems });
-      if (error) {
-        console.warn("Lỗi record_wrong_questions:", error.message);
-        return { ok: false, error: translateError(error) };
+      if (!error) {
+        return { ok: true, data };
       }
-      return { ok: true, data };
+
+      console.warn("RPC record_wrong_questions lỗi, chuyển sang fallback upsert trực tiếp:", error.message);
+
+      // Fallback: đọc các bản ghi cũ (nếu có) để cộng dồn wrong_count rồi upsert trực tiếp vào public.wrong_questions
+      const qIds = cleanItems.map((it) => it.question_id);
+      const { data: existingRows } = await sb
+        .from("wrong_questions")
+        .select("question_id, wrong_count")
+        .eq("user_id", user.id)
+        .in("question_id", qIds);
+
+      const prevCountMap = new Map();
+      (existingRows || []).forEach((row) => {
+        prevCountMap.set(String(row.question_id), Number(row.wrong_count) || 0);
+      });
+
+      const nowIso = new Date().toISOString();
+      const upsertRows = cleanItems.map((it) => ({
+        user_id: user.id,
+        question_id: it.question_id,
+        section: it.section,
+        subsection: it.subsection,
+        topic: it.topic,
+        unit_id: it.unit_id,
+        exam_title: it.exam_title,
+        wrong_count: (prevCountMap.get(it.question_id) || 0) + 1,
+        is_resolved: false,
+        last_wrong_at: nowIso
+      }));
+
+      const { error: upsertErr } = await sb
+        .from("wrong_questions")
+        .upsert(upsertRows, { onConflict: "user_id,question_id" });
+
+      if (upsertErr) {
+        console.warn("Fallback upsert wrong_questions lỗi:", upsertErr.message);
+        return { ok: false, error: translateError(upsertErr) };
+      }
+      return { ok: true, fallback: true };
     } catch (err) {
       console.warn("Lỗi recordWrongQuestions:", err);
       return { ok: false, error: translateError(err) };
