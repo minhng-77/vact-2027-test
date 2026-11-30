@@ -4890,6 +4890,21 @@
       }
     ];
 
+    // Chuẩn hóa ID ổn định (QT27-01 -> QT27-20) và đăng ký vào kho tra cứu để Sổ lỗi tự động ghi nhận & luyện vá câu sai từ Test nhanh
+    QUESTIONS.forEach((q, idx) => {
+      const secMeta = SECTIONS[q.section] || SECTIONS.vietnamese;
+      q.id = `QT27-${String(idx + 1).padStart(2, "0")}`;
+      q.answer = q.correct;
+      q.prompt = q.text;
+      q.subsection = q.section;
+      q.subSection = secMeta.shortName || secMeta.name;
+      q.topic = `${secMeta.shortName || secMeta.name} • Test nhanh`;
+      if (q.hasTable && !q.tableHtml) {
+        q.tableHtml = REVENUE_TABLE_HTML;
+      }
+    });
+    window.VACT_QUICK_FIXED_QUESTIONS = QUESTIONS;
+
     // =========================================================
     // TRẠNG THÁI ỨNG DỤNG (APPLICATION STATE)
     // =========================================================
@@ -10812,13 +10827,38 @@
         }
       }
 
-      // 4. Danh sách câu sai đang tồn đọng (phân trang)
+      // 4. Danh sách câu sai đang tồn đọng (chỉ dành cho PRO)
       if (el.mistakesListSummary) {
-        el.mistakesListSummary.textContent = `Hiển thị ${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`;
+        el.mistakesListSummary.textContent = isPro
+          ? `Hiển thị ${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`
+          : "🔒 Dành cho tài khoản PRO";
       }
 
       if (el.mistakesPendingList) {
-        if (matchedAll.length === 0) {
+        if (!isPro) {
+          const lockDesc =
+            matchedAll.length > 0
+              ? `Hiện có <strong class="text-slate-900 font-bold tabular-nums">${matchedAll.length} câu làm sai</strong> đang chờ bạn xem chi tiết đề bài, đánh dấu đã hiểu và luyện vá triệt để.`
+              : `Nâng cấp PRO để xem chi tiết từng câu làm sai từ Phòng Đề &amp; Test nhanh, đánh dấu đã hiểu và luyện vá lỗi không giới hạn.`;
+          el.mistakesPendingList.innerHTML = `
+            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-5 sm:p-6 text-center space-y-3">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 mx-auto">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                </svg>
+              </div>
+              <div class="space-y-1 max-w-md mx-auto">
+                <div class="text-sm sm:text-base font-bold text-slate-900">Danh sách câu sai tồn đọng chỉ dành cho tài khoản PRO</div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${lockDesc}</p>
+              </div>
+              <div class="pt-1">
+                <button type="button" data-action="mistakes-unlock-pro" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+                  Mở khóa PRO 49k →
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (matchedAll.length === 0) {
           el.mistakesPendingList.innerHTML = `
             <div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center space-y-1">
               <div class="text-sm font-bold text-slate-800">Không có câu sai tồn đọng nào phù hợp</div>
@@ -10831,9 +10871,7 @@
             .map((q) => {
               const gMeta = MISTAKE_RESULT_SECTIONS[q.mistakeGroup] || MISTAKE_RESULT_SECTIONS.math;
               const preview = stripHtmlToPreview(q.prompt || q.text, 145);
-              const resolveBtn = isPro
-                ? `<button type="button" data-resolve-qid="${escapeHtml(q.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition cursor-pointer shrink-0">✓ Đã hiểu</button>`
-                : "";
+              const resolveBtn = `<button type="button" data-resolve-qid="${escapeHtml(q.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition cursor-pointer shrink-0">✓ Đã hiểu</button>`;
               return `
                 <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div class="space-y-1 min-w-0">
@@ -10853,7 +10891,7 @@
       }
 
       if (el.mistakesLoadMoreWrap) {
-        el.mistakesLoadMoreWrap.classList.toggle("hidden", matchedAll.length <= mistakesState.visibleCount);
+        el.mistakesLoadMoreWrap.classList.toggle("hidden", !isPro || matchedAll.length <= mistakesState.visibleCount);
       }
     }
 
@@ -11032,6 +11070,12 @@
       }
       if (el.mistakesPendingList) {
         el.mistakesPendingList.addEventListener("click", async (e) => {
+          const unlockBtn = e.target.closest('button[data-action="mistakes-unlock-pro"]');
+          if (unlockBtn) {
+            switchTab("vact");
+            setTimeout(() => promptUnlockFocus(), 120);
+            return;
+          }
           const btn = e.target.closest("button[data-resolve-qid]");
           if (!btn) return;
           if (!state.profile || !state.profile.is_pro) return;

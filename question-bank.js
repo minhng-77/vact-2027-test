@@ -926,16 +926,25 @@
   };
 
   let _cachedLookupUnitCount = -1;
+  let _cachedLookupQuickCount = -1;
   let _cachedQuestionLookupMap = null;
 
   /**
-   * Tạo bản đồ tra cứu nhanh toàn bộ câu hỏi theo question.id từ tất cả các gói đang nạp trong VACT_QUESTION_PACKS.
+   * Tạo bản đồ tra cứu nhanh toàn bộ câu hỏi theo question.id từ tất cả các gói đang nạp trong VACT_QUESTION_PACKS
+   * cùng bộ câu hỏi Test nhanh cố định (VACT_QUICK_FIXED_QUESTIONS).
    * Giữ nguyên trọn vẹn passage (đọc hiểu, bảng HTML, biểu đồ SVG), unitId, slot, topic, options, correct, explanation.
    */
   function getQuestionLookupMap() {
     const registry = buildMultiPackRegistry();
     const unitCount = registry && Array.isArray(registry.allUnits) ? registry.allUnits.length : 0;
-    if (_cachedQuestionLookupMap && _cachedLookupUnitCount === unitCount) {
+    const quickFixed = Array.isArray(global.VACT_QUICK_FIXED_QUESTIONS) ? global.VACT_QUICK_FIXED_QUESTIONS : [];
+    const quickCount = quickFixed.length;
+
+    if (
+      _cachedQuestionLookupMap &&
+      _cachedLookupUnitCount === unitCount &&
+      _cachedLookupQuickCount === quickCount
+    ) {
       return _cachedQuestionLookupMap;
     }
 
@@ -949,6 +958,13 @@
       }
     }
 
+    // Bổ sung bộ 20 câu Test nhanh cố định (QT27-01 -> QT27-20) để Sổ lỗi lưu & ôn lại như Phòng Đề
+    for (const q of quickFixed) {
+      if (q && q.id && !map.has(String(q.id))) {
+        map.set(String(q.id), q);
+      }
+    }
+
     // Bổ sung fallback câu hỏi mẫu nếu chưa tồn tại ID
     for (const q of QUESTIONS) {
       if (q && q.id && !map.has(String(q.id))) {
@@ -957,6 +973,7 @@
     }
 
     _cachedLookupUnitCount = unitCount;
+    _cachedLookupQuickCount = quickCount;
     _cachedQuestionLookupMap = map;
     return map;
   }
