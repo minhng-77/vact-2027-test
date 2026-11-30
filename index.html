@@ -3731,6 +3731,9 @@
     function switchTab(tabName) {
       stopTimer();
       state.activeTab = tabName;
+      try {
+        sessionStorage.setItem("vactlab_active_tab", tabName);
+      } catch (_) {}
 
       const activeTabClass =
         "inline-flex items-center justify-center gap-1 px-2 sm:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap";
@@ -6595,12 +6598,14 @@
     if (el.vactSubtabFull) {
       el.vactSubtabFull.addEventListener("click", () => {
         state.vactSubTab = "full";
+        try { sessionStorage.setItem("vactlab_vact_subtab", "full"); } catch (_) {}
         renderVactRoom();
       });
     }
     if (el.vactSubtabSection) {
       el.vactSubtabSection.addEventListener("click", () => {
         state.vactSubTab = "section";
+        try { sessionStorage.setItem("vactlab_vact_subtab", "section"); } catch (_) {}
         renderVactRoom();
       });
     }
@@ -6609,6 +6614,7 @@
         const btn = e.target.closest("button[data-section-key]");
         if (!btn) return;
         state.vactSectionKey = btn.dataset.sectionKey;
+        try { sessionStorage.setItem("vactlab_vact_section", state.vactSectionKey); } catch (_) {}
         renderVactRoom();
       });
     }
@@ -8157,10 +8163,31 @@
       el.btnGuideZaloLink.href = CONTACT_ZALO_URL;
       updateExamCountdown();
       renderAuthHeader();
+
+      // Khôi phục đúng tab & mục con đang mở trước khi refresh trang
+      let savedTab = "quick";
+      try {
+        const stSub = sessionStorage.getItem("vactlab_vact_subtab");
+        if (stSub === "full" || stSub === "section") {
+          state.vactSubTab = stSub;
+        }
+        const stSec = sessionStorage.getItem("vactlab_vact_section");
+        if (stSec && ["vietnamese", "english", "math", "science"].includes(stSec)) {
+          state.vactSectionKey = stSec;
+        }
+        const stTab = sessionStorage.getItem("vactlab_active_tab");
+        if (stTab === "quick" || stTab === "vact" || stTab === "lookup") {
+          savedTab = stTab;
+        }
+      } catch (_) {}
+
       renderVactRoom();
       renderLookupConverter();
       renderUniversityList();
       initAnnotationSystem();
+      if (savedTab !== "quick") {
+        switchTab(savedTab);
+      }
 
       if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
         syncAuthAndProfile();
