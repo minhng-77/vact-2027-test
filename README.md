@@ -6,10 +6,11 @@ Website ôn luyện và thi thử mô phỏng kỳ thi Đánh giá năng lực (
 
 ## Tính năng chính
 
-- **Test nhanh 15 phút (Miễn phí):** Bài kiểm tra chẩn đoán 15 câu gồm Toán học, Logic & Phân tích số liệu, và Tiếng Anh, kèm kết quả và lời giải chi tiết.
-- **Phòng luyện đề 120 câu:** Gồm 10 đề chuẩn cố định (120 câu / 150 phút) và chế độ tạo đề ngẫu nhiên từ kho câu hỏi Multi-Pack, hỗ trợ chế độ tập trung làm bài (Focus Mode) và lưu lịch sử làm bài.
-- **Tra cứu & Quy đổi điểm:** Hỗ trợ quy đổi điểm, xem vị trí bách phân vị và tra cứu thông tin xét tuyển của 112 trường ĐH/CĐ tham chiếu theo Công văn 1540/ĐHQG-ĐT (2026).
-- **Tài khoản & Kích hoạt PRO:** Đăng ký/đăng nhập tài khoản, kích hoạt quyền PRO bằng mã dùng một lần và bảng quản trị tạo/theo dõi mã.
+- **Test nhanh 20 câu / 25 phút:** Bài kiểm tra chẩn đoán đủ 4 phần (Tiếng Việt, Tiếng Anh, Toán học, Logic & Phân tích số liệu) phân tầng 3 cấp (Khách / FREE / PRO ngẫu nhiên không gãy chùm).
+- **Phòng Đề — 1.200 câu gốc (10 đề độc lập):** Gồm trọn bộ 10 Đề Full chuẩn cấu trúc ĐHQG-HCM (120 câu / 150 phút, trùng nhau 0 câu), 40 Đề Luyện Từng Phần (30 câu) và chế độ tạo đề ngẫu nhiên cân bằng 68 khe kiến thức (hỗ trợ Focus Mode, Luyện tập, Highlight & Ghi chú trực tiếp trên đề).
+- **Sổ lỗi cá nhân hóa:** Tự động ghi nhận câu làm sai/bỏ trống lên Supabase, thống kê 4 phần thi & Top 3 chuyên đề hay sai nhất, kèm phiên luyện vá lỗi tức thì cho PRO.
+- **Tra cứu & Quy đổi điểm:** Hỗ trợ quy đổi điểm 2 chiều, xem vị trí bách phân vị và tra cứu thông tin xét tuyển của 112 trường ĐH/CĐ tham chiếu theo Công văn 1540/ĐHQG-ĐT (2026).
+- **Tài khoản & Kích hoạt PRO:** Đăng ký/đăng nhập tài khoản, đồng bộ hồ sơ & lịch sử thi, kích hoạt quyền PRO bằng mã dùng một lần và bảng quản trị tạo/theo dõi mã.
 
 ## Công nghệ sử dụng
 
