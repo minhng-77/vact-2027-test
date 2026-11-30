@@ -891,9 +891,239 @@
     });
   }
 
+  // ===========================================================================
+  // SỔ LỖI (MISTAKE LOG): TRA CỨU NHANH, THỐNG KÊ ĐIỂM YẾU & TẠO ĐỀ ÔN LỖI
+  // ===========================================================================
+  const MISTAKE_GROUP_META = {
+    vietnamese: {
+      key: "vietnamese",
+      label: "Tiếng Việt",
+      shortName: "Tiếng Việt",
+      badgeClass: "bg-sky-50 text-sky-800 border border-sky-200",
+      barColor: "bg-sky-600"
+    },
+    english: {
+      key: "english",
+      label: "Tiếng Anh",
+      shortName: "Tiếng Anh",
+      badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+      barColor: "bg-emerald-600"
+    },
+    math: {
+      key: "math",
+      label: "Toán học",
+      shortName: "Toán học",
+      badgeClass: "bg-brand-50 text-brand-900 border border-brand-200",
+      barColor: "bg-brand-700"
+    },
+    science: {
+      key: "science",
+      label: "Tư duy khoa học",
+      shortName: "Tư duy KH",
+      badgeClass: "bg-amber-50 text-amber-800 border border-amber-200",
+      barColor: "bg-amber-600"
+    }
+  };
+
+  let _cachedLookupUnitCount = -1;
+  let _cachedQuestionLookupMap = null;
+
+  /**
+   * Tạo bản đồ tra cứu nhanh toàn bộ câu hỏi theo question.id từ tất cả các gói đang nạp trong VACT_QUESTION_PACKS.
+   * Giữ nguyên trọn vẹn passage (đọc hiểu, bảng HTML, biểu đồ SVG), unitId, slot, topic, options, correct, explanation.
+   */
+  function getQuestionLookupMap() {
+    const registry = buildMultiPackRegistry();
+    const unitCount = registry && Array.isArray(registry.allUnits) ? registry.allUnits.length : 0;
+    if (_cachedQuestionLookupMap && _cachedLookupUnitCount === unitCount) {
+      return _cachedQuestionLookupMap;
+    }
+
+    const map = new Map();
+    if (unitCount > 0) {
+      const flat = flattenUnitsSafe(registry.allUnits).map((q, idx) => normalizeV2Question(q, idx));
+      for (const q of flat) {
+        if (q && q.id) {
+          map.set(String(q.id), q);
+        }
+      }
+    }
+
+    // Bổ sung fallback câu hỏi mẫu nếu chưa tồn tại ID
+    for (const q of QUESTIONS) {
+      if (q && q.id && !map.has(String(q.id))) {
+        map.set(String(q.id), q);
+      }
+    }
+
+    _cachedLookupUnitCount = unitCount;
+    _cachedQuestionLookupMap = map;
+    return map;
+  }
+
+  /** Xác định 1 trong 4 nhóm môn chuẩn: vietnamese | english | math | science */
+  function resolveMistakeGroupKey(record, question) {
+    const slot = String((question && question.slot) || "").toUpperCase();
+    const sub = String((record && record.subsection) || (question && question.subsection) || "").toLowerCase();
+    const subLabel = String((question && question.subSection) || "").toLowerCase();
+    const sec = String((record && record.section) || (question && question.section) || "").toLowerCase();
+
+    if (sub === "vietnamese" || /^TV-/.test(slot) || subLabel.includes("tiếng việt")) {
+      return "vietnamese";
+    }
+    if (sub === "english" || /^EN-/.test(slot) || subLabel.includes("tiếng anh")) {
+      return "english";
+    }
+    if (sec === "math" || /^M(\d|C)/.test(slot) || subLabel.includes("toán")) {
+      return "math";
+    }
+    if (
+      sec === "science" ||
+      sub === "logic_data" ||
+      sub === "scientific_reasoning" ||
+      /^(LG|DA|SR|SC)/.test(slot) ||
+      subLabel.includes("logic") ||
+      subLabel.includes("số liệu") ||
+      subLabel.includes("khoa học")
+    ) {
+      return "science";
+    }
+    return "math";
+  }
+
+  /**
+   * Thống kê chuyên đề yếu & tổng quan Sổ lỗi từ danh sách bản ghi wrong_questions.
+   */
+  function getMistakeAnalytics(wrongRecords) {
+    const list = Array.isArray(wrongRecords) ? wrongRecords : [];
+    const lookup = getQuestionLookupMap();
+
+    const pending = list.filter((r) => r && !r.is_resolved);
+    const resolved = list.filter((r) => r && Boolean(r.is_resolved));
+
+    const pendingCount = pending.length;
+    const resolvedCount = resolved.length;
+    const totalCount = pendingCount + resolvedCount;
+    const resolveRate = totalCount > 0 ? Math.round((resolvedCount / totalCount) * 100) : 0;
+
+    const groupCounts = {
+      vietnamese: 0,
+      english: 0,
+      math: 0,
+      science: 0
+    };
+
+    const topicMap = new Map();
+
+    for (const rec of pending) {
+      const q = lookup.get(String(rec.question_id || ""));
+      const groupKey = resolveMistakeGroupKey(rec, q);
+      groupCounts[groupKey] = (groupCounts[groupKey] || 0) + 1;
+
+      const rawTopic = String((rec.topic || (q && q.topic) || (q && q.subSection) || MISTAKE_GROUP_META[groupKey].label)).trim();
+      const topicName = rawTopic || MISTAKE_GROUP_META[groupKey].label;
+      const tKey = `${groupKey}::${topicName.toLowerCase()}`;
+      const prev = topicMap.get(tKey) || {
+        topic: topicName,
+        groupKey,
+        groupLabel: MISTAKE_GROUP_META[groupKey].label,
+        totalWrongCount: 0,
+        questionCount: 0
+      };
+      prev.totalWrongCount += Math.max(1, Number(rec.wrong_count || 1));
+      prev.questionCount += 1;
+      topicMap.set(tKey, prev);
+    }
+
+    const groups = ["vietnamese", "english", "math", "science"].map((key) => {
+      const count = groupCounts[key] || 0;
+      return {
+        ...MISTAKE_GROUP_META[key],
+        count,
+        pct: pendingCount > 0 ? Math.round((count / pendingCount) * 100) : 0
+      };
+    });
+
+    let priorityGroup = null;
+    for (const g of groups) {
+      if (g.count > 0 && (!priorityGroup || g.count > priorityGroup.count)) {
+        priorityGroup = g;
+      }
+    }
+
+    const topTopics = Array.from(topicMap.values())
+      .sort((a, b) => b.totalWrongCount - a.totalWrongCount || b.questionCount - a.questionCount)
+      .slice(0, 3);
+
+    return {
+      pendingCount,
+      resolvedCount,
+      totalCount,
+      resolveRate,
+      groups,
+      groupCounts,
+      priorityGroup,
+      topTopics
+    };
+  }
+
+  /**
+   * Tạo đề ôn luyện vá lỗi từ danh sách wrong_questions của người dùng.
+   * Giữ nguyên trọn vẹn passage (đọc hiểu, bảng HTML, biểu đồ SVG), unitId, topic, options, correct, explanation.
+   */
+  function buildMistakeReviewExam(wrongRecords, options = {}) {
+    const list = Array.isArray(wrongRecords) ? wrongRecords : [];
+    const lookup = getQuestionLookupMap();
+
+    const filterGroup = options.filterGroup || "all";
+    const onlyRepeated = Boolean(options.onlyRepeated);
+    const limit = Number(options.limit || 999);
+
+    const matched = [];
+    for (const rec of list) {
+      if (!rec || rec.is_resolved) continue;
+      const qId = String(rec.question_id || "");
+      const q = lookup.get(qId);
+      if (!q) continue;
+
+      const groupKey = resolveMistakeGroupKey(rec, q);
+      if (filterGroup !== "all" && groupKey !== filterGroup) continue;
+
+      const wrongCount = Math.max(1, Number(rec.wrong_count || 1));
+      if (onlyRepeated && wrongCount < 2) continue;
+
+      matched.push({
+        rec,
+        q,
+        groupKey,
+        wrongCount,
+        lastWrongTs: rec.last_wrong_at ? new Date(rec.last_wrong_at).getTime() : 0
+      });
+    }
+
+    matched.sort((a, b) => b.wrongCount - a.wrongCount || b.lastWrongTs - a.lastWrongTs);
+
+    const sliced = matched.slice(0, limit > 0 ? limit : matched.length);
+    return sliced.map((entry, idx) => {
+      const { q, groupKey, wrongCount, rec } = entry;
+      return {
+        ...q,
+        number: idx + 1,
+        originalSection: q.section,
+        section: groupKey,
+        mistakeGroup: groupKey,
+        subSection: q.subSection || MISTAKE_GROUP_META[groupKey].label,
+        topic: rec.topic || q.topic || q.subSection || MISTAKE_GROUP_META[groupKey].label,
+        wrongCount,
+        lastWrongAt: rec.last_wrong_at || null
+      };
+    });
+  }
+
   const API = {
     SECTIONS,
     SECTION_CONFIGS,
+    MISTAKE_GROUP_META,
     QUESTIONS,
     FIXED_EXAMS,
     buildFixedExams,
@@ -901,6 +1131,9 @@
     buildSectionExams,
     buildRandomSectionExam,
     buildRandomQuickTest,
+    getQuestionLookupMap,
+    getMistakeAnalytics,
+    buildMistakeReviewExam,
     generateRandomExam,
     getBankStats,
     get PACKS() {

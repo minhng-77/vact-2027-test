@@ -536,6 +536,94 @@
     }
   }
 
+  /** Ghi nhận các câu làm sai/bỏ trống qua RPC record_wrong_questions(p_items jsonb) */
+  async function recordWrongQuestions(items) {
+    const sb = getClient();
+    if (!sb || !Array.isArray(items) || items.length === 0) return { ok: false, skipped: true };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, skipped: true };
+
+      const cleanItems = items
+        .filter((it) => it && it.question_id)
+        .map((it) => ({
+          question_id: String(it.question_id),
+          section: String(it.section || ""),
+          subsection: String(it.subsection || ""),
+          topic: String(it.topic || ""),
+          unit_id: String(it.unit_id || ""),
+          exam_title: String(it.exam_title || "")
+        }));
+
+      if (cleanItems.length === 0) return { ok: false, skipped: true };
+
+      const { data, error } = await sb.rpc("record_wrong_questions", { p_items: cleanItems });
+      if (error) {
+        console.warn("Lỗi record_wrong_questions:", error.message);
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true, data };
+    } catch (err) {
+      console.warn("Lỗi recordWrongQuestions:", err);
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Lấy toàn bộ danh sách câu sai trong bảng public.wrong_questions của người dùng */
+  async function listWrongQuestions() {
+    const sb = getClient();
+    if (!sb) return { ok: false, items: [], error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, items: [], error: "Bạn chưa đăng nhập." };
+
+      const { data, error } = await sb
+        .from("wrong_questions")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("wrong_count", { ascending: false })
+        .order("last_wrong_at", { ascending: false });
+
+      if (error) {
+        return { ok: false, items: [], error: translateError(error) };
+      }
+      return { ok: true, items: Array.isArray(data) ? data : [] };
+    } catch (err) {
+      return { ok: false, items: [], error: translateError(err) };
+    }
+  }
+
+  /** Đánh dấu đã khắc phục (is_resolved = true) cho danh sách question_id */
+  async function resolveWrongQuestions(questionIds) {
+    const sb = getClient();
+    if (!sb || !Array.isArray(questionIds) || questionIds.length === 0) {
+      return { ok: false, skipped: true };
+    }
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      const ids = [...new Set(questionIds.map((id) => String(id)).filter(Boolean))];
+      if (ids.length === 0) return { ok: false, skipped: true };
+
+      const { error } = await sb
+        .from("wrong_questions")
+        .update({
+          is_resolved: true,
+          resolved_at: new Date().toISOString()
+        })
+        .eq("user_id", user.id)
+        .in("question_id", ids);
+
+      if (error) {
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true, count: ids.length };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
   global.VACT_SUPABASE = {
     isAvailable,
     getCurrentUser,
@@ -549,6 +637,9 @@
     redeemCode,
     saveAttempt,
     listAttempts,
+    recordWrongQuestions,
+    listWrongQuestions,
+    resolveWrongQuestions,
     adminGenerateCodes,
     adminListCodes
   };

@@ -183,9 +183,9 @@
             </div>
           </div>
 
-          <!-- Center (Order 3 on mobile full-width row, Order 2 on desktop inline): Segmented 3-Tab Pill Control -->
+          <!-- Center (Order 3 on mobile full-width row, Order 2 on desktop inline): Segmented 4-Tab Pill Control -->
           <div
-            class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-3 p-1 rounded-full bg-slate-100 border border-slate-200/80 gap-0.5 sm:gap-1"
+            class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-4 p-1 rounded-full bg-slate-100 border border-slate-200/80 gap-0.5 sm:gap-1"
             role="tablist"
             aria-label="Chức năng VACTLab"
           >
@@ -194,7 +194,7 @@
               type="button"
               role="tab"
               aria-selected="true"
-              class="inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 xl:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap"
             >
               <span>Test nhanh</span>
             </button>
@@ -203,7 +203,7 @@
               type="button"
               role="tab"
               aria-selected="false"
-              class="inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 xl:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
             >
               <span>Phòng Đề</span>
               <span id="nav-vact-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0">
@@ -211,13 +211,25 @@
               </span>
             </button>
             <button
+              id="nav-tab-mistakes"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
+            >
+              <span>Sổ lỗi</span>
+              <span id="nav-mistakes-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold tabular-nums shrink-0">
+                0
+              </span>
+            </button>
+            <button
               id="nav-tab-lookup"
               type="button"
               role="tab"
               aria-selected="false"
-              class="inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 xl:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
             >
-              <span>Quy đổi &amp; Trường</span>
+              <span>Quy đổi<span class="hidden sm:inline"> &amp; Trường</span></span>
             </button>
           </div>
 
@@ -536,7 +548,7 @@
               </div>
               <div class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold">✓</span>
-                <span>Tạo không giới hạn <strong>Đề ngẫu nhiên chuẩn 68 khe</strong> (Full 120 câu, 4 môn 30 câu) &amp; <strong>Test nhanh 20 câu ngẫu nhiên</strong>.</span>
+                <span>Tạo không giới hạn <strong>Đề ngẫu nhiên chuẩn 68 khe</strong>, <strong>Test nhanh 20 câu ngẫu nhiên</strong> &amp; <strong>Luyện vá Sổ lỗi cá nhân hóa</strong>.</span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold">✓</span>
@@ -789,7 +801,222 @@
     </section>
 
     <!-- =========================================================
-         MÀN HÌNH 1C: TAB TRA CỨU & QUY ĐỔI ĐIỂM (MIỄN PHÍ)
+         MÀN HÌNH 1C: TAB SỔ LỖI (THỐNG KÊ & ÔN LẠI CÂU LÀM SAI)
+         ========================================================= -->
+    <section id="screen-mistakes" class="hidden flex-1 px-3.5 py-6 sm:px-5 sm:py-8">
+      <div class="max-w-5xl mx-auto space-y-6">
+
+        <!-- GUEST VIEW (Chưa đăng nhập) -->
+        <div id="mistakes-guest-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-9">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-3.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold uppercase tracking-wider">
+                <span>Sổ lỗi cá nhân hóa V-ACT 2027</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-tight">
+                Tự động ghi nhớ câu sai &amp; Luyện vá đúng điểm yếu
+              </h1>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Mỗi câu làm sai hoặc bỏ trống trong <strong>Test nhanh</strong>, <strong>Đề 120 câu</strong> hay <strong>Luyện Từng Phần</strong> sẽ tự động lưu vào Sổ lỗi cá nhân của bạn — giữ nguyên trọn vẹn ngữ liệu đọc hiểu, bảng số liệu và biểu đồ SVG.
+              </p>
+              <div class="pt-1">
+                <button
+                  id="btn-mistakes-open-auth"
+                  type="button"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+                >
+                  <span>Đăng nhập / Đăng ký miễn phí →</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">Sổ lỗi giúp bạn làm gì?</div>
+              <div class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span><strong>Thống kê tự động</strong> số câu sai tồn đọng, tỷ lệ vá lỗi và phần thi cần ưu tiên nhất.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Chỉ ra <strong>Top 3 chuyên đề hay sai nhất</strong> để tập trung ôn đúng chỗ hổng.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span><strong>Luyện vá lỗi tức thì (PRO)</strong>: kiểm tra đáp án từng câu, tự động đánh dấu đã vá khi làm đúng.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGGED-IN DASHBOARD -->
+        <div id="mistakes-dashboard" class="hidden space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">
+                Sổ lỗi cá nhân hóa • Đồng bộ đám mây
+              </p>
+              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                Thống kê &amp; Luyện vá câu làm sai
+              </h1>
+            </div>
+            <button
+              id="btn-mistakes-refresh"
+              type="button"
+              class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Làm mới dữ liệu</span>
+            </button>
+          </div>
+
+          <!-- Khu vực 1: 4 thẻ chỉ số tổng quan (KPI Grid 2x2 mobile, 4 cột desktop) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 tabular-nums">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Câu sai tồn đọng</div>
+              <div id="mistakes-kpi-pending" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</div>
+              <div class="text-[11px] text-slate-500">Cần ôn &amp; làm lại</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Đã vá thành công</div>
+              <div id="mistakes-kpi-resolved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</div>
+              <div class="text-[11px] text-slate-500">Đã làm đúng trở lại</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tỷ lệ khắc phục</div>
+              <div id="mistakes-kpi-rate" class="text-2xl sm:text-3xl font-extrabold text-brand-900">0%</div>
+              <div class="text-[11px] text-slate-500">Tiến độ dọn Sổ lỗi</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ưu tiên nhất</div>
+              <div id="mistakes-kpi-priority" class="text-base sm:text-lg font-extrabold text-amber-700 leading-snug pt-0.5 truncate">—</div>
+              <div id="mistakes-kpi-priority-sub" class="text-[11px] text-slate-500 truncate">Chưa có câu sai</div>
+            </div>
+          </div>
+
+          <!-- Khu vực 2: Phân tích điểm yếu trực quan (2 cột desktop) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Cột trái: Phân bố câu sai theo 4 phần thi -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Phân bố câu sai theo 4 phần thi</h2>
+                <span class="text-[11px] font-medium text-slate-400">Chỉ tính câu chưa vá</span>
+              </div>
+              <div id="mistakes-group-bars" class="space-y-3 tabular-nums">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Cột phải: Top 3 chuyên đề hay sai nhất -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Top 3 chuyên đề hay sai nhất</h2>
+                <span class="text-[11px] font-medium text-slate-400">Xếp theo tổng lượt sai</span>
+              </div>
+              <div id="mistakes-top-topics" class="space-y-2.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Khu vực 3: Bảng cấu hình & Khởi động phiên luyện vá lỗi -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Thiết lập phiên luyện vá lỗi</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Chế độ Luyện tập không giới hạn giờ • Kiểm tra đáp án từng câu • Tự đánh dấu đã vá khi làm đúng</p>
+              </div>
+              <span id="mistakes-matched-count" class="self-start sm:self-auto px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold tabular-nums shrink-0">
+                Khớp: 0 câu
+              </span>
+            </div>
+
+            <!-- 5 Chip lọc môn kèm số lượng -->
+            <div id="mistakes-filter-chips" class="flex flex-wrap items-center gap-2">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Nút gạt lọc sai nhiều lần + Chọn độ dài phiên -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input id="mistakes-only-repeated" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-900 focus:ring-brand-600 cursor-pointer" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-700">Chỉ ôn câu sai nhiều lần (≥ 2 lần)</span>
+              </label>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">Độ dài phiên:</span>
+                <div id="mistakes-limit-group" class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1">
+                  <button type="button" data-limit="10" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer">10 câu</button>
+                  <button type="button" data-limit="20" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">20 câu</button>
+                  <button type="button" data-limit="999" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">Tất cả</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nút bắt đầu phiên luyện vá lỗi -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p id="mistakes-launch-hint" class="text-xs text-slate-500">
+                Ưu tiên hiển thị các câu sai nhiều lần nhất trước, giữ nguyên toàn bộ ngữ liệu &amp; biểu đồ gốc.
+              </p>
+              <button
+                id="btn-start-mistake-review"
+                type="button"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+              >
+                <span id="btn-start-mistake-label">Bắt đầu luyện vá lỗi →</span>
+              </button>
+            </div>
+
+            <!-- Hộp giới thiệu PRO khi tài khoản FREE bấm nút Luyện vá lỗi -->
+            <div id="mistakes-pro-upsell" class="hidden rounded-xl bg-amber-50/90 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-xs sm:text-sm font-bold text-amber-950">🔒 Luyện vá lỗi cá nhân hóa dành riêng cho tài khoản V-ACT PRO</div>
+                <p class="text-xs text-amber-900/90 leading-relaxed">
+                  Trọn gói <strong>49.000đ</strong> vĩnh viễn: mở khóa Luyện vá Sổ lỗi không giới hạn, toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…
+                </p>
+              </div>
+              <button
+                id="btn-mistakes-go-pro"
+                type="button"
+                class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+              >
+                Kích hoạt PRO ngay →
+              </button>
+            </div>
+          </div>
+
+          <!-- Khu vực 4: Danh sách câu sai đang tồn đọng -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Danh sách câu sai đang tồn đọng</h2>
+                <p class="text-xs text-slate-500">Sắp xếp theo số lần sai giảm dần • Đánh dấu "Đã hiểu" (PRO) hoặc làm đúng trong phiên ôn để dọn sạch</p>
+              </div>
+              <span id="mistakes-list-summary" class="text-xs font-semibold text-slate-500 tabular-nums"></span>
+            </div>
+
+            <div id="mistakes-pending-list" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div id="mistakes-load-more-wrap" class="hidden pt-2 text-center">
+              <button
+                id="btn-mistakes-load-more"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+              >
+                Xem thêm câu sai
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÀN HÌNH 1D: TAB TRA CỨU & QUY ĐỔI ĐIỂM (MIỄN PHÍ)
          ========================================================= -->
     <section id="screen-lookup" class="hidden flex-1 px-3.5 py-6 sm:px-5 sm:py-8">
       <div class="max-w-5xl mx-auto space-y-6">
@@ -1235,6 +1462,12 @@
                 <span id="question-section-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold">
                   Toán học
                 </span>
+                <span
+                  id="quiz-mistake-count-badge"
+                  class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold tabular-nums whitespace-nowrap"
+                >
+                  Đã sai 1 lần
+                </span>
               </div>
 
               <!-- Flag Question Button -->
@@ -1260,6 +1493,24 @@
             <!-- 4 Answer Option Cards (A, B, C, D) -->
             <div id="options-container" class="space-y-2.5">
               <!-- Rendered by JS -->
+            </div>
+
+            <!-- Công cụ kiểm tra đáp án tức thì (chỉ hiện trong phiên Luyện vá lỗi) -->
+            <div id="mistake-practice-tools" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  id="btn-check-mistake-answer"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Kiểm tra đáp án câu này</span>
+                </button>
+                <span class="text-[11px] text-slate-400">Chế độ Luyện tập vá lỗi • Chọn đáp án rồi bấm kiểm tra</span>
+              </div>
+              <div id="mistake-instant-feedback" class="hidden rounded-xl border p-3.5 sm:p-4 text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
             </div>
           </div>
 
@@ -1418,6 +1669,34 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span id="timeout-banner-text">Đã hết thời gian làm bài! Hệ thống đã tự động nộp bài và tổng hợp kết quả của bạn.</span>
+        </div>
+
+        <!-- Mistake Review Summary Banner (chỉ hiện sau phiên Luyện vá lỗi) -->
+        <div id="result-mistakes-summary-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <span>✓ Hoàn thành phiên luyện vá lỗi</span>
+            </div>
+            <p id="result-mistakes-summary-text" class="text-sm sm:text-base font-bold text-emerald-950">
+              Đã vá thành công 0/0 câu làm sai!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="btn-result-mistakes-next"
+              type="button"
+              class="hidden px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+            >
+              Ôn tiếp lượt lỗi còn lại →
+            </button>
+            <button
+              id="btn-result-back-mistakes"
+              type="button"
+              class="px-4 py-2.5 min-h-[40px] rounded-xl bg-white hover:bg-emerald-100/70 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Quay về Sổ lỗi
+            </button>
+          </div>
         </div>
 
         <!-- 1. Official Competency Score Sheet -->
@@ -1589,7 +1868,7 @@
         <div id="result-quick-tier-bar" class="hidden"></div>
 
         <!-- 6. Retake Test / Back to Room Footer Action -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 pb-8">
+        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1 pb-8">
           <button
             id="btn-back-vact"
             type="button"
@@ -1599,6 +1878,17 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span>Quay lại Phòng Luyện Đề</span>
+          </button>
+
+          <button
+            id="btn-result-review-mistakes"
+            type="button"
+            class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold text-sm shadow-xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span id="btn-result-review-mistakes-label">Xem &amp; Ôn lại câu vừa sai</span>
           </button>
 
           <button
@@ -1655,6 +1945,11 @@
               <li>
                 <button type="button" data-footer-tab="vact" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Phòng luyện đề 120 câu
+                </button>
+              </li>
+              <li>
+                <button type="button" data-footer-tab="mistakes" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                  Sổ lỗi &amp; Ôn câu sai
                 </button>
               </li>
               <li>
@@ -3618,7 +3913,46 @@
       notePopoverEdit: document.getElementById("vact-note-popover-edit"),
       notePopoverInput: document.getElementById("vact-note-popover-input"),
       btnNotePopoverCancelEdit: document.getElementById("btn-note-popover-cancel-edit"),
-      btnNotePopoverSaveEdit: document.getElementById("btn-note-popover-save-edit")
+      btnNotePopoverSaveEdit: document.getElementById("btn-note-popover-save-edit"),
+
+      // Tab Sổ lỗi (Mistake Log & Review)
+      navTabMistakes: document.getElementById("nav-tab-mistakes"),
+      navMistakesBadge: document.getElementById("nav-mistakes-badge"),
+      screenMistakes: document.getElementById("screen-mistakes"),
+      mistakesGuestCard: document.getElementById("mistakes-guest-card"),
+      btnMistakesOpenAuth: document.getElementById("btn-mistakes-open-auth"),
+      mistakesDashboard: document.getElementById("mistakes-dashboard"),
+      btnMistakesRefresh: document.getElementById("btn-mistakes-refresh"),
+      mistakesKpiPending: document.getElementById("mistakes-kpi-pending"),
+      mistakesKpiResolved: document.getElementById("mistakes-kpi-resolved"),
+      mistakesKpiRate: document.getElementById("mistakes-kpi-rate"),
+      mistakesKpiPriority: document.getElementById("mistakes-kpi-priority"),
+      mistakesKpiPrioritySub: document.getElementById("mistakes-kpi-priority-sub"),
+      mistakesGroupBars: document.getElementById("mistakes-group-bars"),
+      mistakesTopTopics: document.getElementById("mistakes-top-topics"),
+      mistakesMatchedCount: document.getElementById("mistakes-matched-count"),
+      mistakesFilterChips: document.getElementById("mistakes-filter-chips"),
+      mistakesOnlyRepeated: document.getElementById("mistakes-only-repeated"),
+      mistakesLimitGroup: document.getElementById("mistakes-limit-group"),
+      mistakesLaunchHint: document.getElementById("mistakes-launch-hint"),
+      btnStartMistakeReview: document.getElementById("btn-start-mistake-review"),
+      btnStartMistakeLabel: document.getElementById("btn-start-mistake-label"),
+      mistakesProUpsell: document.getElementById("mistakes-pro-upsell"),
+      btnMistakesGoPro: document.getElementById("btn-mistakes-go-pro"),
+      mistakesListSummary: document.getElementById("mistakes-list-summary"),
+      mistakesPendingList: document.getElementById("mistakes-pending-list"),
+      mistakesLoadMoreWrap: document.getElementById("mistakes-load-more-wrap"),
+      btnMistakesLoadMore: document.getElementById("btn-mistakes-load-more"),
+      quizMistakeCountBadge: document.getElementById("quiz-mistake-count-badge"),
+      mistakePracticeTools: document.getElementById("mistake-practice-tools"),
+      btnCheckMistakeAnswer: document.getElementById("btn-check-mistake-answer"),
+      mistakeInstantFeedback: document.getElementById("mistake-instant-feedback"),
+      resultMistakesSummaryBanner: document.getElementById("result-mistakes-summary-banner"),
+      resultMistakesSummaryText: document.getElementById("result-mistakes-summary-text"),
+      btnResultMistakesNext: document.getElementById("btn-result-mistakes-next"),
+      btnResultBackMistakes: document.getElementById("btn-result-back-mistakes"),
+      btnResultReviewMistakes: document.getElementById("btn-result-review-mistakes"),
+      btnResultReviewMistakesLabel: document.getElementById("btn-result-review-mistakes-label")
     };
 
     // =========================================================
@@ -3701,6 +4035,7 @@
     function showScreen(screenName) {
       el.screenStart.classList.add("hidden");
       el.screenVact.classList.add("hidden");
+      if (el.screenMistakes) el.screenMistakes.classList.add("hidden");
       el.screenLookup.classList.add("hidden");
       el.screenQuiz.classList.add("hidden");
       el.screenResult.classList.add("hidden");
@@ -3721,6 +4056,7 @@
 
       if (screenName === "start") el.screenStart.classList.remove("hidden");
       if (screenName === "vact") el.screenVact.classList.remove("hidden");
+      if (screenName === "mistakes" && el.screenMistakes) el.screenMistakes.classList.remove("hidden");
       if (screenName === "lookup") el.screenLookup.classList.remove("hidden");
       if (screenName === "quiz") el.screenQuiz.classList.remove("hidden");
       if (screenName === "result") el.screenResult.classList.remove("hidden");
@@ -3728,7 +4064,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /** Chuyển giữa 3 Tab chính trên thanh Segmented Pill Control */
+    /** Chuyển giữa 4 Tab chính trên thanh Segmented Pill Control */
     function switchTab(tabName) {
       stopTimer();
       state.activeTab = tabName;
@@ -3737,17 +4073,19 @@
       } catch (_) {}
 
       const activeTabClass =
-        "inline-flex items-center justify-center gap-1 px-2 sm:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap";
+        "inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap";
       const idleTabClass =
-        "inline-flex items-center justify-center gap-1 px-2 sm:px-4 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap";
+        "inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap";
 
       const tabs = [
         { key: "quick", node: el.navTabQuick },
         { key: "vact", node: el.navTabVact },
+        { key: "mistakes", node: el.navTabMistakes },
         { key: "lookup", node: el.navTabLookup }
       ];
 
       tabs.forEach(({ key, node }) => {
+        if (!node) return;
         const isActive = key === tabName;
         node.className = isActive ? activeTabClass : idleTabClass;
         node.setAttribute("aria-selected", String(isActive));
@@ -3756,6 +4094,9 @@
       if (tabName === "vact") {
         renderVactRoom();
         showScreen("vact");
+      } else if (tabName === "mistakes") {
+        showScreen("mistakes");
+        loadAndRenderMistakesTab();
       } else if (tabName === "lookup") {
         renderLookupConverter();
         renderUniversityList();
@@ -3845,6 +4186,13 @@
           durationSeconds: pending.durationSeconds,
           sectionStats: pending.sectionStats
         });
+        if (
+          Array.isArray(pending.wrongItems) &&
+          pending.wrongItems.length > 0 &&
+          typeof window.VACT_SUPABASE.recordWrongQuestions === "function"
+        ) {
+          await window.VACT_SUPABASE.recordWrongQuestions(pending.wrongItems);
+        }
         clearPendingQuickResult();
         return true;
       } catch (err) {
@@ -3964,6 +4312,8 @@
           }
         }
       }
+
+      refreshMistakesState();
     }
 
     // =========================================================
@@ -6002,6 +6352,28 @@
       el.questionText.setAttribute("data-annot-key", promptAnnotKey);
       el.questionText.innerHTML = examAnnotations.htmlByKey[promptAnnotKey] || rawPromptHtml;
 
+      // 6B. Huy hiệu số lần sai & Công cụ kiểm tra đáp án tức thì (chế độ Luyện vá lỗi)
+      const isMistakeMode = state.activeMode === "mistakes";
+      if (el.quizMistakeCountBadge) {
+        if (isMistakeMode && q.wrongCount) {
+          el.quizMistakeCountBadge.textContent = `Đã sai ${q.wrongCount} lần`;
+          el.quizMistakeCountBadge.classList.remove("hidden");
+        } else {
+          el.quizMistakeCountBadge.classList.add("hidden");
+        }
+      }
+      if (el.mistakePracticeTools) {
+        el.mistakePracticeTools.classList.toggle("hidden", !isMistakeMode);
+      }
+      if (el.mistakeInstantFeedback) {
+        if (isMistakeMode && state.mistakeCheckedSet && state.mistakeCheckedSet.has(state.currentIndex)) {
+          renderMistakeInstantFeedback(state.currentIndex);
+        } else {
+          el.mistakeInstantFeedback.classList.add("hidden");
+          el.mistakeInstantFeedback.innerHTML = "";
+        }
+      }
+
       // 7. 4 Thẻ đáp án A/B/C/D sắc nét
       const selectedIdx = state.answers[state.currentIndex];
       el.optionsContainer.innerHTML = q.options
@@ -6247,24 +6619,47 @@
         // 6. Auto-Detect Weakest Section(s) & Generate Specific Study Advice
         renderDiagnosisBox(totalCorrect, totalQ, sectionStats);
 
-        // 7. Ẩn/hiện CTA bán hàng & nút điều hướng cuối trang theo chế độ
+        // 7. Ẩn/hiện CTA bán hàng, banner Sổ lỗi & nút điều hướng cuối trang theo chế độ
         el.btnContactZalo.href = CONTACT_ZALO_URL;
-        if (state.activeMode === "vact") {
+        const wrongBankItems = collectBankWrongItemsFromSession();
+
+        if (state.activeMode === "mistakes") {
+          el.monetizationCtaCard.classList.add("hidden");
+          el.btnBackVact.classList.add("hidden");
+          if (el.btnResultReviewMistakes) el.btnResultReviewMistakes.classList.add("hidden");
+          el.btnRetakeLabel.textContent = "Quay về Sổ lỗi";
+        } else if (state.activeMode === "vact") {
           el.monetizationCtaCard.classList.add("hidden");
           el.btnBackVact.classList.remove("hidden");
           el.btnRetakeLabel.textContent = "Làm lại đề này";
+          if (el.resultMistakesSummaryBanner) el.resultMistakesSummaryBanner.classList.add("hidden");
         } else {
           el.monetizationCtaCard.classList.remove("hidden");
           el.btnBackVact.classList.add("hidden");
           el.btnRetakeLabel.textContent = "Làm lại bài kiểm tra";
+          if (el.resultMistakesSummaryBanner) el.resultMistakesSummaryBanner.classList.add("hidden");
+        }
+
+        // Hiện nút phụ "Xem & Ôn lại X câu vừa sai" cho các bài thi thường có câu sai thuộc kho đề
+        if (state.activeMode !== "mistakes" && el.btnResultReviewMistakes) {
+          if (wrongBankItems.length > 0) {
+            if (el.btnResultReviewMistakesLabel) {
+              el.btnResultReviewMistakesLabel.textContent = `Xem & Ôn lại ${wrongBankItems.length} câu vừa sai`;
+            }
+            el.btnResultReviewMistakes.classList.remove("hidden");
+          } else {
+            el.btnResultReviewMistakes.classList.add("hidden");
+          }
         }
 
         // 8. Render Detailed Answer Review & Quick Test Tier Bar
         renderReviewList();
         renderQuickResultTierBar();
 
-        // 9. Tự động lưu lịch sử làm bài lên Supabase nếu đã đăng nhập; nếu là Khách ở Test nhanh thì lưu tạm vào sessionStorage
-        if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+        // 9. Đồng bộ Supabase: lưu lịch sử bài thi & tự động ghi/vá câu sai vào bảng wrong_questions
+        if (state.activeMode === "mistakes") {
+          syncMistakeReviewOutcome(questions, state.answers);
+        } else if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
           if (state.activeMode === "quick") clearPendingQuickResult();
           window.VACT_SUPABASE.saveAttempt({
             mode: state.activeMode,
@@ -6275,6 +6670,14 @@
             durationSeconds: state.totalElapsedSeconds,
             sectionStats
           });
+          if (
+            wrongBankItems.length > 0 &&
+            typeof window.VACT_SUPABASE.recordWrongQuestions === "function"
+          ) {
+            window.VACT_SUPABASE.recordWrongQuestions(wrongBankItems).then(() => {
+              refreshMistakesState();
+            });
+          }
         } else if (!state.user && state.activeMode === "quick") {
           savePendingQuickResult({
             title: state.activeExamTitle,
@@ -6283,6 +6686,7 @@
             accuracyPct,
             durationSeconds: state.totalElapsedSeconds,
             sectionStats,
+            wrongItems: wrongBankItems,
             answers: state.answers.slice(),
             savedToSupabase: false,
             submittedAt: Date.now()
@@ -6822,7 +7226,9 @@
 
     el.btnRetake.addEventListener("click", () => {
       stopTimer();
-      if (state.activeMode === "vact" && typeof state.lastVactLauncher === "function") {
+      if (state.activeMode === "mistakes") {
+        switchTab("mistakes");
+      } else if (state.activeMode === "vact" && typeof state.lastVactLauncher === "function") {
         state.lastVactLauncher();
       } else {
         switchTab("quick");
@@ -8204,6 +8610,532 @@
       });
     }
 
+    // =========================================================
+    // TAB SỔ LỖI (THỐNG KÊ & LUYỆN VÁ CÂU LÀM SAI — SUPABASE)
+    // =========================================================
+    const mistakesState = {
+      records: [],
+      loading: false,
+      filterGroup: "all", // "all" | "vietnamese" | "english" | "math" | "science"
+      onlyRepeated: false,
+      limit: 10, // 10 | 20 | 999
+      visibleCount: 15
+    };
+
+    const MISTAKE_RESULT_SECTIONS = {
+      vietnamese: {
+        id: "vietnamese",
+        name: "Tiếng Việt",
+        shortName: "Tiếng Việt",
+        badgeClass: "bg-sky-50 text-sky-800 border border-sky-200",
+        barColor: "bg-sky-600",
+        advice: "Ôn kỹ chính tả, lỗi ngữ pháp, từ Hán Việt, biện pháp tu từ và đọc hiểu văn bản Tiếng Việt."
+      },
+      english: {
+        id: "english",
+        name: "Tiếng Anh",
+        shortName: "Tiếng Anh",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        barColor: "bg-emerald-600",
+        advice: "Củng cố ngữ pháp trọng tâm, từ vựng học thuật, sửa lỗi sai và kỹ thuật đọc quét Tiếng Anh."
+      },
+      math: {
+        id: "math",
+        name: "Toán học",
+        shortName: "Toán học",
+        badgeClass: "bg-brand-50 text-brand-900 border border-brand-200",
+        barColor: "bg-brand-700",
+        advice: "Rèn lại công thức giải nhanh Hàm số, Logarit, Xác suất tổ hợp, Tích phân và Oxyz."
+      },
+      science: {
+        id: "science",
+        name: "Tư duy khoa học",
+        shortName: "Tư duy KH",
+        badgeClass: "bg-amber-50 text-amber-800 border border-amber-200",
+        barColor: "bg-amber-600",
+        advice: "Rèn bảng loại trừ Logic, đọc câu hỏi trước khi tra bảng số liệu/biểu đồ SVG và suy luận khoa học."
+      }
+    };
+
+    function stripHtmlToPreview(rawHtml, maxLen = 150) {
+      const text = String(rawHtml || "")
+        .replace(/<svg[\s\S]*?<\/svg>/gi, " [Biểu đồ] ")
+        .replace(/<table[\s\S]*?<\/table>/gi, " [Bảng số liệu] ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return text.length > maxLen ? `${text.slice(0, maxLen - 1)}…` : text;
+    }
+
+    /** Trích các câu sai/bỏ trống thuộc kho đề Multi-Pack từ phiên vừa nộp */
+    function collectBankWrongItemsFromSession() {
+      const bank = window.VACT_BANK;
+      const lookup = bank && typeof bank.getQuestionLookupMap === "function" ? bank.getQuestionLookupMap() : null;
+      if (!lookup) return [];
+
+      const items = [];
+      const questions = state.activeQuestions || [];
+      questions.forEach((q, idx) => {
+        if (!q || q.id == null) return;
+        const userAns = state.answers[idx];
+        if (userAns === q.correct) return;
+        const qId = String(q.id);
+        const bankQ = lookup.get(qId);
+        if (!bankQ) return;
+
+        items.push({
+          question_id: qId,
+          section: bankQ.section || q.originalSection || q.section || "",
+          subsection: bankQ.subsection || "",
+          topic: bankQ.topic || bankQ.subSection || "",
+          unit_id: bankQ.unitId || "",
+          exam_title: state.activeExamTitle || ""
+        });
+      });
+      return items;
+    }
+
+    function updateMistakesNavBadge(records) {
+      if (!el.navMistakesBadge) return;
+      if (!state.user) {
+        el.navMistakesBadge.classList.add("hidden");
+        return;
+      }
+      const list = Array.isArray(records) ? records : mistakesState.records;
+      const pendingCount = list.filter((r) => r && !r.is_resolved).length;
+      if (pendingCount > 0) {
+        el.navMistakesBadge.textContent = pendingCount > 99 ? "99+" : String(pendingCount);
+        el.navMistakesBadge.classList.remove("hidden");
+      } else {
+        el.navMistakesBadge.classList.add("hidden");
+      }
+    }
+
+    /** Tải lại danh sách wrong_questions từ Supabase để đồng bộ badge và Tab Sổ lỗi */
+    async function refreshMistakesState() {
+      const sb = window.VACT_SUPABASE;
+      if (!state.user || !sb || !sb.isAvailable() || typeof sb.listWrongQuestions !== "function") {
+        mistakesState.records = [];
+        updateMistakesNavBadge([]);
+        if (el.screenMistakes && !el.screenMistakes.classList.contains("hidden")) {
+          renderMistakesTabUI();
+        }
+        return [];
+      }
+
+      mistakesState.loading = true;
+      const res = await sb.listWrongQuestions();
+      mistakesState.loading = false;
+      if (res && res.ok) {
+        mistakesState.records = res.items || [];
+      }
+      updateMistakesNavBadge(mistakesState.records);
+      if (el.screenMistakes && !el.screenMistakes.classList.contains("hidden")) {
+        renderMistakesTabUI();
+      }
+      return mistakesState.records;
+    }
+
+    async function loadAndRenderMistakesTab() {
+      renderMistakesTabUI();
+      if (state.user) {
+        await refreshMistakesState();
+      }
+    }
+
+    function renderMistakesTabUI() {
+      const isLoggedIn = Boolean(state.user && state.profile);
+      const isPro = Boolean(isLoggedIn && state.profile.is_pro);
+
+      if (el.mistakesGuestCard) el.mistakesGuestCard.classList.toggle("hidden", isLoggedIn);
+      if (el.mistakesDashboard) el.mistakesDashboard.classList.toggle("hidden", !isLoggedIn);
+      if (!isLoggedIn) return;
+
+      const bank = window.VACT_BANK;
+      if (!bank || typeof bank.getMistakeAnalytics !== "function") return;
+
+      const analytics = bank.getMistakeAnalytics(mistakesState.records);
+      const lookup = bank.getQuestionLookupMap();
+
+      // 1. 4 thẻ KPI tổng quan
+      if (el.mistakesKpiPending) el.mistakesKpiPending.textContent = String(analytics.pendingCount);
+      if (el.mistakesKpiResolved) el.mistakesKpiResolved.textContent = String(analytics.resolvedCount);
+      if (el.mistakesKpiRate) el.mistakesKpiRate.textContent = `${analytics.resolveRate}%`;
+      if (el.mistakesKpiPriority) {
+        el.mistakesKpiPriority.textContent = analytics.priorityGroup ? analytics.priorityGroup.label : "Không có";
+      }
+      if (el.mistakesKpiPrioritySub) {
+        el.mistakesKpiPrioritySub.textContent = analytics.priorityGroup
+          ? `${analytics.priorityGroup.count} câu sai (${analytics.priorityGroup.pct}%)`
+          : "Sổ lỗi đang rất sạch!";
+      }
+
+      // 2A. Phân bố câu sai theo 4 phần thi
+      if (el.mistakesGroupBars) {
+        el.mistakesGroupBars.innerHTML = analytics.groups
+          .map((g) => `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs sm:text-sm">
+                <span class="font-semibold text-slate-800">${escapeHtml(g.label)}</span>
+                <span class="font-bold text-slate-700">${g.count} câu <span class="text-slate-400 font-medium">(${g.pct}%)</span></span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full ${g.barColor} transition-all duration-500" style="width: ${g.pct}%;"></div>
+              </div>
+            </div>
+          `)
+          .join("");
+      }
+
+      // 2B. Top 3 chuyên đề hay sai nhất
+      if (el.mistakesTopTopics) {
+        if (analytics.topTopics.length === 0) {
+          el.mistakesTopTopics.innerHTML = `
+            <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800">
+              Chưa có chuyên đề nào bị sai tồn đọng. Hãy luyện thêm đề để hệ thống phân tích điểm yếu cho bạn!
+            </div>
+          `;
+        } else {
+          el.mistakesTopTopics.innerHTML = analytics.topTopics
+            .map((t, i) => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">#${i + 1}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(t.topic)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(t.groupLabel)} • ${t.questionCount} câu tồn đọng</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold tabular-nums shrink-0">
+                  ${t.totalWrongCount} lượt sai
+                </span>
+              </div>
+            `)
+            .join("");
+        }
+      }
+
+      // 3. 5 Chip lọc môn kèm số lượng
+      if (el.mistakesFilterChips) {
+        const chipDefs = [
+          { key: "all", label: "Tất cả", count: analytics.pendingCount },
+          { key: "vietnamese", label: "Tiếng Việt", count: analytics.groupCounts.vietnamese || 0 },
+          { key: "english", label: "Tiếng Anh", count: analytics.groupCounts.english || 0 },
+          { key: "math", label: "Toán học", count: analytics.groupCounts.math || 0 },
+          { key: "science", label: "Tư duy khoa học", count: analytics.groupCounts.science || 0 }
+        ];
+        el.mistakesFilterChips.innerHTML = chipDefs
+          .map((c) => {
+            const active = mistakesState.filterGroup === c.key;
+            const cls = active
+              ? "px-3 py-1.5 rounded-full text-xs font-bold bg-brand-900 text-white shadow-xs transition cursor-pointer tabular-nums"
+              : "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer tabular-nums";
+            return `<button type="button" data-mgroup="${c.key}" class="${cls}">${escapeHtml(c.label)} (${c.count})</button>`;
+          })
+          .join("");
+      }
+
+      // Đồng bộ nút chọn độ dài phiên
+      if (el.mistakesLimitGroup) {
+        el.mistakesLimitGroup.querySelectorAll("button[data-limit]").forEach((btn) => {
+          const isSel = Number(btn.dataset.limit) === mistakesState.limit;
+          btn.className = isSel
+            ? "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer"
+            : "px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+      }
+
+      // Lọc tập câu sai khớp bộ lọc hiện tại
+      const matchedAll = bank.buildMistakeReviewExam(mistakesState.records, {
+        filterGroup: mistakesState.filterGroup,
+        onlyRepeated: mistakesState.onlyRepeated,
+        limit: 999
+      });
+      const willLaunchCount = Math.min(matchedAll.length, mistakesState.limit);
+
+      if (el.mistakesMatchedCount) {
+        el.mistakesMatchedCount.textContent = `Khớp: ${matchedAll.length} câu`;
+      }
+
+      if (el.btnStartMistakeReview && el.btnStartMistakeLabel) {
+        if (isPro) {
+          el.btnStartMistakeReview.disabled = matchedAll.length === 0;
+          el.btnStartMistakeReview.className =
+            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0";
+          el.btnStartMistakeLabel.textContent =
+            matchedAll.length > 0
+              ? `Bắt đầu luyện vá lỗi (${willLaunchCount} câu) →`
+              : "Không có câu sai khớp bộ lọc";
+          if (el.mistakesProUpsell) el.mistakesProUpsell.classList.add("hidden");
+        } else {
+          el.btnStartMistakeReview.disabled = false;
+          el.btnStartMistakeReview.className =
+            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-xs transition cursor-pointer shrink-0";
+          el.btnStartMistakeLabel.textContent = "🔒 Luyện vá lỗi ngay (PRO)";
+        }
+      }
+
+      // 4. Danh sách câu sai đang tồn đọng (phân trang)
+      if (el.mistakesListSummary) {
+        el.mistakesListSummary.textContent = `Hiển thị ${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`;
+      }
+
+      if (el.mistakesPendingList) {
+        if (matchedAll.length === 0) {
+          el.mistakesPendingList.innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center space-y-1">
+              <div class="text-sm font-bold text-slate-800">Không có câu sai tồn đọng nào phù hợp</div>
+              <p class="text-xs text-slate-500">Bạn đã dọn sạch nhóm lỗi này hoặc chưa có dữ liệu câu sai từ kho đề. Hãy làm thêm đề ở Tab Phòng Đề hoặc Test nhanh!</p>
+            </div>
+          `;
+        } else {
+          const shown = matchedAll.slice(0, mistakesState.visibleCount);
+          el.mistakesPendingList.innerHTML = shown
+            .map((q) => {
+              const gMeta = MISTAKE_RESULT_SECTIONS[q.mistakeGroup] || MISTAKE_RESULT_SECTIONS.math;
+              const preview = stripHtmlToPreview(q.prompt || q.text, 145);
+              const resolveBtn = isPro
+                ? `<button type="button" data-resolve-qid="${escapeHtml(q.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition cursor-pointer shrink-0">✓ Đã hiểu</button>`
+                : "";
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold tabular-nums">Sai ${q.wrongCount} lần</span>
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${gMeta.badgeClass}">${escapeHtml(gMeta.label)}</span>
+                      <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(q.topic || "")}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed line-clamp-2">${escapeHtml(preview)}</p>
+                  </div>
+                  ${resolveBtn}
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      if (el.mistakesLoadMoreWrap) {
+        el.mistakesLoadMoreWrap.classList.toggle("hidden", matchedAll.length <= mistakesState.visibleCount);
+      }
+    }
+
+    /** Bắt đầu phiên luyện vá lỗi (Chế độ Luyện tập — không giới hạn giờ, PRO) */
+    function startMistakeReviewSession(customOptions = null) {
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+      if (!isPro) {
+        if (el.mistakesProUpsell) el.mistakesProUpsell.classList.remove("hidden");
+        return;
+      }
+
+      const bank = window.VACT_BANK;
+      if (!bank || typeof bank.buildMistakeReviewExam !== "function") return;
+
+      const opts = customOptions || {
+        filterGroup: mistakesState.filterGroup,
+        onlyRepeated: mistakesState.onlyRepeated,
+        limit: mistakesState.limit
+      };
+      const qs = bank.buildMistakeReviewExam(mistakesState.records, opts);
+      if (qs.length === 0) {
+        showCopyToast("Không có câu sai nào khớp bộ lọc hiện tại!");
+        return;
+      }
+
+      state.mistakeCheckedSet = new Set();
+      state.lastVactLauncher = () => startMistakeReviewSession(opts);
+      startExamSession({
+        mode: "mistakes",
+        title: `Luyện vá Sổ lỗi (${qs.length} câu • Luyện tập)`,
+        questions: qs,
+        sections: MISTAKE_RESULT_SECTIONS,
+        durationSeconds: 0,
+        timerMode: "practice"
+      });
+    }
+
+    /** Hiển thị kết quả kiểm tra tức thì & lời giải chi tiết cho câu đang làm trong phiên Luyện vá lỗi */
+    function renderMistakeInstantFeedback(qIndex) {
+      if (!el.mistakeInstantFeedback) return;
+      const q = state.activeQuestions[qIndex];
+      if (!q) return;
+
+      const userAns = state.answers[qIndex];
+      if (userAns === null || userAns === undefined) {
+        el.mistakeInstantFeedback.className =
+          "rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs sm:text-sm text-amber-900 font-semibold";
+        el.mistakeInstantFeedback.textContent = "Vui lòng chọn 1 phương án (A, B, C hoặc D) trước khi kiểm tra đáp án.";
+        el.mistakeInstantFeedback.classList.remove("hidden");
+        return;
+      }
+
+      if (!state.mistakeCheckedSet) state.mistakeCheckedSet = new Set();
+      state.mistakeCheckedSet.add(qIndex);
+
+      const isCorrect = userAns === q.correct;
+      const renderOpt = (optText) => (q.isHtml ? optText : escapeHtml(optText));
+      const renderedExp = q.isHtml ? q.explanation : escapeHtml(q.explanation || "");
+
+      el.mistakeInstantFeedback.className = isCorrect
+        ? "rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1.5"
+        : "rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 sm:p-4 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1.5";
+      el.mistakeInstantFeedback.innerHTML = `
+        <div class="font-bold ${isCorrect ? "text-emerald-800" : "text-rose-700"}">
+          ${isCorrect ? "✓ Chính xác! Câu này sẽ được tự động đánh dấu đã vá khi bạn nộp phiên ôn." : `✕ Chưa đúng! Đáp án chuẩn là ${OPTION_LABELS[q.correct]}. ${renderOpt(q.options[q.correct])}`}
+        </div>
+        <div class="text-slate-700">
+          <span class="font-bold text-brand-900">Giải thích: </span>${renderedExp}
+        </div>
+      `;
+      el.mistakeInstantFeedback.classList.remove("hidden");
+    }
+
+    /** Sau khi nộp phiên Luyện vá lỗi: vá các câu làm đúng, cộng dồn câu vẫn sai và hiển thị banner tổng kết */
+    async function syncMistakeReviewOutcome(questions, answers) {
+      const sb = window.VACT_SUPABASE;
+      const resolvedIds = [];
+      const stillWrongItems = [];
+
+      questions.forEach((q, idx) => {
+        if (!q || !q.id) return;
+        if (answers[idx] === q.correct) {
+          resolvedIds.push(String(q.id));
+        } else {
+          stillWrongItems.push({
+            question_id: String(q.id),
+            section: q.originalSection || q.section || "",
+            subsection: q.subsection || "",
+            topic: q.topic || q.subSection || "",
+            unit_id: q.unitId || "",
+            exam_title: state.activeExamTitle || "Luyện vá Sổ lỗi"
+          });
+        }
+      });
+
+      if (el.resultMistakesSummaryBanner) {
+        el.resultMistakesSummaryBanner.classList.remove("hidden");
+      }
+      if (el.resultMistakesSummaryText) {
+        el.resultMistakesSummaryText.textContent = `Đã vá thành công ${resolvedIds.length}/${questions.length} câu làm sai! Đang đồng bộ Sổ lỗi…`;
+      }
+
+      if (state.user && sb && sb.isAvailable()) {
+        if (resolvedIds.length > 0 && typeof sb.resolveWrongQuestions === "function") {
+          await sb.resolveWrongQuestions(resolvedIds);
+        }
+        if (stillWrongItems.length > 0 && typeof sb.recordWrongQuestions === "function") {
+          await sb.recordWrongQuestions(stillWrongItems);
+        }
+        await refreshMistakesState();
+      }
+
+      const remainingPending = mistakesState.records.filter((r) => r && !r.is_resolved).length;
+      if (el.resultMistakesSummaryText) {
+        el.resultMistakesSummaryText.textContent = `Đã vá thành công ${resolvedIds.length}/${questions.length} câu làm sai! Còn lại ${remainingPending} câu cần ôn.`;
+      }
+      if (el.btnResultMistakesNext) {
+        el.btnResultMistakesNext.classList.toggle("hidden", remainingPending === 0);
+      }
+    }
+
+    function initMistakesSystem() {
+      if (el.navTabMistakes) {
+        el.navTabMistakes.addEventListener("click", () => switchTab("mistakes"));
+      }
+      if (el.btnMistakesOpenAuth) {
+        el.btnMistakesOpenAuth.addEventListener("click", () => {
+          openAuthModal("register", "Đăng nhập hoặc đăng ký tài khoản miễn phí để bật Sổ lỗi tự động và theo dõi các chuyên đề hay sai.");
+        });
+      }
+      if (el.btnMistakesRefresh) {
+        el.btnMistakesRefresh.addEventListener("click", async () => {
+          await refreshMistakesState();
+          showCopyToast("Đã làm mới dữ liệu Sổ lỗi!");
+        });
+      }
+      if (el.mistakesFilterChips) {
+        el.mistakesFilterChips.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-mgroup]");
+          if (!btn) return;
+          mistakesState.filterGroup = btn.dataset.mgroup || "all";
+          mistakesState.visibleCount = 15;
+          renderMistakesTabUI();
+        });
+      }
+      if (el.mistakesOnlyRepeated) {
+        el.mistakesOnlyRepeated.addEventListener("change", () => {
+          mistakesState.onlyRepeated = Boolean(el.mistakesOnlyRepeated.checked);
+          mistakesState.visibleCount = 15;
+          renderMistakesTabUI();
+        });
+      }
+      if (el.mistakesLimitGroup) {
+        el.mistakesLimitGroup.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-limit]");
+          if (!btn) return;
+          mistakesState.limit = Number(btn.dataset.limit) || 10;
+          renderMistakesTabUI();
+        });
+      }
+      if (el.btnStartMistakeReview) {
+        el.btnStartMistakeReview.addEventListener("click", () => startMistakeReviewSession());
+      }
+      if (el.btnMistakesGoPro) {
+        el.btnMistakesGoPro.addEventListener("click", () => {
+          switchTab("vact");
+          setTimeout(() => promptUnlockFocus(), 120);
+        });
+      }
+      if (el.btnMistakesLoadMore) {
+        el.btnMistakesLoadMore.addEventListener("click", () => {
+          mistakesState.visibleCount += 15;
+          renderMistakesTabUI();
+        });
+      }
+      if (el.mistakesPendingList) {
+        el.mistakesPendingList.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-resolve-qid]");
+          if (!btn) return;
+          if (!state.profile || !state.profile.is_pro) return;
+          const qid = btn.dataset.resolveQid;
+          if (!qid || !window.VACT_SUPABASE) return;
+          btn.disabled = true;
+          btn.textContent = "Đang lưu…";
+          const res = await window.VACT_SUPABASE.resolveWrongQuestions([qid]);
+          if (res && res.ok) {
+            await refreshMistakesState();
+            showCopyToast("Đã đánh dấu câu này vào mục Đã vá!");
+          } else {
+            btn.disabled = false;
+            btn.textContent = "✓ Đã hiểu";
+          }
+        });
+      }
+      if (el.btnCheckMistakeAnswer) {
+        el.btnCheckMistakeAnswer.addEventListener("click", () => {
+          renderMistakeInstantFeedback(state.currentIndex);
+        });
+      }
+      if (el.btnResultBackMistakes) {
+        el.btnResultBackMistakes.addEventListener("click", () => switchTab("mistakes"));
+      }
+      if (el.btnResultMistakesNext) {
+        el.btnResultMistakesNext.addEventListener("click", () => {
+          startMistakeReviewSession({ filterGroup: "all", onlyRepeated: false, limit: mistakesState.limit });
+        });
+      }
+      if (el.btnResultReviewMistakes) {
+        el.btnResultReviewMistakes.addEventListener("click", async () => {
+          if (!state.user) {
+            openAuthModal("register", "Đăng nhập hoặc đăng ký tài khoản miễn phí để lưu và xem lại các câu vừa làm sai trong Sổ lỗi.");
+            return;
+          }
+          await refreshMistakesState();
+          switchTab("mistakes");
+        });
+      }
+    }
+
     // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
     (function initApp() {
       el.btnContactZalo.href = CONTACT_ZALO_URL;
@@ -8223,7 +9155,7 @@
           state.vactSectionKey = stSec;
         }
         const stTab = sessionStorage.getItem("vactlab_active_tab");
-        if (stTab === "quick" || stTab === "vact" || stTab === "lookup") {
+        if (stTab === "quick" || stTab === "vact" || stTab === "mistakes" || stTab === "lookup") {
           savedTab = stTab;
         }
       } catch (_) {}
@@ -8232,6 +9164,7 @@
       renderLookupConverter();
       renderUniversityList();
       initAnnotationSystem();
+      initMistakesSystem();
       if (savedTab !== "quick") {
         switchTab(savedTab);
       }
