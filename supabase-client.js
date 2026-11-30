@@ -783,6 +783,86 @@
     }
   }
 
+  /** Gửi liên kết xác nhận đặt lại mật khẩu qua Email (Supabase Auth) */
+  async function resetPasswordForEmail(email, redirectTo) {
+    const sb = getClient();
+    if (!sb) {
+      return { ok: false, error: "Không thể kết nối dịch vụ tài khoản (đang ngoại tuyến)." };
+    }
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanEmail)) {
+      return { ok: false, error: "Vui lòng nhập địa chỉ email hợp lệ." };
+    }
+
+    try {
+      const targetRedirect =
+        redirectTo ||
+        (global.location ? global.location.origin + global.location.pathname : undefined);
+      const { error } = await sb.auth.resetPasswordForEmail(cleanEmail, {
+        redirectTo: targetRedirect
+      });
+      if (error) {
+        const msg = String(error.message || "").toLowerCase();
+        if (
+          msg.includes("rate limit") ||
+          msg.includes("too many") ||
+          msg.includes("over_email_send_rate_limit") ||
+          msg.includes("for security purposes") ||
+          error.status === 429
+        ) {
+          return {
+            ok: false,
+            error: "Bạn vừa gửi yêu cầu gần đây hoặc hệ thống đang bận, vui lòng thử lại sau ít phút."
+          };
+        }
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Hoàn tất đặt mật khẩu mới khi người dùng bấm liên kết PASSWORD_RECOVERY từ Email */
+  async function completePasswordRecovery(newPassword) {
+    const sb = getClient();
+    if (!sb) {
+      return { ok: false, error: "Không thể kết nối máy chủ. Vui lòng thử lại sau." };
+    }
+    const cleanPass = String(newPassword || "");
+    if (cleanPass.length < 6) {
+      return { ok: false, error: "Mật khẩu mới phải có ít nhất 6 ký tự." };
+    }
+
+    try {
+      const { error } = await sb.auth.updateUser({ password: cleanPass });
+      if (error) {
+        const msg = String(error.message || "").toLowerCase();
+        if (msg.includes("same password") || msg.includes("different from the old")) {
+          return { ok: false, error: "Mật khẩu mới không được trùng với mật khẩu cũ của bạn." };
+        }
+        if (
+          msg.includes("session") ||
+          msg.includes("expired") ||
+          msg.includes("invalid") ||
+          msg.includes("not logged in") ||
+          msg.includes("jwt")
+        ) {
+          return {
+            ok: false,
+            expired: true,
+            error: "Liên kết đặt lại mật khẩu đã hết hạn hoặc không còn hợp lệ. Vui lòng gửi lại email khôi phục mới."
+          };
+        }
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
   global.VACT_SUPABASE = {
     isAvailable,
     getCurrentUser,
@@ -790,6 +870,8 @@
     signUp,
     signIn,
     signOut,
+    resetPasswordForEmail,
+    completePasswordRecovery,
     getProfile,
     updateProfile,
     updateAvatar,

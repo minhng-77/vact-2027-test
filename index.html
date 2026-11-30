@@ -3508,7 +3508,7 @@
         </div>
 
         <!-- 2 Tabs: Đăng nhập / Đăng ký -->
-        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200/80 gap-1 mb-4" role="tablist">
+        <div id="auth-tabs-bar" class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200/80 gap-1 mb-4" role="tablist">
           <button
             id="auth-tab-login"
             type="button"
@@ -3546,7 +3546,16 @@
             />
           </div>
           <div>
-            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu</label>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="login-password" class="block text-xs font-semibold text-slate-700">Mật khẩu</label>
+              <button
+                id="btn-open-forgot-password"
+                type="button"
+                class="text-xs font-semibold text-blue-600 hover:text-brand-900 hover:underline transition cursor-pointer"
+              >
+                Quên mật khẩu?
+              </button>
+            </div>
             <input
               id="login-password"
               type="password"
@@ -3625,6 +3634,148 @@
             class="w-full py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
           >
             Tạo tài khoản miễn phí
+          </button>
+        </form>
+
+        <!-- Form Khôi phục mật khẩu (Quên mật khẩu) -->
+        <form id="form-forgot" class="hidden space-y-3.5">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Nhập email đã đăng ký tài khoản VACTLab. Hệ thống sẽ gửi liên kết xác nhận đặt lại mật khẩu mới tới hộp thư của bạn.
+          </p>
+          <div>
+            <label for="forgot-email" class="block text-xs font-semibold text-slate-700 mb-1">Email tài khoản</label>
+            <input
+              id="forgot-email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="ban@example.com"
+              class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition"
+            />
+          </div>
+          <button
+            id="btn-submit-forgot"
+            type="submit"
+            class="w-full py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            Gửi liên kết đặt lại mật khẩu
+          </button>
+          <button
+            id="btn-back-to-login"
+            type="button"
+            class="w-full py-2.5 min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+          >
+            ← Quay lại đăng nhập
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 1B: ĐẶT MẬT KHẨU MỚI (TỪ LIÊN KẾT PASSWORD_RECOVERY)
+         ========================================================= -->
+    <div
+      id="recovery-password-modal"
+      class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recovery-modal-title"
+    >
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6 max-h-[92vh] overflow-y-auto thin-scroll">
+        <div class="flex items-start justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
+          <div>
+            <h3 id="recovery-modal-title" class="text-lg font-bold text-slate-900">
+              Đặt mật khẩu mới
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tạo mật khẩu mới cho tài khoản VACTLab của bạn (tối thiểu 6 ký tự)</p>
+          </div>
+          <button
+            id="btn-close-recovery-x"
+            type="button"
+            aria-label="Đóng cửa sổ đặt mật khẩu mới"
+            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Feedback Alert -->
+        <div id="recovery-feedback" class="hidden mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium"></div>
+
+        <!-- Nút gửi lại email khôi phục khi link hết hạn / lỗi -->
+        <div id="recovery-resend-wrap" class="hidden mb-4">
+          <button
+            id="btn-recovery-resend"
+            type="button"
+            class="w-full py-2.5 min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            Gửi lại email khôi phục mật khẩu →
+          </button>
+        </div>
+
+        <form id="form-recovery-password" class="space-y-3.5">
+          <div>
+            <label for="recovery-new-password" class="block text-xs font-semibold text-slate-700 mb-1">
+              Mật khẩu mới <span class="font-normal text-slate-400">(tối thiểu 6 ký tự)</span>
+            </label>
+            <div class="relative">
+              <input
+                id="recovery-new-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Nhập mật khẩu mới"
+                class="w-full pl-3.5 pr-11 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition"
+              />
+              <button
+                type="button"
+                data-toggle-recovery-pw="recovery-new-password"
+                aria-label="Hiện hoặc ẩn mật khẩu mới"
+                class="absolute inset-y-0 right-1 my-auto w-9 h-9 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="recovery-confirm-password" class="block text-xs font-semibold text-slate-700 mb-1">
+              Nhập lại mật khẩu mới
+            </label>
+            <div class="relative">
+              <input
+                id="recovery-confirm-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Nhập lại mật khẩu khớp ở trên"
+                class="w-full pl-3.5 pr-11 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition"
+              />
+              <button
+                type="button"
+                data-toggle-recovery-pw="recovery-confirm-password"
+                aria-label="Hiện hoặc ẩn mật khẩu xác nhận"
+                class="absolute inset-y-0 right-1 my-auto w-9 h-9 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="btn-submit-recovery"
+            type="submit"
+            class="w-full py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            Lưu mật khẩu mới
           </button>
         </form>
       </div>
@@ -5177,6 +5328,24 @@
       registerPassword: document.getElementById("register-password"),
       registerPasswordConfirm: document.getElementById("register-password-confirm"),
       btnSubmitRegister: document.getElementById("btn-submit-register"),
+      authModalTitle: document.getElementById("auth-modal-title"),
+      authTabsBar: document.getElementById("auth-tabs-bar"),
+      btnOpenForgotPassword: document.getElementById("btn-open-forgot-password"),
+      formForgot: document.getElementById("form-forgot"),
+      forgotEmail: document.getElementById("forgot-email"),
+      btnSubmitForgot: document.getElementById("btn-submit-forgot"),
+      btnBackToLogin: document.getElementById("btn-back-to-login"),
+
+      // Modal Đặt mật khẩu mới (PASSWORD_RECOVERY)
+      recoveryPasswordModal: document.getElementById("recovery-password-modal"),
+      btnCloseRecoveryX: document.getElementById("btn-close-recovery-x"),
+      recoveryFeedback: document.getElementById("recovery-feedback"),
+      recoveryResendWrap: document.getElementById("recovery-resend-wrap"),
+      btnRecoveryResend: document.getElementById("btn-recovery-resend"),
+      formRecoveryPassword: document.getElementById("form-recovery-password"),
+      recoveryNewPassword: document.getElementById("recovery-new-password"),
+      recoveryConfirmPassword: document.getElementById("recovery-confirm-password"),
+      btnSubmitRecovery: document.getElementById("btn-submit-recovery"),
 
       // Modal Hồ sơ & Lịch sử làm bài
       profileModal: document.getElementById("profile-modal"),
@@ -6224,12 +6393,61 @@
       }
     }
 
-    // --- Modal Đăng nhập / Đăng ký ---
+    // --- Modal Đăng nhập / Đăng ký / Quên mật khẩu ---
+    let forgotCooldownTimer = null;
+    let forgotCooldownRemaining = 0;
+
+    function syncForgotSubmitButton() {
+      if (!el.btnSubmitForgot) return;
+      if (forgotCooldownRemaining > 0) {
+        el.btnSubmitForgot.disabled = true;
+        el.btnSubmitForgot.textContent = `Gửi lại sau ${forgotCooldownRemaining}s…`;
+      } else {
+        el.btnSubmitForgot.disabled = false;
+        el.btnSubmitForgot.textContent = "Gửi liên kết đặt lại mật khẩu";
+      }
+    }
+
+    function startForgotCooldown(seconds = 60) {
+      if (forgotCooldownTimer) {
+        clearInterval(forgotCooldownTimer);
+        forgotCooldownTimer = null;
+      }
+      forgotCooldownRemaining = seconds;
+      syncForgotSubmitButton();
+      forgotCooldownTimer = setInterval(() => {
+        forgotCooldownRemaining -= 1;
+        if (forgotCooldownRemaining <= 0) {
+          forgotCooldownRemaining = 0;
+          clearInterval(forgotCooldownTimer);
+          forgotCooldownTimer = null;
+        }
+        syncForgotSubmitButton();
+      }, 1000);
+    }
+
     function setAuthModalTab(tab) {
       state.authModalTab = tab;
       el.authFeedback.classList.add("hidden");
       const activeCls = "py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer";
       const idleCls = "py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer";
+
+      if (tab === "forgot") {
+        if (el.authModalTitle) el.authModalTitle.textContent = "Khôi phục mật khẩu";
+        if (el.authTabsBar) el.authTabsBar.classList.add("hidden");
+        el.formLogin.classList.add("hidden");
+        el.formRegister.classList.add("hidden");
+        if (el.formForgot) el.formForgot.classList.remove("hidden");
+        if (el.forgotEmail && el.loginEmail && !el.forgotEmail.value.trim() && el.loginEmail.value.trim()) {
+          el.forgotEmail.value = el.loginEmail.value.trim();
+        }
+        syncForgotSubmitButton();
+        return;
+      }
+
+      if (el.authModalTitle) el.authModalTitle.textContent = "Tài khoản VACTLab";
+      if (el.authTabsBar) el.authTabsBar.classList.remove("hidden");
+      if (el.formForgot) el.formForgot.classList.add("hidden");
 
       if (tab === "register") {
         el.authTabLogin.className = idleCls;
@@ -6266,13 +6484,134 @@
       }
       el.authModal.classList.remove("hidden");
       setTimeout(() => {
-        if (defaultTab === "register") el.registerName.focus();
-        else el.loginEmail.focus();
+        if (defaultTab === "register" && el.registerName) el.registerName.focus();
+        else if (defaultTab === "forgot" && el.forgotEmail) el.forgotEmail.focus();
+        else if (el.loginEmail) el.loginEmail.focus();
       }, 50);
     }
 
     function closeAuthModal() {
       el.authModal.classList.add("hidden");
+    }
+
+    async function handleForgotPasswordSubmit(e) {
+      e.preventDefault();
+      if (forgotCooldownRemaining > 0) return;
+
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable() || typeof sb.resetPasswordForEmail !== "function") {
+        showAuthFeedback("Không thể kết nối máy chủ tài khoản. Vui lòng kiểm tra kết nối mạng.", false);
+        return;
+      }
+
+      const emailVal = el.forgotEmail ? el.forgotEmail.value.trim() : "";
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailVal)) {
+        showAuthFeedback("Vui lòng nhập địa chỉ email hợp lệ.", false);
+        if (el.forgotEmail) el.forgotEmail.focus();
+        return;
+      }
+
+      el.btnSubmitForgot.disabled = true;
+      el.btnSubmitForgot.textContent = "Đang gửi liên kết…";
+      const redirectTo = window.location.origin + window.location.pathname;
+      const res = await sb.resetPasswordForEmail(emailVal, redirectTo);
+
+      if (!res.ok) {
+        syncForgotSubmitButton();
+        showAuthFeedback(
+          res.error || "Bạn vừa gửi yêu cầu gần đây hoặc hệ thống đang bận, vui lòng thử lại sau ít phút.",
+          false
+        );
+        return;
+      }
+
+      showAuthFeedback(
+        "Đã gửi liên kết đặt lại mật khẩu tới email của bạn. Vui lòng kiểm tra hộp thư đến (và cả mục Spam/Quảng cáo).",
+        true
+      );
+      startForgotCooldown(60);
+    }
+
+    // --- Modal Đặt mật khẩu mới (PASSWORD_RECOVERY từ Email) ---
+    function showRecoveryFeedback(msg, isSuccess, showResend = false) {
+      if (!el.recoveryFeedback) return;
+      el.recoveryFeedback.textContent = msg;
+      el.recoveryFeedback.className = isSuccess
+        ? "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800"
+        : "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-700";
+      el.recoveryFeedback.classList.remove("hidden");
+      if (el.recoveryResendWrap) {
+        el.recoveryResendWrap.classList.toggle("hidden", !showResend);
+      }
+    }
+
+    function openRecoveryPasswordModal() {
+      if (!el.recoveryPasswordModal) return;
+      state.isPasswordRecoveryActive = true;
+      closeAuthModal();
+      if (el.formRecoveryPassword) el.formRecoveryPassword.reset();
+      if (el.recoveryFeedback) el.recoveryFeedback.classList.add("hidden");
+      if (el.recoveryResendWrap) el.recoveryResendWrap.classList.add("hidden");
+      if (el.recoveryNewPassword) el.recoveryNewPassword.type = "password";
+      if (el.recoveryConfirmPassword) el.recoveryConfirmPassword.type = "password";
+      el.recoveryPasswordModal.classList.remove("hidden");
+      setTimeout(() => {
+        if (el.recoveryNewPassword) el.recoveryNewPassword.focus();
+      }, 60);
+    }
+
+    function closeRecoveryPasswordModal() {
+      state.isPasswordRecoveryActive = false;
+      if (el.recoveryPasswordModal) {
+        el.recoveryPasswordModal.classList.add("hidden");
+      }
+    }
+
+    async function handleRecoveryPasswordSubmit(e) {
+      e.preventDefault();
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !sb.isAvailable() || typeof sb.completePasswordRecovery !== "function") {
+        showRecoveryFeedback("Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.", false, false);
+        return;
+      }
+
+      const newPw = el.recoveryNewPassword ? el.recoveryNewPassword.value : "";
+      const confirmPw = el.recoveryConfirmPassword ? el.recoveryConfirmPassword.value : "";
+
+      if (newPw.length < 6) {
+        showRecoveryFeedback("Mật khẩu mới phải có ít nhất 6 ký tự.", false, false);
+        if (el.recoveryNewPassword) el.recoveryNewPassword.focus();
+        return;
+      }
+      if (newPw !== confirmPw) {
+        showRecoveryFeedback("Hai ô mật khẩu mới chưa khớp nhau. Vui lòng kiểm tra lại.", false, false);
+        if (el.recoveryConfirmPassword) el.recoveryConfirmPassword.focus();
+        return;
+      }
+
+      el.btnSubmitRecovery.disabled = true;
+      el.btnSubmitRecovery.textContent = "Đang lưu mật khẩu…";
+      const res = await sb.completePasswordRecovery(newPw);
+      el.btnSubmitRecovery.disabled = false;
+      el.btnSubmitRecovery.textContent = "Lưu mật khẩu mới";
+
+      if (!res.ok) {
+        showRecoveryFeedback(
+          res.error || "Liên kết đặt lại mật khẩu đã hết hạn hoặc không hợp lệ. Vui lòng gửi lại email khôi phục.",
+          false,
+          true
+        );
+        return;
+      }
+
+      closeRecoveryPasswordModal();
+      try {
+        window.history.replaceState(null, "", window.location.pathname);
+      } catch (_) {}
+      await syncAuthAndProfile();
+      switchTab("quick");
+      showCopyToast("Đổi mật khẩu thành công! Bạn đã được đăng nhập.", 3600);
     }
 
     async function handleLoginSubmit(e) {
@@ -10101,6 +10440,56 @@
     el.authTabRegister.addEventListener("click", () => setAuthModalTab("register"));
     el.formLogin.addEventListener("submit", handleLoginSubmit);
     el.formRegister.addEventListener("submit", handleRegisterSubmit);
+    if (el.btnOpenForgotPassword) {
+      el.btnOpenForgotPassword.addEventListener("click", () => {
+        setAuthModalTab("forgot");
+        setTimeout(() => {
+          if (el.forgotEmail) el.forgotEmail.focus();
+        }, 40);
+      });
+    }
+    if (el.btnBackToLogin) {
+      el.btnBackToLogin.addEventListener("click", () => {
+        setAuthModalTab("login");
+        setTimeout(() => {
+          if (el.loginEmail) el.loginEmail.focus();
+        }, 40);
+      });
+    }
+    if (el.formForgot) {
+      el.formForgot.addEventListener("submit", handleForgotPasswordSubmit);
+    }
+    if (el.btnCloseRecoveryX) {
+      el.btnCloseRecoveryX.addEventListener("click", closeRecoveryPasswordModal);
+    }
+    if (el.recoveryPasswordModal) {
+      el.recoveryPasswordModal.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("button[data-toggle-recovery-pw]");
+        if (toggleBtn) {
+          const inputId = toggleBtn.dataset.toggleRecoveryPw;
+          const targetInput = inputId ? document.getElementById(inputId) : null;
+          if (targetInput) {
+            const isHidden = targetInput.type === "password";
+            targetInput.type = isHidden ? "text" : "password";
+            toggleBtn.classList.toggle("text-brand-900", isHidden);
+          }
+          return;
+        }
+        if (e.target === el.recoveryPasswordModal) closeRecoveryPasswordModal();
+      });
+    }
+    if (el.btnRecoveryResend) {
+      el.btnRecoveryResend.addEventListener("click", () => {
+        closeRecoveryPasswordModal();
+        openAuthModal(
+          "forgot",
+          "Nhập lại địa chỉ email tài khoản để nhận liên kết đặt lại mật khẩu mới."
+        );
+      });
+    }
+    if (el.formRecoveryPassword) {
+      el.formRecoveryPassword.addEventListener("submit", handleRecoveryPasswordSubmit);
+    }
     el.btnLogout.addEventListener("click", handleLogout);
 
     // Sự kiện Modal Hồ sơ & Lịch sử làm bài (Modal Cài đặt được gắn trong initSettingsSystem)
@@ -12444,24 +12833,45 @@
         el.screenStart.classList.add("hidden");
         if (el.screenHome) el.screenHome.classList.add("hidden");
         setTimeout(() => {
-          if (!state.hasInitialAuthRouted && !state.hasSavedTabOnBoot) {
+          if (!state.hasInitialAuthRouted && !state.hasSavedTabOnBoot && !state.isPasswordRecoveryActive) {
             switchTab("home", { skipPersist: true });
           }
         }, 900);
       }
 
+      // Kiểm tra trường hợp người dùng bấm vào liên kết khôi phục mật khẩu đã hết hạn trên URL hash
+      try {
+        const hashParams = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
+        const hashErrCode = String(hashParams.get("error_code") || "").toLowerCase();
+        const hashErrDesc = String(hashParams.get("error_description") || "").toLowerCase();
+        if (hashErrCode === "otp_expired" || (hashParams.get("error") && hashErrDesc.includes("expired"))) {
+          window.history.replaceState(null, "", window.location.pathname);
+          openAuthModal(
+            "forgot",
+            "Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng. Vui lòng nhập email để gửi liên kết mới."
+          );
+        }
+      } catch (_) {}
+
       if (hasSupabase) {
-        syncAuthAndProfile();
         window.VACT_SUPABASE.onAuthStateChange((event) => {
+          if (event === "PASSWORD_RECOVERY") {
+            state.hasInitialAuthRouted = true;
+            openRecoveryPasswordModal();
+            return;
+          }
           if (
             event === "SIGNED_IN" ||
             event === "SIGNED_OUT" ||
             event === "USER_UPDATED" ||
             event === "TOKEN_REFRESHED"
           ) {
-            setTimeout(() => syncAuthAndProfile(), 0);
+            if (!state.isPasswordRecoveryActive) {
+              setTimeout(() => syncAuthAndProfile(), 0);
+            }
           }
         });
+        syncAuthAndProfile();
       }
     })();
   </script>
