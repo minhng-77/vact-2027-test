@@ -2881,8 +2881,41 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tổng hợp dựa trên độ chính xác và nhịp độ phân bổ thời gian thực tế</p>
           </div>
 
-          <div id="diagnosis-content" class="space-y-3 text-sm text-slate-700 leading-relaxed">
-            <!-- Rendered by JS -->
+          <div class="relative">
+            <div id="diagnosis-content" class="space-y-3 text-sm text-slate-700 leading-relaxed transition">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div
+              id="diagnosis-guest-overlay"
+              class="hidden absolute inset-0 z-10 flex items-center justify-center p-3.5 sm:p-6"
+            >
+              <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl p-5 sm:p-6 text-center space-y-3">
+                <div class="w-11 h-11 mx-auto rounded-2xl bg-brand-50 border border-brand-200 text-brand-900 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
+                    Đăng nhập để sử dụng tính năng
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Đăng nhập tài khoản miễn phí để xem nhận xét học thuật chi tiết, định hướng ôn tập và đánh giá nhịp độ thời gian.
+                  </p>
+                </div>
+                <div class="pt-0.5">
+                  <button
+                    id="btn-diagnosis-guest-login"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                  >
+                    <span>Đăng nhập / Đăng ký miễn phí</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2994,8 +3027,41 @@
             </div>
           </div>
 
-          <div id="review-list" class="space-y-4">
-            <!-- Rendered by JS -->
+          <div class="relative">
+            <div id="review-list" class="space-y-4 transition">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div
+              id="review-guest-overlay"
+              class="hidden absolute inset-0 z-10 flex items-center justify-center p-3.5 sm:p-6"
+            >
+              <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl p-5 sm:p-6 text-center space-y-3">
+                <div class="w-11 h-11 mx-auto rounded-2xl bg-brand-50 border border-brand-200 text-brand-900 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
+                    Đăng nhập để xem lời giải chi tiết
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Bạn có thể xem câu đúng, sai hoặc chưa làm ở bảng trên. Đăng nhập tài khoản miễn phí để mở khóa đáp án chuẩn, lời giải chi tiết và lưu câu sai vào Sổ lỗi.
+                  </p>
+                </div>
+                <div class="pt-0.5">
+                  <button
+                    id="btn-review-guest-login"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                  >
+                    <span>Đăng nhập / Đăng ký miễn phí</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -5784,10 +5850,17 @@
         if (isViewingQuickResult) {
           renderReviewList();
           renderQuickResultTierBar();
+          if (typeof syncResultGuestLocks === "function") syncResultGuestLocks();
           if (flushed) {
             showCopyToast("Đã mở khóa toàn bộ lời giải chi tiết & lưu kết quả vào lịch sử!");
           }
+        } else if (isViewingResult && state.isSubmitted) {
+          if (typeof syncResultGuestLocks === "function") syncResultGuestLocks();
         }
+      } else if (isViewingResult && state.isSubmitted) {
+        renderReviewList();
+        renderQuickResultTierBar();
+        if (typeof syncResultGuestLocks === "function") syncResultGuestLocks();
       }
 
       // Nạp lịch sử làm bài để hiển thị điểm cao nhất & số lần làm ngay trên thẻ đề trong Phòng Đề
@@ -8441,7 +8514,7 @@
           el.btnRetakeLabel.textContent = "Làm lại đề này";
           if (el.resultMistakesSummaryBanner) el.resultMistakesSummaryBanner.classList.add("hidden");
         } else {
-          el.monetizationCtaCard.classList.remove("hidden");
+          el.monetizationCtaCard.classList.toggle("hidden", !state.user);
           el.btnBackVact.classList.add("hidden");
           el.btnRetakeLabel.textContent = "Làm lại bài kiểm tra";
           if (el.resultMistakesSummaryBanner) el.resultMistakesSummaryBanner.classList.add("hidden");
@@ -8462,6 +8535,7 @@
         // 8. Render Detailed Answer Review & Quick Test Tier Bar
         renderReviewList();
         renderQuickResultTierBar();
+        syncResultGuestLocks();
 
         // 9. Đồng bộ Supabase: lưu lịch sử bài thi & tự động ghi/vá câu sai vào bảng wrong_questions
         if (state.activeMode === "mistakes") {
@@ -8532,6 +8606,66 @@
         showScreen("result");
       } catch (err) {
         console.error("Lỗi khi chấm bài:", err);
+      }
+    }
+
+    /** Làm mờ & khóa Nhận xét học thuật, Lời giải chi tiết và ẩn khung mua PRO đối với khách chưa đăng nhập */
+    function syncResultGuestLocks() {
+      const isGuest = !state.user;
+      const diagBody = el.diagnosisContent;
+      const diagOverlay = document.getElementById("diagnosis-guest-overlay");
+      const diagBtn = document.getElementById("btn-diagnosis-guest-login");
+      const reviewBody = el.reviewList;
+      const reviewOverlay = document.getElementById("review-guest-overlay");
+      const reviewBtn = document.getElementById("btn-review-guest-login");
+
+      if (diagBody) {
+        diagBody.classList.toggle("blur-[5px]", isGuest);
+        diagBody.classList.toggle("opacity-55", isGuest);
+        diagBody.classList.toggle("pointer-events-none", isGuest);
+        diagBody.classList.toggle("select-none", isGuest);
+        diagBody.classList.toggle("min-h-[250px]", isGuest);
+        if (isGuest) diagBody.setAttribute("aria-hidden", "true");
+        else diagBody.removeAttribute("aria-hidden");
+      }
+      if (diagOverlay) {
+        diagOverlay.classList.toggle("hidden", !isGuest);
+      }
+      if (diagBtn && !diagBtn.dataset.bound) {
+        diagBtn.dataset.bound = "1";
+        diagBtn.addEventListener("click", () => {
+          openAuthModal(
+            "register",
+            "Đăng nhập tài khoản miễn phí để xem nhận xét học thuật, lời giải chi tiết và lưu lịch sử điểm."
+          );
+        });
+      }
+
+      if (reviewBody) {
+        reviewBody.classList.toggle("blur-[5px]", isGuest);
+        reviewBody.classList.toggle("opacity-55", isGuest);
+        reviewBody.classList.toggle("pointer-events-none", isGuest);
+        reviewBody.classList.toggle("select-none", isGuest);
+        reviewBody.classList.toggle("min-h-[260px]", isGuest);
+        if (isGuest) reviewBody.setAttribute("aria-hidden", "true");
+        else reviewBody.removeAttribute("aria-hidden");
+      }
+      if (reviewOverlay) {
+        reviewOverlay.classList.toggle("hidden", !isGuest);
+      }
+      if (reviewBtn && !reviewBtn.dataset.bound) {
+        reviewBtn.dataset.bound = "1";
+        reviewBtn.addEventListener("click", () => {
+          openAuthModal(
+            "register",
+            "Đăng nhập tài khoản miễn phí để xem đối chiếu đáp án chuẩn, lời giải chi tiết từng câu và lưu câu sai vào Sổ lỗi."
+          );
+        });
+      }
+
+      if (el.monetizationCtaCard) {
+        const shouldShowCta = state.activeMode === "quick" && Boolean(state.user);
+        el.monetizationCtaCard.classList.toggle("hidden", !shouldShowCta);
       }
     }
 
