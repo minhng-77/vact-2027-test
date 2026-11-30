@@ -656,18 +656,40 @@
     }
   }
 
-  /** Đổi mật khẩu tài khoản hiện tại qua Supabase Auth */
-  async function updatePassword(newPassword) {
+  /** Đổi mật khẩu tài khoản hiện tại qua Supabase Auth (bắt buộc xác thực mật khẩu hiện tại) */
+  async function updatePassword(currentPassword, newPassword) {
     const sb = getClient();
     if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+
+    const cleanCurrent = String(currentPassword || "");
     const cleanPass = String(newPassword || "");
+
+    if (!cleanCurrent) {
+      return { ok: false, error: "Vui lòng nhập mật khẩu hiện tại." };
+    }
     if (cleanPass.length < 6) {
       return { ok: false, error: "Mật khẩu mới phải có ít nhất 6 ký tự." };
+    }
+    if (cleanCurrent === cleanPass) {
+      return { ok: false, error: "Mật khẩu mới không được trùng với mật khẩu hiện tại." };
     }
 
     try {
       const user = await getCurrentUser();
-      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+      if (!user || !user.email) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      // Xác thực mật khẩu hiện tại trước khi cho phép đổi mật khẩu mới
+      const { error: verifyErr } = await sb.auth.signInWithPassword({
+        email: user.email,
+        password: cleanCurrent
+      });
+      if (verifyErr) {
+        const vMsg = String(verifyErr.message || "").toLowerCase();
+        if (vMsg.includes("rate limit") || vMsg.includes("too many")) {
+          return { ok: false, error: "Bạn thử quá nhiều lần. Vui lòng đợi vài phút rồi thử lại." };
+        }
+        return { ok: false, error: "Mật khẩu hiện tại không đúng. Vui lòng kiểm tra lại." };
+      }
 
       const { error } = await sb.auth.updateUser({ password: cleanPass });
       if (error) {
