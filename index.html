@@ -502,19 +502,6 @@
               </span>
             </button>
             <button
-              id="nav-tab-arena"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap shrink-0 snap-center"
-            >
-              <span class="w-1.5 h-1.5 rounded-full bg-violet-500 sm:hidden shrink-0" aria-hidden="true"></span>
-              <span>Đấu trường</span>
-              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[9px] font-bold shrink-0">
-                Sắp mở
-              </span>
-            </button>
-            <button
               id="nav-tab-mistakes"
               type="button"
               role="tab"
@@ -528,6 +515,15 @@
               <span id="nav-mistakes-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold tabular-nums shrink-0">
                 0
               </span>
+            </button>
+            <button
+              id="nav-tab-arena"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap shrink-0 snap-center"
+            >
+              <span>Đấu trường tri thức</span>
             </button>
             <button
               id="nav-tab-lookup"
@@ -908,21 +904,21 @@
           </div>
         </div>
 
-        <!-- Dải giới thiệu nổi bật: Đấu trường Online & Chấm điểm IRT (Sắp ra mắt) -->
+        <!-- Dải giới thiệu nổi bật: Đấu trường tri thức & Chấm điểm IRT -->
         <div class="rounded-2xl bg-white border border-violet-200 p-5 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 vact-reveal">
           <div class="space-y-2.5 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-100 border border-violet-200 text-violet-700 text-[11px] font-bold">
                 <span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>
-                <span>Sắp ra mắt</span>
+                <span>Mùa thi V-ACT 2027</span>
               </span>
-              <span class="text-xs font-semibold text-slate-500">Độc quyền cho các đợt thi tập trung mùa thi 2027</span>
+              <span class="text-xs font-semibold text-slate-500">Thi thử tập trung theo từng đợt &amp; Bảng xếp hạng riêng</span>
             </div>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
-              Đấu trường Online &amp; Chấm điểm IRT (3PL-MAP)
+              Đấu trường tri thức &amp; Chấm điểm IRT (3PL-MAP)
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Thi thử tập trung miễn phí theo khung giờ vàng cùng hàng nghìn thí sinh toàn quốc, chấm điểm theo mô hình <strong>IRT 3 tham số</strong> (độ khó thực nghiệm, độ phân biệt, khử đoán mò) và cập nhật Bảng xếp hạng Top % Real-time.
+              Thi thử tập trung miễn phí theo khung giờ vàng cùng hàng nghìn thí sinh toàn quốc, chấm điểm theo mô hình <strong>IRT 3 tham số</strong> và cập nhật Bảng xếp hạng riêng cho từng đợt thi.
             </p>
           </div>
           <div class="shrink-0">
@@ -931,7 +927,7 @@
               data-home-tab="arena"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-800 font-bold text-xs sm:text-sm transition cursor-pointer"
             >
-              <span>Xem trước Đấu trường &amp; Công thức IRT</span>
+              <span>Vào Đấu trường tri thức</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -1672,144 +1668,88 @@
     </section>
 
     <!-- =========================================================
-         MÀN HÌNH 1B-PLUS: TAB ĐẤU TRƯỜNG ONLINE (ĐANG PHÁT TRIỂN • IRT)
+         MÀN HÌNH 1D: TAB ĐẤU TRƯỜNG TRI THỨC (THI TẬP TRUNG & XẾP HẠNG TỪNG ĐỢT)
          ========================================================= -->
-    <section id="screen-arena" class="hidden flex-1 px-3.5 py-6 sm:px-5 sm:py-8">
-      <div class="max-w-5xl mx-auto space-y-6">
+    <section id="screen-arena" class="hidden flex-1 px-3.5 py-5 sm:px-5 sm:py-8">
+      <div class="max-w-5xl mx-auto space-y-5 sm:space-y-6">
 
-        <!-- 1. Banner đầu trang -->
-        <div class="rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#312E81] text-white p-5 sm:p-8 lg:p-10 shadow-lg border border-slate-800 relative overflow-hidden">
+        <!-- 1. Banner tổng quan tinh gọn (Gom tiêu đề + 3 điểm nhấn thành 1 khối duy nhất) -->
+        <div class="rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#312E81] text-white p-5 sm:p-7 shadow-lg border border-slate-800 relative overflow-hidden">
           <div class="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
-          <div class="relative space-y-3.5 sm:space-y-4 max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-violet-200 text-[11px] sm:text-xs font-bold tracking-wide">
-              <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse shrink-0"></span>
-              <span>Đang phát triển • Sắp ra mắt mùa thi 2027</span>
+          <div class="relative space-y-4 sm:space-y-5">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100 text-[11px] sm:text-xs font-bold tracking-wide">
+                <span>🏆 Đấu trường tri thức • Mùa thi V-ACT 2027</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+                Đấu trường tri thức — Thi thử tập trung &amp; Xếp hạng từng đợt thi
+              </h1>
+              <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                Mở giới hạn các đợt thi thử miễn phí trước kỳ thi chính thức ĐHQG-HCM, chấm điểm chuẩn hóa IRT (3PL-MAP) và xếp hạng riêng cho từng đợt.
+              </p>
             </div>
-            <h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug sm:leading-tight">
-              Đấu trường V-ACT Online — Thi thử tập trung &amp; Xếp hạng toàn quốc
-            </h1>
-            <p class="text-xs sm:text-base text-blue-100/90 leading-relaxed">
-              Mở giới hạn các đợt thi thử miễn phí vào những cột mốc quan trọng trước kỳ thi chính thức. Toàn bộ bài thi được chấm điểm theo mô hình IRT chuẩn hóa sát đề thi thật ĐHQG-HCM và xếp hạng trực tiếp.
-            </p>
+
+            <!-- 3 điểm nhấn gom gọn trong cùng Banner -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+              <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-3 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">🗓️</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-white">Mở miễn phí theo đợt</div>
+                  <p class="text-[11px] text-blue-100/85 mt-0.5 leading-snug">Thi đồng loạt theo khung giờ vàng Đợt 1, Đợt 2 cho toàn bộ học sinh.</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-3 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">📐</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-white">Chấm điểm IRT (3PL-MAP)</div>
+                  <p class="text-[11px] text-blue-100/85 mt-0.5 leading-snug">Áp dụng riêng cho Đấu trường theo độ khó &amp; phân biệt thực nghiệm.</p>
+                </div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-3 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">🏅</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-white">Xếp hạng riêng từng đợt</div>
+                  <p class="text-[11px] text-blue-100/85 mt-0.5 leading-snug">Bảng xếp hạng Real-time thang 1.200 &amp; Top % riêng cho mỗi đợt thi.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 2. 3 thẻ điểm nhấn (3 cột trên desktop) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 flex items-center justify-center text-lg font-bold">
-              🗓️
-            </div>
-            <h2 class="text-base font-bold text-slate-900">Đề thi mở giới hạn miễn phí</h2>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Tổ chức thi đồng loạt theo khung giờ vàng vào các dịp gần thi (Đợt 1, Đợt 2), mở miễn phí cho toàn bộ cộng đồng học sinh.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
-            <div class="w-10 h-10 rounded-xl bg-violet-50 border border-violet-200 text-violet-700 flex items-center justify-center text-lg font-bold">
-              📐
-            </div>
-            <h2 class="text-base font-bold text-slate-900">Chấm điểm mô hình IRT (3PL-MAP)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Điểm số không chia đều 10 điểm/câu mà tính theo độ khó thực nghiệm, độ phân biệt câu hỏi và hệ số chống đoán mò — sát nhất với cách chấm ĐHQG-HCM.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-lg font-bold">
-              🏆
-            </div>
-            <h2 class="text-base font-bold text-slate-900">Bảng xếp hạng Real-time</h2>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Xếp hạng theo tổng điểm 1.200 và từng phần thi, giúp thí sinh biết chính xác vị trí phần trăm (Top %) của mình so với cả nước.
-            </p>
-          </div>
-        </div>
-
-        <!-- 3. Khối minh bạch "Công thức tính điểm IRT-VACTLab" -->
-        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-7 shadow-xs space-y-4 sm:space-y-5">
+        <!-- 2. Các đợt thi đang mở hiện tại (Render động theo ARENA_ROUNDS) -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-violet-700">Học thuật &amp; Minh bạch</div>
-              <h2 class="text-base sm:text-xl font-extrabold text-slate-900 mt-0.5">
-                Công thức tính điểm IRT-VACTLab (Mô hình 3 tham số)
-              </h2>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Các đợt thi đang mở hiện tại</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Danh sách các đợt thi tập trung đang mở cổng trên Đấu trường tri thức</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-bold">
-              3PL-MAP Psychometrics
+            <span id="arena-rounds-count-badge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold tabular-nums">
+              0 đợt đang mở
             </span>
           </div>
 
-          <!-- Khung công thức chính -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-            <div class="lg:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-5 flex flex-col justify-center space-y-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Xác suất trả lời đúng câu i của thí sinh năng lực θ
-              </div>
-              <div class="overflow-x-auto no-scrollbar rounded-lg bg-white border border-slate-200 px-3 py-2.5">
-                <div class="font-mono text-xs sm:text-base font-bold text-brand-900 whitespace-nowrap">
-                  P<sub>i</sub>(θ) = c<sub>i</sub> + (1 − c<sub>i</sub>) / (1 + e<sup>−1.702 · a<sub>i</sub> · (θ − b<sub>i</sub>)</sup>)
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 pt-0.5 text-xs">
-                <div class="rounded-lg bg-white border border-slate-200 p-2.5">
-                  <div class="font-mono font-bold text-brand-900">b<sub>i</sub> (Độ khó)</div>
-                  <div class="text-slate-600 mt-0.5 leading-snug">Độ khó thực nghiệm theo tỷ lệ làm đúng của thí sinh đợt thi.</div>
-                </div>
-                <div class="rounded-lg bg-white border border-slate-200 p-2.5">
-                  <div class="font-mono font-bold text-brand-900">a<sub>i</sub> (Phân biệt)</div>
-                  <div class="text-slate-600 mt-0.5 leading-snug">Khả năng phân hóa giữa nhóm thí sinh năng lực cao và thấp.</div>
-                </div>
-                <div class="rounded-lg bg-white border border-slate-200 p-2.5">
-                  <div class="font-mono font-bold text-brand-900">c<sub>i</sub> = 0,20</div>
-                  <div class="text-slate-600 mt-0.5 leading-snug">Hệ số khử đoán mò cho câu trắc nghiệm 4 lựa chọn.</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
-              <div class="space-y-2">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Quy đổi về thang điểm chuẩn 1.200
-                </div>
-                <div class="font-mono text-base sm:text-lg font-extrabold text-emerald-700">
-                  Điểm V-ACT = 680 + 140 · θ̂
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Sau khi ước lượng năng lực hậu nghiệm <strong>θ̂</strong> bằng phương pháp MAP, điểm số được chuẩn hóa khớp phổ điểm trung bình <strong>~680</strong> và độ lệch chuẩn <strong>~140</strong> của kỳ thi thật ĐHQG-HCM.
-                </p>
-              </div>
-              <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-500 tabular-nums">
-                <span>Trung bình: <strong class="text-slate-800">~680</strong></span>
-                <span>Độ lệch chuẩn: <strong class="text-slate-800">~140</strong></span>
-                <span>Thang tối đa: <strong class="text-slate-800">1.200</strong></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Ghi chú phạm vi áp dụng độc quyền IRT -->
-          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 sm:p-4 flex items-start gap-2.5 text-xs sm:text-[13px] text-amber-900 leading-relaxed">
-            <span class="text-base leading-none shrink-0 mt-0.5" aria-hidden="true">ℹ️</span>
-            <p>
-              <strong>Lưu ý:</strong> Mô hình chấm điểm IRT chỉ áp dụng độc quyền cho các đợt thi tập trung tại <strong>Đấu trường Online</strong> (nơi có đủ dữ liệu đồng bộ từ đông đảo thí sinh để ước lượng chính xác độ khó và độ phân biệt từng câu). Các bài luyện riêng lẻ tại <strong>Phòng Đề</strong> và <strong>Test nhanh</strong> vẫn giữ thang điểm chuẩn hóa trực tiếp để học sinh dễ tự theo dõi tiến độ.
-            </p>
-          </div>
+          <div id="arena-rounds-container"></div>
         </div>
 
-        <!-- 4. Khung xem trước Bảng xếp hạng (Preview mờ nhẹ / Mockup) -->
-        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-7 shadow-xs space-y-4 sm:space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- 3. Bảng xếp hạng riêng cho từng đợt thi -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Xem trước Bảng xếp hạng Đấu trường</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Cập nhật trực tiếp theo tổng điểm IRT (thang 1.200) và bách phân vị toàn quốc</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Bảng xếp hạng theo từng đợt thi</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Mỗi đợt thi có bảng xếp hạng riêng theo tổng điểm IRT (thang 1.200) &amp; Top % toàn quốc</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
-              Bản xem trước
-            </span>
+            <div class="w-full sm:w-auto sm:min-w-[220px]">
+              <label for="arena-leaderboard-round-select" class="sr-only">Chọn đợt thi xem bảng xếp hạng</label>
+              <select
+                id="arena-leaderboard-round-select"
+                class="w-full px-3 py-2 min-h-[40px] rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-base sm:text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+              >
+                <option value="">Chưa có đợt thi nào được mở</option>
+              </select>
+            </div>
           </div>
 
-          <div class="relative min-h-[210px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <div id="arena-leaderboard-container" class="relative min-h-[210px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
             <!-- 3 dòng Top 1-3 minh họa làm mờ nhẹ -->
             <div class="divide-y divide-slate-200/80 blur-[1.5px] opacity-70 select-none pointer-events-none">
               <div class="px-3 py-3 sm:px-4 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3 bg-white/70">
@@ -1855,11 +1795,11 @@
               </div>
             </div>
 
-            <!-- Lớp phủ thông báo kích hoạt -->
+            <!-- Lớp phủ thông báo theo từng đợt -->
             <div class="absolute inset-0 flex items-center justify-center p-3.5 sm:p-4 bg-slate-900/15 backdrop-blur-[1px]">
               <div class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-md text-center max-w-md">
                 <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                  Bảng xếp hạng sẽ tự động kích hoạt khi Đợt thi thử Đấu trường đầu tiên mở cổng
+                  Bảng xếp hạng riêng của từng đợt thi sẽ tự động hiển thị ngay khi đợt thi đó mở cổng
                 </p>
               </div>
             </div>
@@ -3033,13 +2973,13 @@
                 </button>
               </li>
               <li>
-                <button type="button" data-footer-tab="arena" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
-                  Đấu trường Online <span class="text-[10px] font-bold text-violet-700">(Sắp mở)</span>
+                <button type="button" data-footer-tab="mistakes" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                  Sổ lỗi &amp; Ôn câu sai
                 </button>
               </li>
               <li>
-                <button type="button" data-footer-tab="mistakes" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
-                  Sổ lỗi &amp; Ôn câu sai
+                <button type="button" data-footer-tab="arena" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                  Đấu trường tri thức
                 </button>
               </li>
               <li>
@@ -11381,6 +11321,84 @@
       syncHomeProCta();
     }
 
+    // =========================================================================
+    // HỆ THỐNG ĐẤU TRƯỜNG TRI THỨC (ĐỢT THI ĐANG MỞ & BẢNG XẾP HẠNG TỪNG ĐỢT)
+    // =========================================================================
+    // Khi mở 1 đợt thi mới, chỉ cần thêm object vào mảng ARENA_ROUNDS bên dưới:
+    // { id: "dot-01", title: "Đợt thi thử số 01 — V-ACT 2027", timeRange: "20:00 – 22:30 • Chủ nhật", questionCount: 120, durationMin: 150, status: "open" }
+    const ARENA_ROUNDS = [];
+
+    function renderArenaSection() {
+      const container = document.getElementById("arena-rounds-container");
+      const badge = document.getElementById("arena-rounds-count-badge");
+      const roundSelect = document.getElementById("arena-leaderboard-round-select");
+      if (!container) return;
+
+      const activeRounds = ARENA_ROUNDS.filter((r) => r && r.status === "open");
+
+      if (badge) {
+        if (activeRounds.length > 0) {
+          badge.textContent = `${activeRounds.length} đợt đang mở`;
+          badge.className = "px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tabular-nums";
+        } else {
+          badge.textContent = "0 đợt đang mở";
+          badge.className = "px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold tabular-nums";
+        }
+      }
+
+      if (roundSelect) {
+        if (ARENA_ROUNDS.length === 0) {
+          roundSelect.innerHTML = `<option value="">Chưa có đợt thi nào được mở</option>`;
+          roundSelect.disabled = true;
+        } else {
+          roundSelect.disabled = false;
+          roundSelect.innerHTML = ARENA_ROUNDS.map(
+            (r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.title)}</option>`
+          ).join("");
+        }
+      }
+
+      if (activeRounds.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 sm:p-8 text-center space-y-2.5">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-xl shadow-xs" aria-hidden="true">📅</div>
+            <div class="text-sm sm:text-base font-bold text-slate-900">Hiện tại chưa có đợt thi nào đang mở</div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              Vui lòng chờ đến những đợt sau. Khi cổng thi tập trung mở, đề thi sẽ tự động xuất hiện ngay tại khu vực này.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">${activeRounds
+        .map(
+          (r) => `
+          <article class="rounded-xl border border-emerald-200 bg-slate-50 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>Đang mở cổng</span>
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${escapeHtml(String(r.questionCount || 120))} câu • ${escapeHtml(String(r.durationMin || 150))} phút</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(r.title)}</h3>
+              <p class="text-xs text-slate-600">${escapeHtml(r.timeRange || "Mở miễn phí cho toàn bộ học sinh")}</p>
+            </div>
+            <button
+              type="button"
+              data-arena-round-id="${escapeHtml(r.id)}"
+              class="w-full py-2.5 min-h-[42px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+            >
+              Vào thi đợt này →
+            </button>
+          </article>
+        `
+        )
+        .join("")}</div>`;
+    }
+
     // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
     (function initApp() {
       el.btnContactZalo.href = CONTACT_ZALO_URL;
@@ -11409,6 +11427,7 @@
       state.hasInitialAuthRouted = false;
 
       renderVactRoom();
+      renderArenaSection();
       renderLookupConverter();
       renderUniversityList();
       initAnnotationSystem();
