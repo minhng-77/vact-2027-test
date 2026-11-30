@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>VACTLab — Luyện đề Đánh giá năng lực V-ACT 2027</title>
-  <link rel="icon" type="image/svg+xml" href="logo-vact.svg?v=20260704" />
-  <meta name="description" content="VACTLab — Nền tảng luyện đề mô phỏng chuẩn cấu trúc V-ACT 2027 (GDPT 2018): Test chẩn đoán 15 phút, Phòng luyện đề 120 câu / 150 phút và Tra cứu quy đổi bách phân vị 112 trường." />
+  <title>VACTLab — Luyện thi ĐGNL V-ACT 2027 (1.200 câu gốc độc lập)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M6 11 H22.4 L27 19 H19.5 L32 40.6 L44.5 19 H37 L41.6 11 H58 L32 56 Z' fill='%231E3A8A'/%3E%3Crect x='27' y='19' width='10' height='10' fill='%232563EB'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1E3A8A" />
+  <meta name="description" content="VACTLab — Nền tảng luyện thi ĐGNL V-ACT 2027 (ĐHQG-HCM, GDPT 2018) với 1.200 câu gốc độc lập, 10 Đề Full 120 câu, 40 Đề Từng Phần, Đấu trường tri thức chấm điểm IRT, Sổ lỗi cá nhân hóa và quy đổi 112 trường." />
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="VACTLab" />
+  <meta property="og:url" content="https://minhng-77.github.io/vactlab/" />
+  <meta property="og:title" content="VACTLab — Luyện thi ĐGNL V-ACT 2027 thực chiến (1.200 câu gốc)" />
+  <meta property="og:description" content="Trải nghiệm phòng thi 150 phút, Highlight – Ghi chú trực tiếp trên đề, Đấu trường tri thức chấm điểm IRT và Sổ lỗi cá nhân hóa giúp vá điểm yếu mỗi ngày." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VACTLab — Luyện thi ĐGNL V-ACT 2027 (1.200 câu gốc)" />
+  <meta name="twitter:description" content="10 Đề Full 120 câu (0 câu trùng), 40 Đề Từng Phần, Test nhanh 20 câu miễn phí, Đấu trường tri thức IRT và Sổ lỗi cá nhân hóa." />
 
   <!-- Google Fonts: Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4506,19 +4517,19 @@
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT (Pack 01) -->
-  <script src="./vact-2027-question-bank-120.js?v=20260703-sb1"></script>
-  <!-- Gói đề mở rộng Pack 02 (120 câu mới — tự động đăng ký vào window.VACT_QUESTION_PACKS) -->
-  <script src="./vact-2027-pack-02.js?v=20260703-mp1"></script>
-  <script src="vact-2027-pack-03.js"></script>
-  <script src="vact-2027-pack-04.js"></script>
-  <script src="vact-2027-pack-05.js"></script>
-  <script src="vact-2027-pack-06.js"></script>
-  <script src="vact-2027-pack-07.js"></script>
-  <script src="vact-2027-pack-08.js"></script>
-  <script src="vact-2027-pack-09.js"></script>
-  <script src="vact-2027-pack-10.js"></script>
+  <script defer src="./vact-2027-question-bank-120.js?v=20260703-sb1"></script>
+  <!-- Gói đề mở rộng Pack 02 → Pack 10 (tự động đăng ký vào window.VACT_QUESTION_PACKS) -->
+  <script defer src="./vact-2027-pack-02.js?v=20260703-mp1"></script>
+  <script defer src="vact-2027-pack-03.js"></script>
+  <script defer src="vact-2027-pack-04.js"></script>
+  <script defer src="vact-2027-pack-05.js"></script>
+  <script defer src="vact-2027-pack-06.js"></script>
+  <script defer src="vact-2027-pack-07.js"></script>
+  <script defer src="vact-2027-pack-08.js"></script>
+  <script defer src="vact-2027-pack-09.js"></script>
+  <script defer src="vact-2027-pack-10.js"></script>
   <!-- Bộ điều phối kho câu hỏi Multi-Pack Phòng Luyện Đề V-ACT -->
-  <script src="./question-bank.js?v=20260703-mp1"></script>
+  <script defer src="./question-bank.js?v=20260703-mp1"></script>
 
   <!-- =========================================================
        APPLICATION LOGIC (VANILLA JAVASCRIPT)
@@ -5953,12 +5964,31 @@
     }
 
     async function handleLogout() {
+      stopTimer();
       const sb = window.VACT_SUPABASE;
       if (sb) await sb.signOut();
+
+      // Xóa sạch trạng thái tài khoản & PRO trên RAM
+      state.user = null;
+      state.profile = null;
+      state.isVactUnlocked = false;
+      state.profileAttempts = [];
+      state.isSubmitting = false;
+
+      // Đóng toàn bộ modal đang mở
       closeProfileModal();
       closeAdminModal();
       closeSettingsModal();
+      if (typeof closeAuthModal === "function") closeAuthModal();
+      if (typeof closeSubmitModal === "function") closeSubmitModal();
+      if (typeof closeExamModeModal === "function") closeExamModeModal();
+
+      try {
+        sessionStorage.removeItem("vactlab_active_tab");
+      } catch (_) {}
+
       await syncAuthAndProfile();
+      switchTab("home", { skipPersist: true });
     }
 
     // --- Modal Hồ sơ & Lịch sử làm bài ---
@@ -7373,6 +7403,8 @@
           state.sectionTimeSeconds[k] = 0;
         });
         state.isSubmitted = false;
+        state.isSubmitting = false;
+        if (el.btnModalConfirm) el.btnModalConfirm.disabled = false;
         state.autoSubmitted = false;
         state.reviewFilter = "all";
         resetExamAnnotations();
@@ -7422,6 +7454,14 @@
       }
     }
 
+    function ensureBankReady() {
+      if (window.VACT_BANK && Array.isArray(window.VACT_BANK.FIXED_EXAMS)) {
+        return window.VACT_BANK;
+      }
+      showCopyToast("Đang nạp kho đề, vui lòng đợi giây lát...", 2200);
+      return null;
+    }
+
     /** Bắt đầu Tab 1: Test nhanh (Khách/Free dùng bộ 20 câu cố định; PRO rút ngẫu nhiên 20 câu không gãy chùm) */
     function startQuiz() {
       state.lastVactLauncher = null;
@@ -7429,6 +7469,11 @@
       const bank = window.VACT_BANK;
       let quickQuestions = QUESTIONS;
       let isRandomPro = false;
+
+      if (isPro && !bank) {
+        showCopyToast("Đang nạp kho đề PRO, vui lòng đợi giây lát...", 2200);
+        return;
+      }
 
       if (isPro && bank && typeof bank.buildRandomQuickTest === "function") {
         const generated = bank.buildRandomQuickTest();
@@ -7451,10 +7496,10 @@
       });
     }
 
-    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02-04 PRO, Đề 05-10 Đang cập nhật */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Đề 01 Miễn phí, Đề 02+ PRO */
     function startFixedVactExam(examId) {
-      const bank = window.VACT_BANK;
-      if (!bank || !Array.isArray(bank.FIXED_EXAMS)) return;
+      const bank = ensureBankReady();
+      if (!bank) return;
 
       const exam = bank.FIXED_EXAMS.find((e) => e.id === examId);
       if (!exam || !exam.isOriginalPack) return;
@@ -7491,7 +7536,8 @@
         promptUnlockFocus();
         return;
       }
-      const bank = window.VACT_BANK;
+      const bank = ensureBankReady();
+      if (!bank) return;
       const randomQuestions =
         typeof bank.buildBalancedExam === "function"
           ? bank.buildBalancedExam()
@@ -7506,9 +7552,9 @@
       });
     }
 
-    /** Bắt đầu Đề Luyện Từng Phần 30 câu (Đề 01 Miễn phí, Đề 02-04 PRO, Đề 05-10 Đang cập nhật) */
+    /** Bắt đầu Đề Luyện Từng Phần 30 câu */
     function startSectionVactExam(sectionKey, sectionExamId) {
-      const bank = window.VACT_BANK;
+      const bank = ensureBankReady();
       if (!bank || typeof bank.buildSectionExams !== "function") return;
 
       const list = bank.buildSectionExams(sectionKey);
@@ -7544,7 +7590,7 @@
         promptUnlockFocus();
         return;
       }
-      const bank = window.VACT_BANK;
+      const bank = ensureBankReady();
       if (!bank || typeof bank.buildRandomSectionExam !== "function" || !bank.SECTION_CONFIGS) return;
 
       const cfg = bank.SECTION_CONFIGS[sectionKey];
@@ -8000,8 +8046,10 @@
     // =========================================================
 
     function submitQuiz() {
+      if (state.isSubmitted || state.isSubmitting) return;
+      state.isSubmitting = true;
+      if (el.btnModalConfirm) el.btnModalConfirm.disabled = true;
       try {
-        if (state.isSubmitted) return;
         state.isSubmitted = true;
         stopTimer();
         closeSubmitModal();
@@ -11322,8 +11370,107 @@
     }
 
     // =========================================================================
-    // HỆ THỐNG ĐẤU TRƯỜNG TRI THỨC (ĐỢT THI ĐANG MỞ & BẢNG XẾP HẠNG TỪNG ĐỢT)
+    // HỆ THỐNG ĐẤU TRƯỜNG TRI THỨC (IRT 3PL-MAP AN TOÀN + ĐỢT THI + XẾP HẠNG)
     // =========================================================================
+    // Lưu ý: VACT_ARENA_IRT CHỈ áp dụng độc quyền cho Đấu trường tri thức,
+    // tuyệt đối không tác động tới thang điểm Phòng Đề hay Test nhanh.
+    const VACT_ARENA_IRT = Object.freeze({
+      D: 1.702,
+      DEFAULT_C: 0.2,
+      MIN_P: 0.05,
+      MAX_P: 0.95,
+      MIN_THETA: -3.5,
+      MAX_THETA: 3.5,
+      MAX_ITER: 15,
+
+      clamp(val, min, max) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return min;
+        return Math.min(max, Math.max(min, n));
+      },
+
+      /** Ước lượng tham số câu hỏi an toàn từ tỷ lệ làm đúng thực nghiệm p_i */
+      estimateItemParams(passRate, discrimination = 1.0, guessing = 0.2) {
+        const p = this.clamp(passRate, this.MIN_P, this.MAX_P);
+        const a = this.clamp(discrimination, 0.25, 2.5);
+        const c = this.clamp(guessing, 0.0, 0.35);
+        const b = this.clamp(-Math.log(p / (1 - p)) / this.D, -3.5, 3.5);
+        return { a, b, c };
+      },
+
+      /** Tính xác suất trả lời đúng P_i(theta) theo mô hình 3PL */
+      probCorrect(theta, item) {
+        const t = this.clamp(theta, this.MIN_THETA, this.MAX_THETA);
+        const a = this.clamp(item && item.a !== undefined ? item.a : 1.0, 0.25, 2.5);
+        const b = this.clamp(item && item.b !== undefined ? item.b : 0.0, -3.5, 3.5);
+        const c = this.clamp(item && item.c !== undefined ? item.c : this.DEFAULT_C, 0.0, 0.35);
+        const exponent = this.clamp(-this.D * a * (t - b), -35, 35);
+        const p = c + (1 - c) / (1 + Math.exp(exponent));
+        return this.clamp(p, 1e-6, 1 - 1e-6);
+      },
+
+      /** Ước lượng năng lực hậu nghiệm theta_hat bằng Newton-Raphson MAP (tối đa 15 vòng) & quy đổi [0..1200] */
+      scoreArenaAttempt(responses = []) {
+        if (!Array.isArray(responses) || responses.length === 0) {
+          return { theta: 0, score: 680, iterations: 0 };
+        }
+        let theta = 0;
+        let iterations = 0;
+        for (let iter = 0; iter < this.MAX_ITER; iter++) {
+          iterations = iter + 1;
+          // Prior chuẩn N(0, 1): d/dtheta(-theta^2/2) = -theta, d2 = -1
+          let grad = -theta;
+          let hess = -1;
+
+          for (let i = 0; i < responses.length; i++) {
+            const r = responses[i];
+            if (!r) continue;
+            const u = r.isCorrect ? 1 : 0;
+            const a = this.clamp(r.a !== undefined ? r.a : 1.0, 0.25, 2.5);
+            const c = this.clamp(r.c !== undefined ? r.c : this.DEFAULT_C, 0.0, 0.35);
+            const p = this.probCorrect(theta, r);
+            const q = 1 - p;
+            const pStar = this.clamp((p - c) / Math.max(1e-6, 1 - c), 1e-6, 1 - 1e-6);
+            const w = this.D * a * pStar;
+            grad += (w / p) * (u - p);
+            hess -= (w * w * q) / Math.max(1e-6, p);
+          }
+
+          if (!Number.isFinite(grad) || !Number.isFinite(hess) || Math.abs(hess) < 1e-8) {
+            break;
+          }
+          const step = this.clamp(grad / hess, -1.0, 1.0);
+          const nextTheta = this.clamp(theta - step, this.MIN_THETA, this.MAX_THETA);
+          if (Math.abs(nextTheta - theta) < 1e-4) {
+            theta = nextTheta;
+            break;
+          }
+          theta = nextTheta;
+        }
+
+        const safeTheta = this.clamp(theta, this.MIN_THETA, this.MAX_THETA);
+        const rawScore = Math.round(680 + 140 * safeTheta);
+        const score = this.clamp(rawScore, 0, 1200);
+        return {
+          theta: Number(safeTheta.toFixed(4)),
+          score,
+          iterations
+        };
+      }
+    });
+    window.VACT_ARENA_IRT = VACT_ARENA_IRT;
+
+    /** Bảo vệ quyền riêng tư trên Bảng xếp hạng: ưu tiên tên hiển thị, nếu thiếu thì che email dạng mi***@gmail.com */
+    function formatArenaDisplayName(fullName, email) {
+      const cleanName = String(fullName || "").trim();
+      if (cleanName) return cleanName;
+      const rawEmail = String(email || "").trim();
+      if (!rawEmail || !rawEmail.includes("@")) return "Thí sinh ẩn danh";
+      const [local, domain] = rawEmail.split("@");
+      const prefix = local.slice(0, Math.min(2, local.length));
+      return `${prefix}***@${domain}`;
+    }
+
     // Khi mở 1 đợt thi mới, chỉ cần thêm object vào mảng ARENA_ROUNDS bên dưới:
     // { id: "dot-01", title: "Đợt thi thử số 01 — V-ACT 2027", timeRange: "20:00 – 22:30 • Chủ nhật", questionCount: 120, durationMin: 150, status: "open" }
     const ARENA_ROUNDS = [];
@@ -11399,7 +11546,32 @@
         .join("")}</div>`;
     }
 
-    // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
+    function syncHomeBankStats() {
+      const bank = window.VACT_BANK;
+      const stats = bank && typeof bank.getBankStats === "function" ? bank.getBankStats() : null;
+      const packs = bank && Array.isArray(bank.PACKS) ? bank.PACKS : [];
+      const totalQuestions = Math.max(1200, (stats && stats.totalQuestions) || 1200);
+      const packCount = Math.max(10, packs.length || (stats && stats.packCount) || 10);
+      const sectionExamCount = packCount * 4;
+
+      const statQ = document.getElementById("home-stat-questions");
+      const statFull = document.getElementById("home-stat-full");
+      const statSec = document.getElementById("home-stat-section");
+      if (statQ) {
+        statQ.dataset.counterTarget = String(totalQuestions);
+        if (statQ.dataset.counterDone !== "1") statQ.textContent = totalQuestions.toLocaleString("vi-VN") + "+";
+      }
+      if (statFull) {
+        statFull.dataset.counterTarget = String(packCount);
+        if (statFull.dataset.counterDone !== "1") statFull.textContent = String(packCount);
+      }
+      if (statSec) {
+        statSec.dataset.counterTarget = String(sectionExamCount);
+        if (statSec.dataset.counterDone !== "1") statSec.textContent = String(sectionExamCount);
+      }
+    }
+
+    // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng & tối ưu 4G với script defer)
     (function initApp() {
       el.btnContactZalo.href = CONTACT_ZALO_URL;
       el.btnGuideZaloLink.href = CONTACT_ZALO_URL;
@@ -11435,14 +11607,41 @@
       initSettingsSystem();
       initHomeLandingSystem();
 
-      if (savedTab) {
-        switchTab(savedTab, { skipPersist: true });
+      // Dọn sạch timer khi đóng/tải lại trang
+      window.addEventListener("beforeunload", stopTimer);
+
+      // Khi toàn bộ script defer (Pack 01 -> Pack 10 + question-bank.js) tải xong -> cập nhật lại Phòng Đề & Số liệu
+      function hydrateAfterDeferredBank() {
+        syncHomeBankStats();
+        renderVactRoom();
+        if (state.activeTab === "mistakes" && state.user) {
+          loadAndRenderMistakesTab();
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hydrateAfterDeferredBank, { once: true });
       } else {
-        // Mặc định hiển thị Trang chủ cho Khách; nếu có phiên đăng nhập Supabase, syncAuthAndProfile sẽ chuyển thẳng sang Test nhanh
-        switchTab("home", { skipPersist: true });
+        hydrateAfterDeferredBank();
       }
 
-      if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+      const hasSupabase = Boolean(window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable());
+
+      if (savedTab) {
+        switchTab(savedTab, { skipPersist: true });
+      } else if (!hasSupabase) {
+        switchTab("home", { skipPersist: true });
+      } else {
+        // Chống chớp Trang chủ cho tài khoản đã đăng nhập: đợi getSession() ngắn gọn (tối đa 900ms dự phòng mạng chậm)
+        el.screenStart.classList.add("hidden");
+        if (el.screenHome) el.screenHome.classList.add("hidden");
+        setTimeout(() => {
+          if (!state.hasInitialAuthRouted && !state.hasSavedTabOnBoot) {
+            switchTab("home", { skipPersist: true });
+          }
+        }, 900);
+      }
+
+      if (hasSupabase) {
         syncAuthAndProfile();
         window.VACT_SUPABASE.onAuthStateChange((event) => {
           if (
