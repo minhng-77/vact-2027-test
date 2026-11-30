@@ -624,6 +624,101 @@
     }
   }
 
+  /** Gửi góp ý / báo lỗi lên bảng public.feedback */
+  async function submitFeedback({ category, content, pageContext = "" }) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+
+    const cleanContent = String(content || "").trim();
+    if (cleanContent.length < 5) {
+      return { ok: false, error: "Vui lòng nhập nội dung góp ý tối thiểu 5 ký tự." };
+    }
+    if (cleanContent.length > 1000) {
+      return { ok: false, error: "Nội dung góp ý tối đa 1.000 ký tự." };
+    }
+
+    try {
+      const user = await getCurrentUser();
+      const payload = {
+        user_id: user ? user.id : null,
+        user_email: user ? user.email || null : null,
+        category: String(category || "Góp ý tính năng").trim(),
+        content: cleanContent,
+        page_context: String(pageContext || "").trim()
+      };
+      const { error } = await sb.from("feedback").insert(payload);
+      if (error) {
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Đổi mật khẩu tài khoản hiện tại qua Supabase Auth */
+  async function updatePassword(newPassword) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    const cleanPass = String(newPassword || "");
+    if (cleanPass.length < 6) {
+      return { ok: false, error: "Mật khẩu mới phải có ít nhất 6 ký tự." };
+    }
+
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      const { error } = await sb.auth.updateUser({ password: cleanPass });
+      if (error) {
+        const msg = String(error.message || "").toLowerCase();
+        if (msg.includes("same password") || msg.includes("different from the old")) {
+          return { ok: false, error: "Mật khẩu mới không được trùng với mật khẩu hiện tại." };
+        }
+        if (msg.includes("reauthentication") || msg.includes("session") || msg.includes("expired")) {
+          return { ok: false, error: "Phiên đăng nhập đã cũ. Vui lòng đăng xuất rồi đăng nhập lại trước khi đổi mật khẩu." };
+        }
+        if (msg.includes("oauth") || msg.includes("provider")) {
+          return { ok: false, error: "Tài khoản đăng nhập bằng OAuth không hỗ trợ đổi mật khẩu trực tiếp tại đây." };
+        }
+        return { ok: false, error: translateError(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Xóa dữ liệu lịch sử làm bài (exam_attempts và/hoặc wrong_questions) — KHÔNG chạm vào profiles/is_pro */
+  async function clearLearningHistory({ clearAttempts = true, clearMistakes = false } = {}) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      if (clearAttempts) {
+        const { error: attErr } = await sb
+          .from("exam_attempts")
+          .delete()
+          .eq("user_id", user.id);
+        if (attErr) return { ok: false, error: translateError(attErr) };
+      }
+
+      if (clearMistakes) {
+        const { error: wqErr } = await sb
+          .from("wrong_questions")
+          .delete()
+          .eq("user_id", user.id);
+        if (wqErr) return { ok: false, error: translateError(wqErr) };
+      }
+
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
   global.VACT_SUPABASE = {
     isAvailable,
     getCurrentUser,
@@ -634,6 +729,9 @@
     getProfile,
     updateProfile,
     updateAvatar,
+    updatePassword,
+    submitFeedback,
+    clearLearningHistory,
     redeemCode,
     saveAttempt,
     listAttempts,
