@@ -5570,6 +5570,9 @@
     /** Chuyển giữa Trang chủ và 5 Tab chính trên thanh Segmented Pill Control */
     function switchTab(tabName, options = {}) {
       stopTimer();
+      if (!options.preserveActiveSession) {
+        clearActiveSessionSnapshot();
+      }
       state.activeTab = tabName;
       if (!options.skipPersist) {
         try {
@@ -5621,6 +5624,169 @@
         showScreen("lookup");
       } else {
         showScreen("start");
+      }
+    }
+
+    // --- Lưu & khôi phục phiên đang làm bài / đang xem kết quả khi người dùng lỡ refresh (F5) ---
+    const ACTIVE_SESSION_STORAGE_KEY = "vactlab_active_session_v1";
+
+    function clearActiveSessionSnapshot() {
+      try {
+        sessionStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    function saveActiveSessionSnapshot(screenOverride = null) {
+      try {
+        const screen =
+          screenOverride ||
+          (!el.screenQuiz.classList.contains("hidden")
+            ? "quiz"
+            : !el.screenResult.classList.contains("hidden")
+            ? "result"
+            : null);
+        if (!screen || !Array.isArray(state.activeQuestions) || state.activeQuestions.length === 0) {
+          return;
+        }
+        const payload = {
+          v: 1,
+          screen,
+          activeTab: state.activeTab,
+          activeMode: state.activeMode,
+          examTimerMode: state.examTimerMode,
+          activeExamTitle: state.activeExamTitle,
+          isQuickRandomPro: Boolean(state.isQuickRandomPro),
+          activeDurationSeconds: state.activeDurationSeconds,
+          remainingSeconds: state.remainingSeconds,
+          totalElapsedSeconds: state.totalElapsedSeconds,
+          sectionTimeSeconds: state.sectionTimeSeconds,
+          studentName: state.studentName,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          flagged: state.flagged,
+          paletteFilter: state.paletteFilter,
+          paletteSectionFilter: state.paletteSectionFilter,
+          reviewFilter: state.reviewFilter,
+          reviewSelectedIndex: state.reviewSelectedIndex,
+          isSubmitted: Boolean(state.isSubmitted),
+          autoSubmitted: Boolean(state.autoSubmitted),
+          mistakeCheckedIndices: Array.from(state.mistakeCheckedSet || []),
+          annotations:
+            typeof examAnnotations !== "undefined" && examAnnotations
+              ? {
+                  htmlByKey: examAnnotations.htmlByKey || {},
+                  notesById: examAnnotations.notesById || {},
+                  nextNoteSeq: Number(examAnnotations.nextNoteSeq) || 1
+                }
+              : null,
+          questions: state.activeQuestions,
+          sections: state.activeSections,
+          savedAt: Date.now()
+        };
+        sessionStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function restoreActiveSessionIfAny() {
+      try {
+        const raw = sessionStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        if (
+          !snap ||
+          (snap.screen !== "quiz" && snap.screen !== "result") ||
+          !Array.isArray(snap.questions) ||
+          snap.questions.length === 0 ||
+          !snap.sections ||
+          typeof snap.sections !== "object"
+        ) {
+          clearActiveSessionSnapshot();
+          return false;
+        }
+
+        state.activeTab = snap.activeTab || (snap.activeMode === "vact" ? "vact" : snap.activeMode === "mistakes" ? "mistakes" : "quick");
+        state.activeMode = snap.activeMode || "quick";
+        state.examTimerMode = snap.examTimerMode === "practice" ? "practice" : "focus";
+        state.activeExamTitle = snap.activeExamTitle || "Test nhanh";
+        state.isQuickRandomPro = Boolean(snap.isQuickRandomPro);
+        state.activeQuestions = snap.questions;
+        state.activeSections = snap.sections;
+        state.activeDurationSeconds = Number(snap.activeDurationSeconds) || TOTAL_TIME_SECONDS;
+        state.remainingSeconds =
+          typeof snap.remainingSeconds === "number" ? Math.max(0, snap.remainingSeconds) : state.activeDurationSeconds;
+        state.totalElapsedSeconds = Math.max(0, Number(snap.totalElapsedSeconds) || 0);
+        state.sectionTimeSeconds =
+          snap.sectionTimeSeconds && typeof snap.sectionTimeSeconds === "object" ? snap.sectionTimeSeconds : {};
+        state.studentName = typeof snap.studentName === "string" ? snap.studentName : "";
+        if (el.inputName && state.studentName) el.inputName.value = state.studentName;
+
+        const qLen = state.activeQuestions.length;
+        state.currentIndex = Math.min(Math.max(0, Number(snap.currentIndex) || 0), qLen - 1);
+        state.answers =
+          Array.isArray(snap.answers) && snap.answers.length === qLen
+            ? snap.answers
+            : new Array(qLen).fill(null);
+        state.flagged =
+          Array.isArray(snap.flagged) && snap.flagged.length === qLen
+            ? snap.flagged
+            : new Array(qLen).fill(false);
+        state.paletteFilter = snap.paletteFilter || "all";
+        state.paletteSectionFilter = snap.paletteSectionFilter || "all";
+        state.isPaletteExpandedMobile = false;
+        state.reviewFilter = snap.reviewFilter || "all";
+        state.reviewSelectedIndex = Math.min(Math.max(0, Number(snap.reviewSelectedIndex) || 0), qLen - 1);
+        state.isSubmitted = Boolean(snap.isSubmitted);
+        state.isSubmitting = false;
+        state.autoSubmitted = Boolean(snap.autoSubmitted);
+        state.mistakeCheckedSet = new Set(Array.isArray(snap.mistakeCheckedIndices) ? snap.mistakeCheckedIndices : []);
+
+        if (snap.annotations && typeof examAnnotations !== "undefined" && examAnnotations) {
+          examAnnotations.htmlByKey = snap.annotations.htmlByKey || {};
+          examAnnotations.notesById = snap.annotations.notesById || {};
+          examAnnotations.nextNoteSeq = Number(snap.annotations.nextNoteSeq) || 1;
+        }
+
+        if (el.quizExamTitleBar) {
+          el.quizExamTitleBar.textContent = state.activeExamTitle;
+        }
+        if (el.quizProRandomBadge) {
+          const showProQuickBadge = Boolean(state.activeMode === "quick" && state.isQuickRandomPro);
+          el.quizProRandomBadge.classList.toggle("hidden", !showProQuickBadge);
+        }
+
+        // Cập nhật highlight tab trên Navbar mà không xóa snapshot
+        const activeTabClass =
+          "inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 xl:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 snap-center";
+        const idleTabClass =
+          "inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 xl:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap shrink-0 snap-center";
+        [
+          { key: "quick", node: el.navTabQuick },
+          { key: "vact", node: el.navTabVact },
+          { key: "arena", node: el.navTabArena },
+          { key: "mistakes", node: el.navTabMistakes },
+          { key: "lookup", node: el.navTabLookup }
+        ].forEach(({ key, node }) => {
+          if (!node) return;
+          const isActive = key === state.activeTab;
+          node.className = isActive ? activeTabClass : idleTabClass;
+          node.setAttribute("aria-selected", String(isActive));
+        });
+
+        if (snap.screen === "result" || state.isSubmitted) {
+          submitQuiz({ isRestore: true });
+          return true;
+        }
+
+        syncPaletteMobileState();
+        updateTimerUI();
+        renderQuizView();
+        showScreen("quiz");
+        startQuizTimerLoop();
+        return true;
+      } catch (err) {
+        console.warn("Không thể khôi phục phiên làm bài trước đó:", err);
+        clearActiveSessionSnapshot();
+        return false;
       }
     }
 
@@ -6195,6 +6361,7 @@
       try {
         sessionStorage.removeItem("vactlab_active_tab");
       } catch (_) {}
+      clearActiveSessionSnapshot();
 
       await syncAuthAndProfile();
       switchTab("home", { skipPersist: true });
@@ -7736,37 +7903,51 @@
         updateTimerUI();
         renderQuizView();
         showScreen("quiz");
-
-        state.timerInterval = setInterval(() => {
-          if (state.isSubmitted) {
-            stopTimer();
-            return;
-          }
-
-          const currentSection = state.activeQuestions[state.currentIndex].section;
-          state.sectionTimeSeconds[currentSection] =
-            (state.sectionTimeSeconds[currentSection] || 0) + 1;
-          state.totalElapsedSeconds += 1;
-
-          if (state.examTimerMode === "focus") {
-            state.remainingSeconds -= 1;
-            updateTimerUI();
-
-            if (state.remainingSeconds <= 0) {
-              state.remainingSeconds = 0;
-              state.autoSubmitted = true;
-              stopTimer();
-              closeSubmitModal();
-              submitQuiz();
-            }
-          } else {
-            // Chế độ Luyện tập: đồng hồ đếm xuôi, không tự động thu bài
-            updateTimerUI();
-          }
-        }, 1000);
+        saveActiveSessionSnapshot("quiz");
+        startQuizTimerLoop();
       } catch (err) {
         console.error("Lỗi khi bắt đầu bài thi:", err);
       }
+    }
+
+    /** Chạy đồng hồ phiên làm bài (dùng chung cho bắt đầu mới & khôi phục sau khi refresh) */
+    function startQuizTimerLoop() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        if (state.isSubmitted) {
+          stopTimer();
+          return;
+        }
+
+        const currentQ = state.activeQuestions[state.currentIndex];
+        const currentSection = currentQ && currentQ.section;
+        if (currentSection) {
+          state.sectionTimeSeconds[currentSection] =
+            (state.sectionTimeSeconds[currentSection] || 0) + 1;
+        }
+        state.totalElapsedSeconds += 1;
+
+        if (state.examTimerMode === "focus") {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            state.autoSubmitted = true;
+            stopTimer();
+            closeSubmitModal();
+            submitQuiz();
+            return;
+          }
+        } else {
+          // Chế độ Luyện tập: đồng hồ đếm xuôi, không tự động thu bài
+          updateTimerUI();
+        }
+
+        if (state.totalElapsedSeconds % 3 === 0) {
+          saveActiveSessionSnapshot("quiz");
+        }
+      }, 1000);
     }
 
     function ensureBankReady() {
@@ -8298,12 +8479,14 @@
     function selectOption(optIdx) {
       state.answers[state.currentIndex] = optIdx;
       renderQuizView();
+      saveActiveSessionSnapshot("quiz");
     }
 
     function goToQuestion(idx) {
       if (idx < 0 || idx >= state.activeQuestions.length) return;
       state.currentIndex = idx;
       renderQuizView();
+      saveActiveSessionSnapshot("quiz");
       if (window.innerWidth < 640) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -8364,8 +8547,9 @@
     // CHẤM ĐIỂM & BÁO CÁO CHẨN ĐOÁN (DIAGNOSTIC ENGINE)
     // =========================================================
 
-    function submitQuiz() {
-      if (state.isSubmitted || state.isSubmitting) return;
+    function submitQuiz(options = {}) {
+      const isRestore = Boolean(options && options.isRestore);
+      if (!isRestore && (state.isSubmitted || state.isSubmitting)) return;
       state.isSubmitting = true;
       if (el.btnModalConfirm) el.btnModalConfirm.disabled = true;
       try {
@@ -8537,75 +8721,80 @@
         renderQuickResultTierBar();
         syncResultGuestLocks();
 
-        // 9. Đồng bộ Supabase: lưu lịch sử bài thi & tự động ghi/vá câu sai vào bảng wrong_questions
-        if (state.activeMode === "mistakes") {
-          syncMistakeReviewOutcome(questions, state.answers);
-        } else if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
-          if (state.activeMode === "quick") clearPendingQuickResult();
-          // Cập nhật ngay danh sách lịch sử trên RAM để thẻ đề trong Phòng Đề hiện điểm ngay lập tức
-          state.profileAttempts = [
-            {
-              mode: state.activeMode,
-              exam_title: state.activeExamTitle,
-              score: totalCorrect,
-              total_questions: totalQ,
-              accuracy_pct: accuracyPct,
-              duration_seconds: state.totalElapsedSeconds,
-              created_at: new Date().toISOString()
-            },
-            ...(Array.isArray(state.profileAttempts) ? state.profileAttempts : [])
-          ];
-          renderVactRoom();
+        // 9. Đồng bộ Supabase: lưu lịch sử bài thi & tự động ghi/vá câu sai vào bảng wrong_questions (bỏ qua khi chỉ khôi phục lại giao diện sau refresh)
+        if (!isRestore) {
+          if (state.activeMode === "mistakes") {
+            syncMistakeReviewOutcome(questions, state.answers);
+          } else if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
+            if (state.activeMode === "quick") clearPendingQuickResult();
+            // Cập nhật ngay danh sách lịch sử trên RAM để thẻ đề trong Phòng Đề hiện điểm ngay lập tức
+            state.profileAttempts = [
+              {
+                mode: state.activeMode,
+                exam_title: state.activeExamTitle,
+                score: totalCorrect,
+                total_questions: totalQ,
+                accuracy_pct: accuracyPct,
+                duration_seconds: state.totalElapsedSeconds,
+                created_at: new Date().toISOString()
+              },
+              ...(Array.isArray(state.profileAttempts) ? state.profileAttempts : [])
+            ];
+            renderVactRoom();
 
-          window.VACT_SUPABASE.saveAttempt({
-            mode: state.activeMode,
-            title: state.activeExamTitle,
-            score: totalCorrect,
-            total: totalQ,
-            accuracyPct,
-            durationSeconds: state.totalElapsedSeconds,
-            sectionStats
-          }).then(() => {
-            if (typeof window.VACT_SUPABASE.listAttempts === "function") {
-              window.VACT_SUPABASE.listAttempts(200).then((attRes) => {
-                if (attRes && attRes.ok) {
-                  state.profileAttempts = attRes.items || [];
-                  renderVactRoom();
+            window.VACT_SUPABASE.saveAttempt({
+              mode: state.activeMode,
+              title: state.activeExamTitle,
+              score: totalCorrect,
+              total: totalQ,
+              accuracyPct,
+              durationSeconds: state.totalElapsedSeconds,
+              sectionStats
+            }).then(() => {
+              if (typeof window.VACT_SUPABASE.listAttempts === "function") {
+                window.VACT_SUPABASE.listAttempts(200).then((attRes) => {
+                  if (attRes && attRes.ok) {
+                    state.profileAttempts = attRes.items || [];
+                    renderVactRoom();
+                  }
+                });
+              }
+            });
+            if (
+              wrongBankItems.length > 0 &&
+              typeof window.VACT_SUPABASE.recordWrongQuestions === "function"
+            ) {
+              window.VACT_SUPABASE.recordWrongQuestions(wrongBankItems).then((recRes) => {
+                refreshMistakesState();
+                if (recRes && recRes.ok) {
+                  showCopyToast(`Đã tự động lưu ${wrongBankItems.length} câu làm sai vào Tab Sổ lỗi!`, 2600);
+                } else if (recRes && recRes.error) {
+                  console.warn("Không thể lưu câu sai vào Sổ lỗi:", recRes.error);
                 }
               });
             }
-          });
-          if (
-            wrongBankItems.length > 0 &&
-            typeof window.VACT_SUPABASE.recordWrongQuestions === "function"
-          ) {
-            window.VACT_SUPABASE.recordWrongQuestions(wrongBankItems).then((recRes) => {
-              refreshMistakesState();
-              if (recRes && recRes.ok) {
-                showCopyToast(`Đã tự động lưu ${wrongBankItems.length} câu làm sai vào Tab Sổ lỗi!`, 2600);
-              } else if (recRes && recRes.error) {
-                console.warn("Không thể lưu câu sai vào Sổ lỗi:", recRes.error);
-              }
+          } else if (!state.user && state.activeMode === "quick") {
+            savePendingQuickResult({
+              title: state.activeExamTitle,
+              score: totalCorrect,
+              total: totalQ,
+              accuracyPct,
+              durationSeconds: state.totalElapsedSeconds,
+              sectionStats,
+              wrongItems: wrongBankItems,
+              answers: state.answers.slice(),
+              savedToSupabase: false,
+              submittedAt: Date.now()
             });
           }
-        } else if (!state.user && state.activeMode === "quick") {
-          savePendingQuickResult({
-            title: state.activeExamTitle,
-            score: totalCorrect,
-            total: totalQ,
-            accuracyPct,
-            durationSeconds: state.totalElapsedSeconds,
-            sectionStats,
-            wrongItems: wrongBankItems,
-            answers: state.answers.slice(),
-            savedToSupabase: false,
-            submittedAt: Date.now()
-          });
         }
 
         showScreen("result");
+        saveActiveSessionSnapshot("result");
       } catch (err) {
         console.error("Lỗi khi chấm bài:", err);
+      } finally {
+        state.isSubmitting = false;
       }
     }
 
@@ -9371,6 +9560,15 @@
         switchTab("mistakes");
       } else if (state.activeMode === "vact" && typeof state.lastVactLauncher === "function") {
         state.lastVactLauncher();
+      } else if (state.activeMode === "vact" && Array.isArray(state.activeQuestions) && state.activeQuestions.length > 0) {
+        startExamSession({
+          mode: "vact",
+          title: state.activeExamTitle,
+          questions: state.activeQuestions,
+          sections: state.activeSections,
+          durationSeconds: state.activeDurationSeconds,
+          timerMode: state.examTimerMode
+        });
       } else {
         switchTab("quick");
       }
@@ -12191,8 +12389,13 @@
       initSettingsSystem();
       initHomeLandingSystem();
 
-      // Dọn sạch timer khi đóng/tải lại trang
-      window.addEventListener("beforeunload", stopTimer);
+      // Lưu phiên đang làm bài / đang xem kết quả và dọn sạch timer khi tải lại/đóng trang
+      const handleBeforeLeave = () => {
+        saveActiveSessionSnapshot();
+        stopTimer();
+      };
+      window.addEventListener("beforeunload", handleBeforeLeave);
+      window.addEventListener("pagehide", handleBeforeLeave);
 
       // Khi toàn bộ script defer (Pack 01 -> Pack 10 + question-bank.js) tải xong -> cập nhật lại Phòng Đề & Số liệu
       function hydrateAfterDeferredBank() {
@@ -12209,8 +12412,11 @@
       }
 
       const hasSupabase = Boolean(window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable());
+      const restoredActiveSession = restoreActiveSessionIfAny();
 
-      if (savedTab) {
+      if (restoredActiveSession) {
+        state.hasInitialAuthRouted = true;
+      } else if (savedTab) {
         switchTab(savedTab, { skipPersist: true });
       } else if (!hasSupabase) {
         switchTab("home", { skipPersist: true });
