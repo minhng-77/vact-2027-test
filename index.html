@@ -727,6 +727,8 @@
               <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Rendered by JS -->
               </div>
+
+              <div id="vact-full-pagination" class="hidden pt-2"></div>
             </div>
           </div>
 
@@ -796,6 +798,8 @@
               <div id="vact-section-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Rendered by JS -->
               </div>
+
+              <div id="vact-section-pagination" class="hidden pt-2"></div>
             </div>
           </div>
         </div>
@@ -3250,6 +3254,11 @@
      */
     const CONTACT_ZALO_URL = "https://zalo.me/0702342701";
 
+    // Cấu hình Phân trang & Ô chờ "Sắp ra mắt" cuốn chiếu ở Tab Phòng Đề
+    const EXAMS_PER_PAGE = 10;
+    const UPCOMING_FULL_SLOTS = 4;
+    const UPCOMING_SECTION_SLOTS = 4;
+
     // Tổng thời gian làm bài Test nhanh: 25 phút = 1500 giây
     const TOTAL_TIME_SECONDS = 25 * 60;
     const OPTION_LABELS = ["A", "B", "C", "D"];
@@ -3568,6 +3577,8 @@
 
       // Trạng thái Tab 2: Phòng Đề (Full Đề vs Luyện Từng Phần) & Chế độ làm bài (Focus vs Luyện tập)
       vactSubTab: "full", // "full" | "section"
+      currentFullPage: 1,
+      currentSectionPage: 1,
       vactSectionKey: "vietnamese", // "vietnamese" | "english" | "math" | "science"
       examTimerMode: "focus", // "focus" | "practice"
       selectedExamMode: "focus", // "focus" | "practice"
@@ -3655,6 +3666,8 @@
       btnStartRandomVact: document.getElementById("btn-start-random-vact"),
       btnRandomVactLabel: document.getElementById("btn-random-vact-label"),
       vactFixedExamsGrid: document.getElementById("vact-fixed-exams-grid"),
+      vactFullPagination: document.getElementById("vact-full-pagination"),
+      vactSectionPagination: document.getElementById("vact-section-pagination"),
 
       // Modal Chọn chế độ làm bài (Focus vs Luyện tập)
       examModeModal: document.getElementById("exam-mode-modal"),
@@ -4027,14 +4040,14 @@
     }
 
     /** Hiển thị thông báo nhỏ khi sao chép mã PRO hoặc kết quả quy đổi */
-    function showCopyToast(message = "Đã sao chép!") {
+    function showCopyToast(message = "Đã sao chép!", durationMs = 1800) {
       if (!el.copyToast || !el.copyToastText) return;
       el.copyToastText.textContent = message;
       el.copyToast.classList.remove("hidden");
       if (state.copyToastTimer) clearTimeout(state.copyToastTimer);
       state.copyToastTimer = setTimeout(() => {
         el.copyToast.classList.add("hidden");
-      }, 1800);
+      }, durationMs);
     }
 
     /** Chuyển màn hình hiển thị (tự động ẩn Header & Dải thông tin khi vào Focus Mode) */
@@ -5508,26 +5521,142 @@
           "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
       }
 
-      // 4. Danh sách 10 Đề chuẩn cố định (Đề 01 Miễn phí; Đề 02-04 PRO; Đề 05-10 tạm khóa Đang cập nhật... cho tới khi nạp bộ gốc mới)
-      el.vactFixedExamsGrid.innerHTML = bank.FIXED_EXAMS.map((exam, idx) => {
+      // Helper dựng danh sách đề thật + ô chờ "Sắp ra mắt" cuốn chiếu & phân trang 10 đề/trang
+      const buildPaginatedItems = (realList, upcomingSlots, requestedPage, makeUpcoming) => {
+        const realCount = realList.length;
+        const upcomingItems = [];
+        for (let i = 1; i <= upcomingSlots; i += 1) {
+          const num = realCount + i;
+          const padded = String(num).padStart(2, "0");
+          upcomingItems.push(makeUpcoming(num, padded));
+        }
+        const allItems = [...realList, ...upcomingItems];
+        const totalPages = Math.max(1, Math.ceil(allItems.length / EXAMS_PER_PAGE));
+        const page = Math.min(Math.max(1, Number(requestedPage) || 1), totalPages);
+        const startIdx = (page - 1) * EXAMS_PER_PAGE;
+        return {
+          page,
+          totalPages,
+          realCount,
+          upcomingCount: upcomingSlots,
+          pageItems: allItems.slice(startIdx, startIdx + EXAMS_PER_PAGE),
+          startIdx
+        };
+      };
+
+      const renderPaginationBar = (container, info, kind) => {
+        if (!container) return;
+        if (info.totalPages <= 1) {
+          container.classList.add("hidden");
+          container.innerHTML = "";
+          return;
+        }
+        const pageButtons = [];
+        for (let p = 1; p <= info.totalPages; p += 1) {
+          const isCur = p === info.page;
+          const cls = isCur
+            ? "min-w-[36px] h-9 px-2.5 rounded-xl bg-[#1E3A8A] text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer tabular-nums"
+            : "min-w-[36px] h-9 px-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer tabular-nums";
+          pageButtons.push(`<button type="button" data-page-kind="${kind}" data-page-num="${p}" ${isCur ? 'aria-current="page"' : ""} class="${cls}">${p}</button>`);
+        }
+        const prevDisabled = info.page <= 1;
+        const nextDisabled = info.page >= info.totalPages;
+        container.classList.remove("hidden");
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-slate-500 font-medium tabular-nums text-center sm:text-left">
+              Trang <strong class="text-slate-800">${info.page} / ${info.totalPages}</strong> • Đã phát hành <strong class="text-emerald-700">${info.realCount} đề</strong> (+${info.upcomingCount} sắp ra mắt)
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-1.5">
+              <button
+                type="button"
+                data-page-kind="${kind}"
+                data-page-num="${info.page - 1}"
+                ${prevDisabled ? "disabled" : ""}
+                class="h-9 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                ← Trước
+              </button>
+              ${pageButtons.join("")}
+              <button
+                type="button"
+                data-page-kind="${kind}"
+                data-page-num="${info.page + 1}"
+                ${nextDisabled ? "disabled" : ""}
+                class="h-9 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                Sau →
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      // 4. Danh sách Đề chuẩn cố định (10 đề/trang + 4 ô "Sắp ra mắt" cuốn chiếu)
+      const realFullExams = bank.FIXED_EXAMS.filter((ex) => Boolean(ex.isOriginalPack));
+      const fullPageInfo = buildPaginatedItems(
+        realFullExams,
+        UPCOMING_FULL_SLOTS,
+        state.currentFullPage,
+        (num, padded) => ({
+          isUpcoming: true,
+          num,
+          padded,
+          code: `ĐỀ ${padded}`,
+          title: `Đề số ${padded} — Chuẩn ma trận V-ACT 2027`,
+          officialQuestions: 120,
+          officialMinutes: 150
+        })
+      );
+      state.currentFullPage = fullPageInfo.page;
+
+      el.vactFixedExamsGrid.innerHTML = fullPageInfo.pageItems.map((exam, localIdx) => {
+        if (exam.isUpcoming) {
+          return `
+            <article data-upcoming-card="${exam.padded}" class="bg-slate-50/80 rounded-2xl border border-dashed border-slate-300 hover:border-slate-400 p-5 flex flex-col justify-between gap-4 transition cursor-pointer">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-200/70 border border-slate-300/80 text-slate-600 text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 border border-slate-300 text-[11px] font-semibold">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Sắp ra mắt</span>
+                  </span>
+                </div>
+                <h3 class="font-bold text-base text-slate-600 leading-snug mb-1.5">
+                  ${escapeHtml(exam.title)}
+                </h3>
+                <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
+                  120 câu • 150 phút • Đang biên soạn &amp; kiểm định
+                </p>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 tabular-nums">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/70 border border-dashed border-slate-300 font-medium">
+                    120 câu • 150 phút
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/70 border border-dashed border-slate-300 font-medium">
+                    Tự mở miễn phí cho PRO khi phát hành
+                  </span>
+                </div>
+              </div>
+              <button type="button" data-upcoming-num="${exam.padded}" aria-disabled="true" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200/70 border border-dashed border-slate-300 text-slate-500 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Chưa phát hành</span>
+              </button>
+            </article>
+          `;
+        }
+
+        const globalIdx = fullPageInfo.startIdx + localIdx;
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
-        const isOriginal = Boolean(exam.isOriginalPack);
-        const isComingSoon = !isOriginal;
-        const isFreeExam = idx === 0 && !isComingSoon;
-        const locked = !isComingSoon && !isFreeExam && !isPro;
+        const isFreeExam = globalIdx === 0;
+        const locked = !isFreeExam && !isPro;
 
         let rightBadgesHtml = "";
-        if (isComingSoon) {
-          rightBadgesHtml = `
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold">
-              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Đang cập nhật...</span>
-            </span>
-          `;
-        } else if (isFreeExam) {
+        if (isFreeExam) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
               Miễn phí
@@ -5546,23 +5675,17 @@
           rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
         }
 
-        const cardClass = isComingSoon
-          ? "bg-slate-50/70 rounded-2xl border border-slate-200/80 opacity-70 shadow-sm p-5 flex flex-col justify-between gap-4"
-          : locked
+        const cardClass = locked
           ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : isFreeExam
           ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
-        const btnClass = isComingSoon
-          ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-semibold text-xs sm:text-sm cursor-not-allowed"
-          : locked
+        const btnClass = locked
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
-        const btnInner = isComingSoon
-          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
-          : locked
+        const btnInner = locked
           ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
@@ -5570,14 +5693,14 @@
           <article class="${cardClass}">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-md ${isComingSoon ? "bg-slate-100 border border-slate-200 text-slate-500" : isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
                 ${rightBadgesHtml}
               </div>
-              <h3 class="font-bold text-base ${isComingSoon ? "text-slate-500" : locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
+              <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
                 ${escapeHtml(exam.title)}
               </h3>
               <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
-                ${isComingSoon ? "Bộ đề chuẩn mới đang được biên soạn và kiểm định, sẽ tự động mở khóa ngay khi cập nhật." : escapeHtml(exam.description)}
+                ${escapeHtml(exam.description)}
               </p>
 
               <!-- Official V-ACT Spec Pills -->
@@ -5590,24 +5713,24 @@
                 </span>
               </div>
               ${
-                !isComingSoon && isDemoSubset
+                isDemoSubset
                   ? `<p class="text-[11px] text-amber-700 font-medium mt-2.5">Chế độ kho mẫu hiện nạp: ${availableCount} câu để test luồng thi.</p>`
                   : ""
               }
             </div>
 
-            <button type="button" data-examid="${escapeHtml(exam.id)}" ${isComingSoon ? "disabled" : ""} class="${btnClass}">
+            <button type="button" data-examid="${escapeHtml(exam.id)}" class="${btnClass}">
               ${btnInner}
             </button>
           </article>
         `;
       }).join("");
 
-      // Cập nhật nhãn số lượng đề sẵn sàng bên phải cho Full Đề
-      const readyFullCount = bank.FIXED_EXAMS.filter((ex) => Boolean(ex.isOriginalPack)).length;
+      // Cập nhật nhãn số lượng đề sẵn sàng bên phải & thanh phân trang cho Full Đề
       if (el.vactFullReadyBadge) {
-        el.vactFullReadyBadge.textContent = `Sẵn sàng: ${readyFullCount} đề`;
+        el.vactFullReadyBadge.textContent = `Sẵn sàng: ${fullPageInfo.realCount} đề`;
       }
+      renderPaginationBar(el.vactFullPagination, fullPageInfo, "full");
 
       // 5. Đồng bộ 2 mục con: Full Đề (120 câu) vs Luyện Từng Phần (30 câu)
       const isSectionTab = state.vactSubTab === "section";
@@ -5671,28 +5794,73 @@
         }
 
         if (el.vactSectionExamsGrid) {
-          const sectionExams = bank.buildSectionExams(activeKey);
-          const readySecCount = sectionExams.filter((ex) => Boolean(ex.isOriginalPack)).length;
+          const realSecExams = bank.buildSectionExams(activeKey).filter((ex) => Boolean(ex.isOriginalPack));
+          const secPageInfo = buildPaginatedItems(
+            realSecExams,
+            UPCOMING_SECTION_SLOTS,
+            state.currentSectionPage,
+            (num, padded) => ({
+              isUpcoming: true,
+              num,
+              padded,
+              code: `ĐỀ ${padded}`,
+              title: `${secCfg.label} — Đề số ${padded}`,
+              sectionLabel: secCfg.label,
+              officialQuestions: secCfg.count,
+              officialMinutes: secCfg.minutes
+            })
+          );
+          state.currentSectionPage = secPageInfo.page;
+
           if (el.vactSectionReadyBadge) {
-            el.vactSectionReadyBadge.textContent = `Sẵn sàng: ${readySecCount} đề`;
+            el.vactSectionReadyBadge.textContent = `Sẵn sàng: ${secPageInfo.realCount} đề`;
           }
-          el.vactSectionExamsGrid.innerHTML = sectionExams
+
+          el.vactSectionExamsGrid.innerHTML = secPageInfo.pageItems
             .map((sExam) => {
-              const isComingSoon = !sExam.isOriginalPack;
-              const isFreeExam = Boolean(sExam.isFree) && !isComingSoon;
-              const locked = !isComingSoon && !isFreeExam && !isPro;
+              if (sExam.isUpcoming) {
+                return `
+                  <article data-upcoming-card="${sExam.padded}" class="bg-slate-50/80 rounded-2xl border border-dashed border-slate-300 hover:border-slate-400 p-5 flex flex-col justify-between gap-4 transition cursor-pointer">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-200/70 border border-slate-300/80 text-slate-600 text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600 border border-slate-300 text-[11px] font-semibold">
+                          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                          <span>Sắp ra mắt</span>
+                        </span>
+                      </div>
+                      <h3 class="font-bold text-base text-slate-600 leading-snug mb-1.5">
+                        ${escapeHtml(sExam.title)}
+                      </h3>
+                      <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
+                        ${sExam.officialQuestions} câu • ${sExam.officialMinutes} phút • Đang biên soạn
+                      </p>
+                      <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 tabular-nums">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/70 border border-dashed border-slate-300 font-medium">
+                          ${sExam.officialQuestions} câu • ${sExam.officialMinutes} phút
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/70 border border-dashed border-slate-300 font-medium">
+                          ${escapeHtml(sExam.sectionLabel)}
+                        </span>
+                      </div>
+                    </div>
+                    <button type="button" data-upcoming-num="${sExam.padded}" aria-disabled="true" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200/70 border border-dashed border-slate-300 text-slate-500 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span>Chưa phát hành</span>
+                    </button>
+                  </article>
+                `;
+              }
+
+              const isFreeExam = Boolean(sExam.isFree);
+              const locked = !isFreeExam && !isPro;
 
               let rightBadgesHtml = "";
-              if (isComingSoon) {
-                rightBadgesHtml = `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold">
-                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>Đang cập nhật...</span>
-                  </span>
-                `;
-              } else if (isFreeExam) {
+              if (isFreeExam) {
                 rightBadgesHtml = `
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
                     Miễn phí
@@ -5711,23 +5879,17 @@
                 rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
               }
 
-              const cardClass = isComingSoon
-                ? "bg-slate-50/70 rounded-2xl border border-slate-200/80 opacity-70 shadow-sm p-5 flex flex-col justify-between gap-4"
-                : locked
+              const cardClass = locked
                 ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
                 : isFreeExam
                 ? "bg-white rounded-2xl border border-emerald-200 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
                 : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
-              const btnClass = isComingSoon
-                ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-semibold text-xs sm:text-sm cursor-not-allowed"
-                : locked
+              const btnClass = locked
                 ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
                 : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
-              const btnInner = isComingSoon
-                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Đang cập nhật...</span>`
-                : locked
+              const btnInner = locked
                 ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
                 : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
@@ -5735,14 +5897,14 @@
                 <article class="${cardClass}">
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <span class="px-2.5 py-0.5 rounded-md ${isComingSoon ? "bg-slate-100 border border-slate-200 text-slate-500" : isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
+                      <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(sExam.code)}</span>
                       ${rightBadgesHtml}
                     </div>
-                    <h3 class="font-bold text-base ${isComingSoon ? "text-slate-500" : locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
+                    <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
                       ${escapeHtml(sExam.title)}
                     </h3>
                     <p class="text-xs text-slate-500 leading-relaxed mb-3.5">
-                      ${isComingSoon ? "Bộ đề chuẩn mới đang được biên soạn và kiểm định, sẽ tự động mở khóa ngay khi cập nhật." : escapeHtml(sExam.description)}
+                      ${escapeHtml(sExam.description)}
                     </p>
                     <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 tabular-nums">
                       <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 font-semibold">
@@ -5753,13 +5915,15 @@
                       </span>
                     </div>
                   </div>
-                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" ${isComingSoon ? "disabled" : ""} class="${btnClass}">
+                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
                     ${btnInner}
                   </button>
                 </article>
               `;
             })
             .join("");
+
+          renderPaginationBar(el.vactSectionPagination, secPageInfo, "section");
         }
       }
     }
@@ -7013,12 +7177,47 @@
     el.btnZaloGuideGuest.addEventListener("click", openZaloGuideModal);
     el.btnStartRandomVact.addEventListener("click", startRandomVactExam);
 
-    // Click Đề mẫu cố định (Full 120 câu)
+    function notifyUpcomingExam(paddedNum) {
+      showCopyToast(
+        `Đề số ${paddedNum} đang được biên soạn & kiểm định. Khi phát hành sẽ tự động mở khóa miễn phí cho tài khoản PRO!`,
+        3000
+      );
+    }
+
+    function scrollLightlyToAnchor(anchorEl) {
+      if (!anchorEl || typeof anchorEl.getBoundingClientRect !== "function") return;
+      const rect = anchorEl.getBoundingClientRect();
+      if (rect.top < 72 || rect.top > window.innerHeight * 0.65) {
+        const targetY = Math.max(0, window.scrollY + rect.top - 92);
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+    }
+
+    // Click Đề mẫu cố định (Full 120 câu) hoặc thẻ "Sắp ra mắt"
     el.vactFixedExamsGrid.addEventListener("click", (e) => {
+      const upcomingTarget = e.target.closest("[data-upcoming-num], [data-upcoming-card]");
+      if (upcomingTarget) {
+        const num = upcomingTarget.getAttribute("data-upcoming-num") || upcomingTarget.getAttribute("data-upcoming-card");
+        if (num) notifyUpcomingExam(num);
+        return;
+      }
       const btn = e.target.closest("button[data-examid]");
       if (!btn) return;
       startFixedVactExam(btn.dataset.examid);
     });
+
+    // Thanh phân trang Full Đề (120 câu)
+    if (el.vactFullPagination) {
+      el.vactFullPagination.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-page-kind="full"][data-page-num]');
+        if (!btn || btn.disabled) return;
+        const nextPage = Number(btn.dataset.pageNum);
+        if (!Number.isFinite(nextPage) || nextPage < 1 || nextPage === state.currentFullPage) return;
+        state.currentFullPage = nextPage;
+        renderVactRoom();
+        scrollLightlyToAnchor(el.vactFullReadyBadge || el.vactFixedExamsGrid);
+      });
+    }
 
     // Tab 2: Chuyển mục con Full Đề vs Luyện Từng Phần
     if (el.vactSubtabFull) {
@@ -7040,6 +7239,7 @@
         const btn = e.target.closest("button[data-section-key]");
         if (!btn) return;
         state.vactSectionKey = btn.dataset.sectionKey;
+        state.currentSectionPage = 1;
         try { sessionStorage.setItem("vactlab_vact_section", state.vactSectionKey); } catch (_) {}
         renderVactRoom();
       });
@@ -7051,9 +7251,28 @@
     }
     if (el.vactSectionExamsGrid) {
       el.vactSectionExamsGrid.addEventListener("click", (e) => {
+        const upcomingTarget = e.target.closest("[data-upcoming-num], [data-upcoming-card]");
+        if (upcomingTarget) {
+          const num = upcomingTarget.getAttribute("data-upcoming-num") || upcomingTarget.getAttribute("data-upcoming-card");
+          if (num) notifyUpcomingExam(num);
+          return;
+        }
         const btn = e.target.closest("button[data-section-examid]");
         if (!btn) return;
         startSectionVactExam(btn.dataset.sectionKey, btn.dataset.sectionExamid);
+      });
+    }
+
+    // Thanh phân trang Luyện Từng Phần (30 câu)
+    if (el.vactSectionPagination) {
+      el.vactSectionPagination.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-page-kind="section"][data-page-num]');
+        if (!btn || btn.disabled) return;
+        const nextPage = Number(btn.dataset.pageNum);
+        if (!Number.isFinite(nextPage) || nextPage < 1 || nextPage === state.currentSectionPage) return;
+        state.currentSectionPage = nextPage;
+        renderVactRoom();
+        scrollLightlyToAnchor(el.vactSectionGridHeading || el.vactSectionExamsGrid);
       });
     }
 
