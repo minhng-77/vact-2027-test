@@ -5712,6 +5712,19 @@
         }
       }
 
+      // Nạp lịch sử làm bài để hiển thị điểm cao nhất & số lần làm ngay trên thẻ đề trong Phòng Đề
+      if (state.user && typeof sb.listAttempts === "function") {
+        sb.listAttempts(200).then((attRes) => {
+          if (attRes && attRes.ok) {
+            state.profileAttempts = attRes.items || [];
+            renderVactRoom();
+          }
+        });
+      } else {
+        state.profileAttempts = [];
+        renderVactRoom();
+      }
+
       refreshMistakesState();
     }
 
@@ -6848,6 +6861,61 @@
       }, 300);
     }
 
+    function normalizeExamAttemptTitle(title) {
+      return String(title || "")
+        .replace(/^\[(Focus|Luyện tập)\]\s*/i, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    /** Tính thống kê lịch sử làm bài cho 1 đề cụ thể (điểm cao nhất /1200, số lần làm, điểm gần nhất /1200) */
+    function getExamAttemptSummary(expectedFullTitle, fallbackSubstring = "") {
+      if (!state.user || !Array.isArray(state.profileAttempts) || state.profileAttempts.length === 0) {
+        return null;
+      }
+      const normExpected = normalizeExamAttemptTitle(expectedFullTitle);
+      const normFallback = normalizeExamAttemptTitle(fallbackSubstring);
+      if (!normExpected) return null;
+
+      const matched = state.profileAttempts.filter((a) => {
+        if (!a) return false;
+        const normAttempt = normalizeExamAttemptTitle(a.exam_title || a.title || "");
+        if (!normAttempt) return false;
+        if (normAttempt === normExpected) return true;
+        if (normFallback && normAttempt.includes(normFallback)) return true;
+        return false;
+      });
+
+      if (matched.length === 0) return null;
+
+      const toScore1200 = (att) => {
+        const total = Number(att.total_questions || att.total || 0);
+        const score = Number(att.score || 0);
+        if (total <= 0) return 0;
+        return Math.max(0, Math.min(1200, Math.round((score / total) * 1200)));
+      };
+
+      // Sắp xếp mới nhất lên đầu theo created_at để lấy đúng điểm lần gần nhất
+      const sorted = matched.slice().sort((a, b) => {
+        const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+        const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+        return tb - ta;
+      });
+
+      let bestScore1200 = 0;
+      sorted.forEach((att) => {
+        const s = toScore1200(att);
+        if (s > bestScore1200) bestScore1200 = s;
+      });
+
+      return {
+        count: sorted.length,
+        bestScore1200,
+        latestScore1200: toScore1200(sorted[0])
+      };
+    }
+
     /** Vẽ giao diện Phòng Luyện Đề V-ACT theo mô hình Freemium: Đề 01 Miễn phí, Đề 02-10 & Đề ngẫu nhiên PRO */
     function renderVactRoom() {
       const bank = window.VACT_BANK;
@@ -7058,14 +7126,12 @@
         const isFreeExam = globalIdx === 0;
         const locked = !isFreeExam && !isPro;
 
+        const attemptStats = !locked
+          ? getExamAttemptSummary(`${exam.code} — ${exam.title}`, exam.title)
+          : null;
+
         let rightBadgesHtml = "";
-        if (isFreeExam) {
-          rightBadgesHtml = `
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              Miễn phí
-            </span>
-          `;
-        } else if (locked) {
+        if (locked) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
               <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -7074,9 +7140,31 @@
               <span>PRO</span>
             </span>
           `;
+        } else if (attemptStats) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-900 border border-brand-200 text-[11px] font-extrabold tabular-nums" title="Điểm cao nhất của bạn ở đề này">
+              <span>🏆</span>
+              <span>${attemptStats.bestScore1200}/1200</span>
+            </span>
+          `;
+        } else if (isFreeExam) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+              Miễn phí
+            </span>
+          `;
         } else {
           rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
         }
+
+        const attemptFooterHtml = attemptStats
+          ? `
+            <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums">
+              <span>Đã làm: <strong class="text-slate-800">${attemptStats.count} lần</strong></span>
+              <span>Gần nhất: <strong class="text-brand-900">${attemptStats.latestScore1200}/1200</strong></span>
+            </div>
+          `
+          : "";
 
         const cardClass = locked
           ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
@@ -7122,9 +7210,12 @@
               }
             </div>
 
-            <button type="button" data-examid="${escapeHtml(exam.id)}" class="${btnClass}">
-              ${btnInner}
-            </button>
+            <div>
+              <button type="button" data-examid="${escapeHtml(exam.id)}" class="${btnClass}">
+                ${btnInner}
+              </button>
+              ${attemptFooterHtml}
+            </div>
           </article>
         `;
       }).join("");
@@ -7262,14 +7353,12 @@
               const isFreeExam = Boolean(sExam.isFree);
               const locked = !isFreeExam && !isPro;
 
+              const attemptStats = !locked
+                ? getExamAttemptSummary(`Luyện Từng Phần • ${sExam.title}`, sExam.title)
+                : null;
+
               let rightBadgesHtml = "";
-              if (isFreeExam) {
-                rightBadgesHtml = `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-                    Miễn phí
-                  </span>
-                `;
-              } else if (locked) {
+              if (locked) {
                 rightBadgesHtml = `
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
                     <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -7278,9 +7367,31 @@
                     <span>PRO</span>
                   </span>
                 `;
+              } else if (attemptStats) {
+                rightBadgesHtml = `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-900 border border-brand-200 text-[11px] font-extrabold tabular-nums" title="Điểm quy đổi cao nhất của bạn ở đề này">
+                    <span>🏆</span>
+                    <span>${attemptStats.bestScore1200}/1200</span>
+                  </span>
+                `;
+              } else if (isFreeExam) {
+                rightBadgesHtml = `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                    Miễn phí
+                  </span>
+                `;
               } else {
                 rightBadgesHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Bộ gốc chuẩn</span>`;
               }
+
+              const attemptFooterHtml = attemptStats
+                ? `
+                  <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums">
+                    <span>Đã làm: <strong class="text-slate-800">${attemptStats.count} lần</strong></span>
+                    <span>Gần nhất: <strong class="text-brand-900">${attemptStats.latestScore1200}/1200</strong></span>
+                  </div>
+                `
+                : "";
 
               const cardClass = locked
                 ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
@@ -7318,9 +7429,12 @@
                       </span>
                     </div>
                   </div>
-                  <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
-                    ${btnInner}
-                  </button>
+                  <div>
+                    <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
+                      ${btnInner}
+                    </button>
+                    ${attemptFooterHtml}
+                  </div>
                 </article>
               `;
             })
@@ -8268,6 +8382,21 @@
           syncMistakeReviewOutcome(questions, state.answers);
         } else if (state.user && window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
           if (state.activeMode === "quick") clearPendingQuickResult();
+          // Cập nhật ngay danh sách lịch sử trên RAM để thẻ đề trong Phòng Đề hiện điểm ngay lập tức
+          state.profileAttempts = [
+            {
+              mode: state.activeMode,
+              exam_title: state.activeExamTitle,
+              score: totalCorrect,
+              total_questions: totalQ,
+              accuracy_pct: accuracyPct,
+              duration_seconds: state.totalElapsedSeconds,
+              created_at: new Date().toISOString()
+            },
+            ...(Array.isArray(state.profileAttempts) ? state.profileAttempts : [])
+          ];
+          renderVactRoom();
+
           window.VACT_SUPABASE.saveAttempt({
             mode: state.activeMode,
             title: state.activeExamTitle,
@@ -8276,6 +8405,15 @@
             accuracyPct,
             durationSeconds: state.totalElapsedSeconds,
             sectionStats
+          }).then(() => {
+            if (typeof window.VACT_SUPABASE.listAttempts === "function") {
+              window.VACT_SUPABASE.listAttempts(200).then((attRes) => {
+                if (attRes && attRes.ok) {
+                  state.profileAttempts = attRes.items || [];
+                  renderVactRoom();
+                }
+              });
+            }
           });
           if (
             wrongBankItems.length > 0 &&
@@ -11324,11 +11462,12 @@
             return;
           }
 
-          // Làm mới lại toàn bộ thống kê Hồ sơ & Tab Sổ lỗi (giữ nguyên vactlab_theme & quyền PRO)
+          // Làm mới lại toàn bộ thống kê Hồ sơ, thẻ đề Phòng Đề & Tab Sổ lỗi (giữ nguyên vactlab_theme & quyền PRO)
           if (clearAttempts) {
             state.profileAttempts = [];
             renderProfileDashboardStats();
             renderProfileAttemptsList();
+            renderVactRoom();
           }
           if (clearMistakes) {
             await refreshMistakesState();
