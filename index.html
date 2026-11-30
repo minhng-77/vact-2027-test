@@ -345,6 +345,69 @@
     html.dark .thin-scroll::-webkit-scrollbar-thumb {
       background: #475569;
     }
+
+    /* =========================================================
+       LANDING PAGE (TRANG CHỦ): FLOAT MOCKUP, REVEAL & FAQ ACCORDION
+       ========================================================= */
+    @keyframes vactFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: vactFloat 5.5s ease-in-out infinite;
+    }
+    .vact-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vact-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .vact-faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .vact-faq-body.is-open {
+      grid-template-rows: 1fr;
+    }
+    .vact-faq-body > div {
+      overflow: hidden;
+    }
+    .home-hero-bg {
+      background: radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.11), transparent 46%),
+                  radial-gradient(circle at 12% 78%, rgba(30, 58, 138, 0.08), transparent 42%);
+    }
+    html.dark .home-hero-bg {
+      background: radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.18), transparent 46%),
+                  radial-gradient(circle at 12% 78%, rgba(30, 58, 138, 0.22), transparent 42%);
+    }
+    html.dark .home-pro-card {
+      background-color: #16233B !important;
+      border-color: #3B82F6 !important;
+    }
+    html.dark .home-cta-white-btn {
+      background-color: #FFFFFF !important;
+      color: #1E3A8A !important;
+    }
+    html.dark .home-cta-white-btn:hover {
+      background-color: #EFF6FF !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float {
+        animation: none !important;
+      }
+      .vact-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .vact-faq-body {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -358,16 +421,23 @@
     <nav id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5">
         <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2.5 gap-x-3 xl:gap-x-6">
-          <!-- Left: VACTLab Geometric Brand -->
-          <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-            <span class="w-9 h-9 rounded-lg bg-white border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 p-1" aria-hidden="true">
+          <!-- Left: VACTLab Geometric Brand (Click to open Home Landing Page) -->
+          <div
+            id="brand-logo-home"
+            role="button"
+            tabindex="0"
+            title="Về trang chủ VACTLab"
+            aria-label="Về trang chủ VACTLab"
+            class="flex items-center gap-2.5 min-w-0 shrink-0 cursor-pointer group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/40 rounded-lg"
+          >
+            <span class="w-9 h-9 rounded-lg bg-white border border-slate-200/90 shadow-sm flex items-center justify-center shrink-0 p-1 group-hover:border-brand-600/50 transition" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
                 <path d="M6 11 H22.4 L27 19 H19.5 L32 40.6 L44.5 19 H37 L41.6 11 H58 L32 56 Z" fill="#1E3A8A" />
                 <rect x="27" y="19" width="10" height="10" fill="#2563EB" />
               </svg>
             </span>
             <div class="leading-tight min-w-0">
-              <div class="font-extrabold text-[15px] sm:text-base text-brand-900 tracking-tight">
+              <div class="font-extrabold text-[15px] sm:text-base text-brand-900 tracking-tight group-hover:text-brand-700 transition">
                 VACT<span class="font-semibold text-slate-800">Lab</span>
               </div>
               <div class="text-[11px] text-slate-500 font-medium hidden sm:block whitespace-nowrap">Luyện thi V-ACT 2027 • ĐHQG-HCM</div>
@@ -512,6 +582,548 @@
         </div>
       </div>
     </div>
+
+    <!-- =========================================================
+         MÀN HÌNH 0: TRANG CHỦ GIỚI THIỆU VACTLAB (LANDING PAGE)
+         ========================================================= -->
+    <section id="screen-home" class="hidden flex-1">
+      <!-- PHẦN 1: HERO BANNER & MOCKUP PHÒNG THI TƯƠNG TÁC -->
+      <div class="home-hero-bg border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Cột trái: Nội dung & CTA -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold tracking-tight">
+                <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                <span>Chuẩn ma trận ĐHQG-HCM 2026–2027 • GDPT 2018</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                Luyện thi ĐGNL V-ACT thực chiến —
+                <span class="text-blue-600">1.200 câu gốc</span> không trùng lặp.
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                Trải nghiệm phòng thi chuẩn 150 phút, bôi đen Highlight – Ghi chú trực tiếp trên đề và tự động gom câu sai vào Sổ lỗi để vá điểm yếu từng ngày.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  data-home-tab="quick"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-[15px] shadow-md shadow-blue-600/20 transition cursor-pointer"
+                >
+                  <span>Làm Test nhanh 20 câu miễn phí</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  type="button"
+                  data-home-tab="vact"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-sm sm:text-[15px] transition cursor-pointer"
+                >
+                  <span>Khám phá Phòng Đề</span>
+                </button>
+              </div>
+
+              <p class="text-xs text-slate-500 flex items-center gap-2 pt-0.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Không cần tạo tài khoản để thi thử • Hỗ trợ Sáng/Tối mượt trên điện thoại &amp; máy tính.</span>
+              </p>
+            </div>
+
+            <!-- Cột phải: Mockup phòng thi vẽ bằng HTML/CSS/SVG thuần -->
+            <div class="lg:col-span-6">
+              <div class="animate-float relative max-w-xl mx-auto">
+                <!-- Glow trang trí nhẹ phía sau -->
+                <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#1E3A8A]/15 via-[#2563EB]/10 to-sky-400/15 blur-xl pointer-events-none" aria-hidden="true"></div>
+
+                <!-- Khung giao diện phòng thi mô phỏng -->
+                <div class="relative rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+                  <!-- Thanh đầu phòng thi Focus Mode -->
+                  <div class="px-4 py-3 bg-[#0F172A] text-white flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                      <span class="text-xs font-bold tracking-wide text-slate-100">Focus Mode</span>
+                      <span class="text-slate-500">•</span>
+                      <span class="font-mono text-xs font-bold text-blue-300 tabular-nums">148:20</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-slate-200">Câu 14 / 120</span>
+                      <span class="px-2 py-0.5 rounded-md bg-blue-600/30 border border-blue-400/30 text-[10px] font-bold text-blue-200">Tiếng Việt</span>
+                    </div>
+                  </div>
+
+                  <!-- Nội dung ngữ liệu + Highlight & Ghi chú nổi -->
+                  <div class="p-4 sm:p-5 space-y-4">
+                    <div class="relative rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 p-3.5 text-xs sm:text-[13px] leading-relaxed text-slate-700">
+                      <!-- Bong bóng ghi chú mini phía trên -->
+                      <div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-semibold shadow-xs">
+                        <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        <span>Ghi chú: Từ khóa luận điểm chính đoạn 2</span>
+                      </div>
+
+                      <p>
+                        “Trong bối cảnh chuyển đổi số giáo dục, năng lực đọc hiểu phản biện không chỉ dừng ở việc tiếp nhận thông tin mà còn đòi hỏi người học
+                        <mark class="vact-hl px-1 py-0.5 rounded bg-[#FEF08A] text-[#0F172A] font-semibold">kiểm chứng nguồn dữ liệu và phát hiện lập luận ngụy biện</mark><span class="inline-flex items-center justify-center w-4 h-4 ml-1 rounded-full bg-amber-100 border border-amber-400 text-amber-800 text-[9px] font-bold align-middle" title="Ghi chú đính kèm">✎</span>
+                        trước khi đưa ra kết luận.”
+                      </p>
+                    </div>
+
+                    <!-- 2 phương án trắc nghiệm giả lập -->
+                    <div class="space-y-2">
+                      <div class="text-xs font-bold text-slate-900">Theo đoạn trích, năng lực đọc hiểu phản biện đòi hỏi điều gì?</div>
+                      <div class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-slate-700">
+                        <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">A</span>
+                        <span>Ghi nhớ nguyên văn toàn bộ số liệu thống kê trong văn bản.</span>
+                      </div>
+                      <div class="rounded-xl border-2 border-blue-600 bg-brand-50 px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs font-semibold text-slate-900 shadow-xs">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-6 h-6 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">B</span>
+                          <span>Kiểm chứng nguồn dữ liệu và nhận diện lập luận ngụy biện.</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-blue-600 shrink-0">✓ Đã chọn</span>
+                      </div>
+                    </div>
+
+                    <!-- Thanh công cụ Highlight mini dưới cùng mockup -->
+                    <div class="pt-1 flex items-center justify-between text-[11px] text-slate-500">
+                      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0F172A] text-white">
+                        <span class="w-3 h-3 rounded-full bg-[#FEF08A] border border-white/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#BBF7D0]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#FBCFE8]"></span>
+                        <span class="ml-1 text-[10px] font-semibold text-slate-200">Highlight &amp; Ghi chú</span>
+                      </div>
+                      <span class="font-semibold text-emerald-700">● Tự động lưu tiến độ</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 2: DẢI 4 SỐ LIỆU KIỂM ĐỊNH (COUNTER ANIMATION) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 vact-reveal">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+            <div
+              id="home-stat-questions"
+              class="vact-counter text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums"
+              data-counter-target="1200"
+              data-counter-suffix="+"
+              data-counter-format="vi"
+            >
+              1.200+
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Câu hỏi gốc chuẩn GDPT 2018</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+            <div
+              id="home-stat-full"
+              class="vact-counter text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums"
+              data-counter-target="10"
+              data-counter-suffix=""
+            >
+              10
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Đề Full 120 câu (trùng nhau đúng <strong>0 câu</strong>)</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+            <div
+              id="home-stat-section"
+              class="vact-counter text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums"
+              data-counter-target="40"
+              data-counter-suffix=""
+            >
+              40
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Đề Từng Phần 30 câu chuyên sâu</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+            <div
+              class="vact-counter text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums"
+              data-counter-target="100"
+              data-counter-suffix="%"
+            >
+              100%
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Biểu đồ SVG sắc nét &amp; lời giải chi tiết từng câu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 3: BENTO GRID — 4 TÍNH NĂNG KHÁC BIỆT CỦA VACTLAB -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+        <div class="max-w-2xl space-y-2 vact-reveal">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Tính năng cốt lõi</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Thiết kế riêng cho nhịp độ phòng thi V-ACT 150 phút
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+          <!-- Bento 1 (Lớn - 7 cột): Highlight & Ghi chú ngay trên đề -->
+          <div class="md:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-5 vact-reveal">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                <span>✨</span>
+                <span>Chuẩn thi máy quốc tế</span>
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Highlight &amp; Ghi chú ngay trên đề</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tô sáng 3 màu pastel và ghim ghi chú trực tiếp trên bài đọc hiểu / chùm Logic, giữ nguyên đánh dấu khi chuyển câu trong cùng ngữ liệu giống chuẩn thi máy quốc tế.
+              </p>
+            </div>
+            <!-- Thanh minh họa 3 chấm màu + icon note mini -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F172A] text-white shadow-sm">
+                <span class="w-4 h-4 rounded-full bg-[#FEF08A] border-2 border-white/80"></span>
+                <span class="w-4 h-4 rounded-full bg-[#BBF7D0] border border-white/50"></span>
+                <span class="w-4 h-4 rounded-full bg-[#FBCFE8] border border-white/50"></span>
+                <span class="w-px h-4 bg-slate-600 mx-0.5"></span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  Ghi chú
+                </span>
+              </div>
+              <span class="text-xs font-medium text-slate-500">Không xung đột phím tắt A/B/C/D khi gõ</span>
+            </div>
+          </div>
+
+          <!-- Bento 2 (Vừa - 5 cột): Tab Sổ lỗi cá nhân hóa -->
+          <div class="md:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-5 vact-reveal">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                <span>🎯</span>
+                <span>Tự động vá lỗ hổng</span>
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Tab Sổ lỗi cá nhân hóa</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tự động ghi nhận câu làm sai theo tài khoản, thống kê Top 3 chuyên đề yếu nhất và kéo kèm nguyên vẹn đoạn văn/biểu đồ SVG gốc khi ôn lại.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-700">Top điểm yếu: Logic &amp; Số liệu</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[10px]">Cần vá</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-emerald-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3 (Vừa - 5 cột): Kho đề phân hóa cao & Cập nhật cuốn chiếu -->
+          <div class="md:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-5 vact-reveal">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">
+                <span>📊</span>
+                <span>4 mảng chuẩn ma trận</span>
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Kho đề phân hóa cao &amp; Cập nhật cuốn chiếu</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Phủ đủ 4 phần <em>Tiếng Việt, Tiếng Anh, Toán học, Tư duy khoa học</em> (có biểu đồ miền, cột, tròn, đường, sóng dừng SVG) và sẵn sàng mở khóa thêm đề mới liên tục ở Trang 2.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Tiếng Việt</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Tiếng Anh</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Toán học</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Tư duy khoa học</span>
+            </div>
+          </div>
+
+          <!-- Bento 4 (Lớn - 7 cột): Focus Mode 150 phút & Quy đổi điểm trường -->
+          <div class="md:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between gap-5 vact-reveal">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                <span>⏱️</span>
+                <span>Thi thật &amp; Tra cứu nguyện vọng</span>
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Focus Mode 150 phút &amp; Quy đổi điểm trường</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Chuyển đổi linh hoạt giữa <em>Focus Mode</em> bấm giờ nghiêm ngặt và <em>Luyện tập</em> xem đáp án từng câu, kèm công cụ tra cứu phổ điểm &amp; ngưỡng 112 trường đại học.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="font-bold text-slate-900">Focus Mode 150p</div>
+                <div class="text-slate-500 mt-0.5">Ẩn thanh điều hướng, bấm giờ chuẩn thi thật</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="font-bold text-slate-900">Quy đổi &amp; 112 Trường</div>
+                <div class="text-slate-500 mt-0.5">Tính bách phân vị &amp; so ngưỡng ĐHQG-HCM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 4: LỘ TRÌNH 3 BƯỚC ÔN THI HIỆU QUẢ -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+        <div class="max-w-2xl space-y-2 vact-reveal">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Lộ trình đề xuất</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            3 bước tăng điểm V-ACT bền vững
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 relative">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs space-y-3 vact-reveal">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 font-extrabold text-sm flex items-center justify-center tabular-nums">01</span>
+              <span class="text-xs font-semibold text-slate-400">25 phút • Miễn phí</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Đo trình độ (25 phút)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Làm <em>Test nhanh 20 câu</em> miễn phí để nhận diện ngay điểm mạnh – yếu ở cả 4 mảng kiến thức.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs space-y-3 vact-reveal">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 font-extrabold text-sm flex items-center justify-center tabular-nums">02</span>
+              <span class="text-xs font-semibold text-slate-400">30 câu &amp; 120 câu</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Thực chiến kho đề</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Luyện chắc từng phần 30 câu rồi bấm giờ <em>Đề Full 120 câu</em> trong Focus Mode để rèn sức bền.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs space-y-3 vact-reveal">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm flex items-center justify-center tabular-nums">03</span>
+              <span class="text-xs font-semibold text-slate-400">Ôn tập thông minh</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Vá lỗi triệt để</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mở Tab <em>Sổ lỗi</em> luyện lại các câu hay sai kèm nguyên ngữ liệu gốc cho đến khi dọn sạch lỗ hổng.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 5: SO SÁNH MINH BẠCH MIỄN PHÍ VS GÓI PRO (49.000Đ) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2 vact-reveal">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Minh bạch chi phí</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Bắt đầu miễn phí — Nâng cấp PRO 1 lần duy nhất
+          </h2>
+          <p class="text-sm text-slate-600">Không gia hạn theo tháng, không phí ẩn. Mở khóa trọn bộ kho đề và mọi bản cập nhật mới.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+          <!-- Gói Miễn phí -->
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6 vact-reveal">
+            <div class="space-y-4">
+              <div>
+                <div class="text-sm font-bold text-slate-500 uppercase tracking-wider">Tài khoản Miễn phí</div>
+                <div class="mt-2 flex items-baseline gap-1.5">
+                  <span class="text-3xl font-extrabold text-slate-900 tabular-nums">0đ</span>
+                  <span class="text-xs text-slate-500">/ mãi mãi</span>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                  <span>Test nhanh 20 câu chuẩn hóa 4 mảng kiến thức</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                  <span>Đề Full số 01 (120 câu) &amp; 4 Đề từng phần miễn phí</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                  <span>Dùng trọn bộ Highlight – Ghi chú &amp; Chế độ Sáng/Tối</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                  <span>Xem thống kê điểm yếu tại Tab Sổ lỗi</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-home-tab="quick"
+              class="w-full py-3 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-sm transition cursor-pointer"
+            >
+              Thử Test nhanh ngay
+            </button>
+          </div>
+
+          <!-- Gói PRO 49.000đ -->
+          <div class="home-pro-card relative rounded-2xl bg-white border-2 border-blue-600 p-6 sm:p-7 shadow-lg shadow-blue-600/10 flex flex-col justify-between gap-6 vact-reveal">
+            <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold tracking-wide shadow-xs">
+              Phổ biến nhất
+            </span>
+            <div class="space-y-4">
+              <div>
+                <div class="text-sm font-bold text-blue-600 uppercase tracking-wider">Gói PRO • Mở khóa 1 lần</div>
+                <div class="mt-2 flex items-baseline gap-1.5">
+                  <span class="text-3xl font-extrabold text-slate-900 tabular-nums">49.000đ</span>
+                  <span class="text-xs text-slate-500">/ dùng trọn đời tài khoản</span>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-blue-600 font-bold mt-0.5">✓</span>
+                  <span>Mở khóa toàn bộ <strong>10 Đề Full &amp; 40 Đề Từng Phần (1.200 câu gốc)</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-blue-600 font-bold mt-0.5">✓</span>
+                  <span><strong>Tự động mở miễn phí mọi đề mới phát hành ở Trang 2</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-blue-600 font-bold mt-0.5">✓</span>
+                  <span>Test nhanh PRO ngẫu nhiên không gãy chùm từ toàn kho</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-blue-600 font-bold mt-0.5">✓</span>
+                  <span><strong>Luyện vá lỗi không giới hạn</strong> trong Tab Sổ lỗi &amp; tùy chỉnh Avatar PRO</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              id="btn-home-pro-cta"
+              type="button"
+              class="w-full py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+            >
+              Mở khóa PRO 49k →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHẦN 6: FAQ NHANH (4 CÂU ACCORDION) + DẢI CTA CHỐT CUỐI -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+        <!-- FAQ Accordion -->
+        <div class="max-w-3xl mx-auto space-y-5 vact-reveal">
+          <div class="text-center space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Giải đáp nhanh</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Câu hỏi thường gặp</h2>
+          </div>
+
+          <div class="space-y-3" id="home-faq-list">
+            <!-- FAQ 1 -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+              <button
+                type="button"
+                data-faq-toggle
+                aria-expanded="false"
+                class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition cursor-pointer"
+              >
+                <span class="text-sm sm:text-[15px] font-bold text-slate-900">Đề trên VACTLab có bám sát cấu trúc ĐHQG-HCM 2026–2027 không?</span>
+                <svg data-faq-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="vact-faq-body">
+                <div>
+                  <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Có. Toàn bộ đề được biên soạn theo đúng cấu trúc <strong>120 câu – 150 phút</strong> chuẩn GDPT 2018 của ĐHQG-HCM (30 Tiếng Việt, 30 Tiếng Anh, 30 Toán học, 30 Tư duy khoa học). Hiện kho đề đã có <strong>1.200 câu gốc</strong> chia thành 10 Đề Full độc lập, trùng nhau đúng <strong>0 câu</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+              <button
+                type="button"
+                data-faq-toggle
+                aria-expanded="false"
+                class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition cursor-pointer"
+              >
+                <span class="text-sm sm:text-[15px] font-bold text-slate-900">Gói PRO 49k có phải gia hạn theo tháng không? Sau này thêm Đề 11, 12 ở Trang 2 có mất thêm phí không?</span>
+                <svg data-faq-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="vact-faq-body">
+                <div>
+                  <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Không cần gia hạn. Bạn chỉ kích hoạt <strong>1 lần duy nhất</strong> và quyền PRO gắn vĩnh viễn vào tài khoản. Mọi đề mới cập nhật sau này ở Trang 2 (Đề 11, Đề 12...) đều sẽ được <strong>tự động mở khóa miễn phí</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+              <button
+                type="button"
+                data-faq-toggle
+                aria-expanded="false"
+                class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition cursor-pointer"
+              >
+                <span class="text-sm sm:text-[15px] font-bold text-slate-900">Làm bài trên điện thoại có bị vỡ bảng số liệu hay mờ biểu đồ không?</span>
+                <svg data-faq-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="vact-faq-body">
+                <div>
+                  <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Không. 100% biểu đồ, đồ thị và hình vẽ trên VACTLab được dựng bằng <strong>vector SVG sắc nét</strong> ở mọi độ phóng đại; các bảng số liệu tự động cuộn ngang gọn gàng trên màn hình nhỏ và tương thích hoàn toàn với chế độ Sáng/Tối.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+              <button
+                type="button"
+                data-faq-toggle
+                aria-expanded="false"
+                class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition cursor-pointer"
+              >
+                <span class="text-sm sm:text-[15px] font-bold text-slate-900">Khi cần hỗ trợ kích hoạt PRO hoặc góp ý thì liên hệ ở đâu?</span>
+                <svg data-faq-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="vact-faq-body">
+                <div>
+                  <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Bạn có thể gửi trực tiếp ngay trong biểu mẫu <strong>Góp ý / Báo lỗi</strong> ở mục <strong>Cài đặt (icon bánh răng trên Header)</strong> hoặc nhắn qua email <a href="mailto:hotro.vactlab@gmail.com" class="text-blue-600 font-semibold hover:underline">hotro.vactlab@gmail.com</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dải CTA chốt cuối -->
+        <div class="rounded-3xl bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#1D4ED8] text-white px-6 py-10 sm:px-10 sm:py-12 shadow-xl text-center space-y-5 vact-reveal">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight max-w-2xl mx-auto leading-snug">
+            Sẵn sàng kiểm tra năng lực V-ACT của bạn chỉ trong 25 phút?
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100 max-w-xl mx-auto">
+            Làm ngay bài Test nhanh 20 câu phủ đủ 4 mảng kiến thức — nhận điểm và phân tích năng lực tức thì.
+          </p>
+          <div class="pt-1">
+            <button
+              type="button"
+              data-home-tab="quick"
+              class="home-cta-white-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-xl bg-white hover:bg-blue-50 text-[#1E3A8A] font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer"
+            >
+              <span>Làm Test nhanh 20 câu miễn phí</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          MÀN HÌNH 1A: TAB TEST NHANH 15 PHÚT (MIỄN PHÍ)
@@ -2124,6 +2736,11 @@
           <div class="md:col-span-3 space-y-3">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Điều hướng nhanh</h3>
             <ul class="space-y-2 text-xs sm:text-[13px]">
+              <li>
+                <button type="button" data-footer-tab="home" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                  Trang chủ
+                </button>
+              </li>
               <li>
                 <button type="button" data-footer-tab="quick" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Test nhanh
@@ -4060,6 +4677,8 @@
       btnOpenAdmin: document.getElementById("btn-open-admin"),
       btnLogout: document.getElementById("btn-logout"),
 
+      brandLogoHome: document.getElementById("brand-logo-home"),
+      screenHome: document.getElementById("screen-home"),
       screenStart: document.getElementById("screen-start"),
       screenVact: document.getElementById("screen-vact"),
       screenLookup: document.getElementById("screen-lookup"),
@@ -4487,6 +5106,7 @@
 
     /** Chuyển màn hình hiển thị (tự động ẩn Header & Dải thông tin khi vào Focus Mode) */
     function showScreen(screenName) {
+      if (el.screenHome) el.screenHome.classList.add("hidden");
       el.screenStart.classList.add("hidden");
       el.screenVact.classList.add("hidden");
       if (el.screenMistakes) el.screenMistakes.classList.add("hidden");
@@ -4508,6 +5128,7 @@
         if (el.mainFooter) el.mainFooter.classList.remove("hidden");
       }
 
+      if (screenName === "home" && el.screenHome) el.screenHome.classList.remove("hidden");
       if (screenName === "start") el.screenStart.classList.remove("hidden");
       if (screenName === "vact") el.screenVact.classList.remove("hidden");
       if (screenName === "mistakes" && el.screenMistakes) el.screenMistakes.classList.remove("hidden");
@@ -4518,13 +5139,15 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /** Chuyển giữa 4 Tab chính trên thanh Segmented Pill Control */
-    function switchTab(tabName) {
+    /** Chuyển giữa Trang chủ và 4 Tab chính trên thanh Segmented Pill Control */
+    function switchTab(tabName, options = {}) {
       stopTimer();
       state.activeTab = tabName;
-      try {
-        sessionStorage.setItem("vactlab_active_tab", tabName);
-      } catch (_) {}
+      if (!options.skipPersist) {
+        try {
+          sessionStorage.setItem("vactlab_active_tab", tabName);
+        } catch (_) {}
+      }
 
       const activeTabClass =
         "inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap";
@@ -4545,7 +5168,11 @@
         node.setAttribute("aria-selected", String(isActive));
       });
 
-      if (tabName === "vact") {
+      if (tabName === "home") {
+        showScreen("home");
+        if (typeof syncHomeProCta === "function") syncHomeProCta();
+        if (typeof triggerHomeVisibleCheck === "function") triggerHomeVisibleCheck();
+      } else if (tabName === "vact") {
         renderVactRoom();
         showScreen("vact");
       } else if (tabName === "mistakes") {
@@ -4715,6 +5342,7 @@
 
     /** Đồng bộ phiên đăng nhập & hồ sơ từ Supabase */
     async function syncAuthAndProfile() {
+      const wasLoggedIn = Boolean(state.user);
       const sb = window.VACT_SUPABASE;
       if (!sb || !sb.isAvailable()) {
         state.user = null;
@@ -4723,6 +5351,13 @@
         renderAuthHeader();
         renderQuickIntroState();
         renderVactRoom();
+        if (typeof syncHomeProCta === "function") syncHomeProCta();
+        if (!state.hasInitialAuthRouted) {
+          state.hasInitialAuthRouted = true;
+          if (!state.hasSavedTabOnBoot) {
+            switchTab("home", { skipPersist: true });
+          }
+        }
         return;
       }
 
@@ -4749,13 +5384,28 @@
       renderAuthHeader();
       renderQuickIntroState();
       renderVactRoom();
+      if (typeof syncHomeProCta === "function") syncHomeProCta();
+
+      const isViewingResult = el.screenResult && !el.screenResult.classList.contains("hidden");
+      const isInQuiz = el.screenQuiz && !el.screenQuiz.classList.contains("hidden");
+
+      // Điều hướng thông minh khi mới tải trang hoặc khi Khách vừa đăng nhập thành công
+      if (!state.hasInitialAuthRouted) {
+        state.hasInitialAuthRouted = true;
+        if (!state.hasSavedTabOnBoot && !isInQuiz && !isViewingResult) {
+          switchTab(state.user ? "quick" : "home", { skipPersist: true });
+        }
+      } else if (!wasLoggedIn && state.user) {
+        if (state.activeTab === "home" && !isViewingResult && !isInQuiz) {
+          switchTab("quick");
+        }
+      }
 
       // Nếu khách vừa đăng nhập/đăng ký thành công: tự động mở khóa lời giải bài vừa làm & lưu lên Supabase
       if (state.user) {
         const flushed = await flushPendingQuickResultIfLoggedIn();
         const isViewingQuickResult =
-          el.screenResult &&
-          !el.screenResult.classList.contains("hidden") &&
+          isViewingResult &&
           state.activeMode === "quick" &&
           state.isSubmitted;
         if (isViewingQuickResult) {
@@ -10238,6 +10888,198 @@
       }
     }
 
+    // =========================================================================
+    // HỆ THỐNG TRANG CHỦ GIỚI THIỆU (LANDING PAGE: STATS ĐỘNG, REVEAL, COUNTER, FAQ)
+    // =========================================================================
+    let homeRevealObserver = null;
+    let homeCounterObserver = null;
+
+    function formatCounterNumber(val, formatType) {
+      if (formatType === "vi") {
+        return Math.round(val).toLocaleString("vi-VN");
+      }
+      return String(Math.round(val));
+    }
+
+    function animateCounterNode(node) {
+      if (!node || node.dataset.counterDone === "1") return;
+      node.dataset.counterDone = "1";
+      const target = Number(node.dataset.counterTarget || 0);
+      const suffix = node.dataset.counterSuffix || "";
+      const formatType = node.dataset.counterFormat || "";
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || target <= 0) {
+        node.textContent = formatCounterNumber(target, formatType) + suffix;
+        return;
+      }
+
+      const duration = 900;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        node.textContent = formatCounterNumber(current, formatType) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          node.textContent = formatCounterNumber(target, formatType) + suffix;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function triggerHomeVisibleCheck() {
+      if (!el.screenHome || el.screenHome.classList.contains("hidden")) return;
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      el.screenHome.querySelectorAll(".vact-reveal").forEach((node) => {
+        if (prefersReduced || !homeRevealObserver) {
+          node.classList.add("is-visible");
+        } else {
+          homeRevealObserver.observe(node);
+        }
+      });
+
+      el.screenHome.querySelectorAll(".vact-counter").forEach((node) => {
+        if (node.dataset.counterDone === "1") return;
+        if (prefersReduced || !homeCounterObserver) {
+          animateCounterNode(node);
+        } else {
+          homeCounterObserver.observe(node);
+        }
+      });
+    }
+
+    function syncHomeProCta() {
+      const btn = document.getElementById("btn-home-pro-cta");
+      if (!btn) return;
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+      btn.textContent = isPro
+        ? "Bạn đang là thành viên PRO — Vào Phòng Đề →"
+        : "Mở khóa PRO 49k →";
+    }
+
+    function initHomeLandingSystem() {
+      // 1. Nạp số liệu động từ kho đề thực tế
+      const packs = Array.isArray(window.VACT_QUESTION_PACKS) ? window.VACT_QUESTION_PACKS : [];
+      const bankMeta =
+        window.VACT_QUESTION_BANK && typeof window.VACT_QUESTION_BANK.getBankSummary === "function"
+          ? window.VACT_QUESTION_BANK.getBankSummary()
+          : null;
+      const totalQuestions = Math.max(
+        1200,
+        (bankMeta && bankMeta.totalQuestions) || packs.reduce((sum, p) => sum + (Array.isArray(p.questions) ? p.questions.length : 0), 0)
+      );
+      const packCount = Math.max(10, packs.length || (bankMeta && bankMeta.packCount) || 10);
+      const sectionExamCount = packCount * 4;
+
+      const statQ = document.getElementById("home-stat-questions");
+      const statFull = document.getElementById("home-stat-full");
+      const statSec = document.getElementById("home-stat-section");
+      if (statQ) {
+        statQ.dataset.counterTarget = String(totalQuestions);
+        statQ.textContent = totalQuestions.toLocaleString("vi-VN") + "+";
+      }
+      if (statFull) {
+        statFull.dataset.counterTarget = String(packCount);
+        statFull.textContent = String(packCount);
+      }
+      if (statSec) {
+        statSec.dataset.counterTarget = String(sectionExamCount);
+        statSec.textContent = String(sectionExamCount);
+      }
+
+      // 2. Click / Enter trên Logo VACTLab -> mở lại Trang chủ bất kỳ lúc nào
+      if (el.brandLogoHome) {
+        el.brandLogoHome.addEventListener("click", () => switchTab("home"));
+        el.brandLogoHome.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            switchTab("home");
+          }
+        });
+      }
+
+      // 3. Các nút CTA chuyển Tab trên Trang chủ
+      if (el.screenHome) {
+        el.screenHome.querySelectorAll("button[data-home-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.homeTab;
+            if (target) switchTab(target);
+          });
+        });
+      }
+
+      // 4. Nút CTA Gói PRO 49k -> chuyển sang Phòng Đề và cuộn tới hộp kích hoạt PRO
+      const btnHomePro = document.getElementById("btn-home-pro-cta");
+      if (btnHomePro) {
+        btnHomePro.addEventListener("click", () => {
+          switchTab("vact");
+          const isPro = Boolean(state.profile && state.profile.is_pro);
+          if (!isPro) {
+            setTimeout(() => {
+              const targetCard =
+                (el.vactLockCard && !el.vactLockCard.classList.contains("hidden") && el.vactLockCard) ||
+                (el.vactGuestCard && !el.vactGuestCard.classList.contains("hidden") && el.vactGuestCard);
+              if (targetCard && typeof targetCard.scrollIntoView === "function") {
+                targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            }, 120);
+          }
+        });
+      }
+
+      // 5. FAQ Accordion mượt (4 câu)
+      const faqList = document.getElementById("home-faq-list");
+      if (faqList) {
+        faqList.addEventListener("click", (e) => {
+          const toggleBtn = e.target.closest("button[data-faq-toggle]");
+          if (!toggleBtn) return;
+          const card = toggleBtn.parentElement;
+          const body = card ? card.querySelector(".vact-faq-body") : null;
+          const chevron = toggleBtn.querySelector("[data-faq-chevron]");
+          if (!body) return;
+
+          const willOpen = !body.classList.contains("is-open");
+          body.classList.toggle("is-open", willOpen);
+          toggleBtn.setAttribute("aria-expanded", String(willOpen));
+          if (chevron) chevron.classList.toggle("rotate-180", willOpen);
+        });
+      }
+
+      // 6. IntersectionObserver gọn nhẹ cho Reveal & Counter (chạy 1 lần)
+      if ("IntersectionObserver" in window) {
+        homeRevealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                homeRevealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        homeCounterObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCounterNode(entry.target);
+                homeCounterObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+      }
+
+      syncHomeProCta();
+    }
+
     // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
     (function initApp() {
       el.btnContactZalo.href = CONTACT_ZALO_URL;
@@ -10246,7 +11088,7 @@
       renderAuthHeader();
 
       // Khôi phục đúng tab & mục con đang mở trước khi refresh trang
-      let savedTab = "quick";
+      let savedTab = null;
       try {
         const stSub = sessionStorage.getItem("vactlab_vact_subtab");
         if (stSub === "full" || stSub === "section") {
@@ -10257,10 +11099,13 @@
           state.vactSectionKey = stSec;
         }
         const stTab = sessionStorage.getItem("vactlab_active_tab");
-        if (stTab === "quick" || stTab === "vact" || stTab === "mistakes" || stTab === "lookup") {
+        if (stTab === "home" || stTab === "quick" || stTab === "vact" || stTab === "mistakes" || stTab === "lookup") {
           savedTab = stTab;
         }
       } catch (_) {}
+
+      state.hasSavedTabOnBoot = Boolean(savedTab);
+      state.hasInitialAuthRouted = false;
 
       renderVactRoom();
       renderLookupConverter();
@@ -10268,8 +11113,13 @@
       initAnnotationSystem();
       initMistakesSystem();
       initSettingsSystem();
-      if (savedTab !== "quick") {
-        switchTab(savedTab);
+      initHomeLandingSystem();
+
+      if (savedTab) {
+        switchTab(savedTab, { skipPersist: true });
+      } else {
+        // Mặc định hiển thị Trang chủ cho Khách; nếu có phiên đăng nhập Supabase, syncAuthAndProfile sẽ chuyển thẳng sang Test nhanh
+        switchTab("home", { skipPersist: true });
       }
 
       if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
