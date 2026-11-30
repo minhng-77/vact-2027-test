@@ -8173,6 +8173,7 @@
     function toggleFlagCurrent() {
       state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
       renderQuizView();
+      saveActiveSessionSnapshot("quiz");
     }
 
     /** Nhảy nhanh tới câu hỏi đã đánh dấu tiếp theo */
@@ -9196,6 +9197,9 @@
           }
         </article>
       `;
+      if (state.isSubmitted && !el.screenResult.classList.contains("hidden")) {
+        saveActiveSessionSnapshot("result");
+      }
     }
 
     // =========================================================
@@ -12403,6 +12407,21 @@
         renderVactRoom();
         if (state.activeTab === "mistakes" && state.user) {
           loadAndRenderMistakesTab();
+        }
+        if (
+          el.screenResult &&
+          !el.screenResult.classList.contains("hidden") &&
+          state.isSubmitted &&
+          state.activeMode !== "mistakes" &&
+          el.btnResultReviewMistakes
+        ) {
+          const wrongBankItems = collectBankWrongItemsFromSession();
+          if (wrongBankItems.length > 0) {
+            if (el.btnResultReviewMistakesLabel) {
+              el.btnResultReviewMistakesLabel.textContent = `Xem & Ôn lại ${wrongBankItems.length} câu vừa sai`;
+            }
+            el.btnResultReviewMistakes.classList.remove("hidden");
+          }
         }
       }
       if (document.readyState === "loading") {
