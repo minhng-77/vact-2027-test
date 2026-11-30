@@ -5319,6 +5319,7 @@
 
     /** Escape HTML để hiển thị an toàn chuỗi người dùng hoặc text câu hỏi */
     function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -10812,7 +10813,7 @@
                   <div class="space-y-1 min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold tabular-nums">Sai ${q.wrongCount} lần</span>
-                      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${gMeta.badgeClass}">${escapeHtml(gMeta.label)}</span>
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${gMeta.badgeClass}">${escapeHtml(gMeta.name || gMeta.shortName || "")}</span>
                       <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(q.topic || "")}</span>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-800 leading-relaxed line-clamp-2">${escapeHtml(preview)}</p>
