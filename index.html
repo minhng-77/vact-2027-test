@@ -104,6 +104,56 @@
       font-size: 75%;
       line-height: 0;
     }
+    /* Công cụ bôi đen (Highlight & Ghi chú trong phòng thi) */
+    .vact-hl {
+      border-radius: 3px;
+      padding: 0 1px;
+      cursor: pointer;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .vact-hl[data-hl-color="yellow"] {
+      background-color: #FEF08A;
+      color: inherit;
+    }
+    .vact-hl[data-hl-color="mint"] {
+      background-color: #BBF7D0;
+      color: inherit;
+    }
+    .vact-hl[data-hl-color="pink"] {
+      background-color: #FBCFE8;
+      color: inherit;
+    }
+    .vact-noted {
+      border-bottom: 2px dashed #F59E0B;
+      cursor: pointer;
+      padding-bottom: 1px;
+    }
+    .vact-note-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: super;
+      width: 17px;
+      height: 17px;
+      margin-left: 2px;
+      padding: 0;
+      border-radius: 9999px;
+      background-color: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #F59E0B;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .vact-note-badge:hover {
+      background-color: #FDE68A;
+      transform: scale(1.12);
+    }
   </style>
 </head>
 
@@ -1148,13 +1198,27 @@
                 PRO • Đề ngẫu nhiên từ kho đề
               </span>
             </div>
-            <button
-              id="btn-exit-quiz"
-              type="button"
-              class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition cursor-pointer shrink-0"
-            >
-              <span>Thoát phòng thi</span>
-            </button>
+            <div class="flex items-center gap-3 shrink-0">
+              <button
+                id="btn-clear-all-annotations"
+                type="button"
+                class="hidden inline-flex items-center gap-1 text-xs font-medium text-amber-700 hover:text-amber-900 transition cursor-pointer"
+                title="Xóa toàn bộ highlight và ghi chú trong bài thi hiện tại"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span class="hidden sm:inline">Xóa tất cả đánh dấu</span>
+                <span class="sm:hidden">Xóa đánh dấu</span>
+              </button>
+              <button
+                id="btn-exit-quiz"
+                type="button"
+                class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition cursor-pointer shrink-0"
+              >
+                <span>Thoát phòng thi</span>
+              </button>
+            </div>
           </div>
 
           <!-- Active Question Sheet -->
@@ -2684,6 +2748,175 @@
       <span id="copy-toast-text">Đã sao chép!</span>
     </div>
 
+    <!-- =========================================================
+         THANH CÔNG CỤ NỔI BÔI ĐEN (HIGHLIGHT & GHI CHÚ)
+         ========================================================= -->
+    <div
+      id="vact-annot-toolbar"
+      role="toolbar"
+      aria-label="Công cụ bôi đen và ghi chú"
+      class="hidden fixed z-[65] bg-[#0F172A] text-white rounded-xl shadow-xl border border-slate-700/80 p-1.5 select-none"
+    >
+      <!-- Hàng nút thao tác nhanh -->
+      <div id="vact-annot-actions" class="flex items-center gap-1">
+        <!-- 3 màu Highlight (Vàng pastel mặc định, Xanh mint, Hồng phấn) -->
+        <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-slate-800/90 border border-slate-700/70">
+          <button
+            type="button"
+            data-hl-pick="yellow"
+            title="Tô sáng Vàng pastel"
+            aria-label="Tô sáng Vàng pastel"
+            class="w-5 h-5 rounded-full bg-[#FEF08A] border-2 border-white/80 hover:scale-110 transition cursor-pointer shrink-0"
+          ></button>
+          <button
+            type="button"
+            data-hl-pick="mint"
+            title="Tô sáng Xanh mint"
+            aria-label="Tô sáng Xanh mint"
+            class="w-5 h-5 rounded-full bg-[#BBF7D0] border border-white/60 hover:scale-110 transition cursor-pointer shrink-0"
+          ></button>
+          <button
+            type="button"
+            data-hl-pick="pink"
+            title="Tô sáng Hồng phấn"
+            aria-label="Tô sáng Hồng phấn"
+            class="w-5 h-5 rounded-full bg-[#FBCFE8] border border-white/60 hover:scale-110 transition cursor-pointer shrink-0"
+          ></button>
+        </div>
+
+        <!-- Nút Xóa highlight (chỉ hiện khi đoạn đang chọn có highlight) -->
+        <button
+          id="btn-annot-clear-hl"
+          type="button"
+          class="hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-200 hover:text-red-200 text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+          title="Gỡ lớp tô sáng trên đoạn này"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span>Xóa highlight</span>
+        </button>
+
+        <!-- Nút Ghi chú -->
+        <button
+          id="btn-annot-add-note"
+          type="button"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-600 text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+          title="Thêm ghi chú vào đoạn bôi đen"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Ghi chú</span>
+        </button>
+      </div>
+
+      <!-- Hộp nhập ghi chú mini ngay tại chỗ -->
+      <div id="vact-annot-note-composer" class="hidden w-[260px] sm:w-[290px] p-1.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Thêm ghi chú</span>
+          <span id="vact-annot-composer-quote" class="text-[11px] italic text-slate-400 truncate max-w-[170px]"></span>
+        </div>
+        <textarea
+          id="vact-annot-note-input"
+          rows="2"
+          maxlength="300"
+          placeholder="Nhập ghi chú nhanh (từ khóa, bẫy đề, suy luận)..."
+          class="w-full px-2.5 py-2 rounded-lg bg-slate-800 border border-slate-600 text-white placeholder:text-slate-400 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/40 focus:border-amber-400 resize-none"
+        ></textarea>
+        <div class="flex items-center justify-end gap-1.5">
+          <button
+            id="btn-annot-note-cancel"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer"
+          >
+            Hủy
+          </button>
+          <button
+            id="btn-annot-note-save"
+            type="button"
+            class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition cursor-pointer"
+          >
+            Lưu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         NOTE POPOVER (XEM / SỬA / XÓA GHI CHÚ KHI BẤM DẤU HIỆU NHỎ)
+         ========================================================= -->
+    <div
+      id="vact-note-popover"
+      role="dialog"
+      aria-label="Chi tiết ghi chú"
+      class="hidden fixed z-[66] w-[280px] sm:w-[310px] rounded-xl bg-white border border-amber-200 shadow-xl p-3.5 space-y-2.5"
+    >
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800">
+          <span class="w-4 h-4 rounded-full bg-amber-100 border border-amber-400 text-amber-700 inline-flex items-center justify-center text-[10px]">✎</span>
+          <span>Ghi chú của bạn</span>
+        </div>
+        <button
+          id="btn-note-popover-close"
+          type="button"
+          aria-label="Đóng ghi chú"
+          class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-[11px] font-bold transition cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p id="vact-note-popover-quote" class="text-[11px] italic text-slate-500 bg-slate-50 border-l-2 border-amber-400 px-2.5 py-1.5 rounded-r-md line-clamp-2"></p>
+
+      <!-- Chế độ xem -->
+      <div id="vact-note-popover-view" class="space-y-2.5">
+        <p id="vact-note-popover-text" class="text-xs sm:text-[13px] text-slate-800 leading-relaxed whitespace-pre-wrap break-words"></p>
+        <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-100">
+          <button
+            id="btn-note-popover-edit"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+          >
+            Sửa
+          </button>
+          <button
+            id="btn-note-popover-delete"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition cursor-pointer"
+          >
+            Xóa ghi chú
+          </button>
+        </div>
+      </div>
+
+      <!-- Chế độ sửa -->
+      <div id="vact-note-popover-edit" class="hidden space-y-2">
+        <textarea
+          id="vact-note-popover-input"
+          rows="3"
+          maxlength="300"
+          class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/30 focus:border-amber-500 resize-none"
+        ></textarea>
+        <div class="flex items-center justify-end gap-1.5">
+          <button
+            id="btn-note-popover-cancel-edit"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+          >
+            Hủy
+          </button>
+          <button
+            id="btn-note-popover-save-edit"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Lưu
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Supabase JS SDK v2 + Wrapper -->
@@ -3361,7 +3594,30 @@
       btnRetakeLabel: document.getElementById("btn-retake-label"),
 
       copyToast: document.getElementById("copy-toast"),
-      copyToastText: document.getElementById("copy-toast-text")
+      copyToastText: document.getElementById("copy-toast-text"),
+
+      // Công cụ bôi đen (Highlight & Ghi chú)
+      btnClearAllAnnotations: document.getElementById("btn-clear-all-annotations"),
+      annotToolbar: document.getElementById("vact-annot-toolbar"),
+      annotActions: document.getElementById("vact-annot-actions"),
+      btnAnnotClearHl: document.getElementById("btn-annot-clear-hl"),
+      btnAnnotAddNote: document.getElementById("btn-annot-add-note"),
+      annotNoteComposer: document.getElementById("vact-annot-note-composer"),
+      annotComposerQuote: document.getElementById("vact-annot-composer-quote"),
+      annotNoteInput: document.getElementById("vact-annot-note-input"),
+      btnAnnotNoteCancel: document.getElementById("btn-annot-note-cancel"),
+      btnAnnotNoteSave: document.getElementById("btn-annot-note-save"),
+      notePopover: document.getElementById("vact-note-popover"),
+      btnNotePopoverClose: document.getElementById("btn-note-popover-close"),
+      notePopoverQuote: document.getElementById("vact-note-popover-quote"),
+      notePopoverView: document.getElementById("vact-note-popover-view"),
+      notePopoverText: document.getElementById("vact-note-popover-text"),
+      btnNotePopoverEdit: document.getElementById("btn-note-popover-edit"),
+      btnNotePopoverDelete: document.getElementById("btn-note-popover-delete"),
+      notePopoverEdit: document.getElementById("vact-note-popover-edit"),
+      notePopoverInput: document.getElementById("vact-note-popover-input"),
+      btnNotePopoverCancelEdit: document.getElementById("btn-note-popover-cancel-edit"),
+      btnNotePopoverSaveEdit: document.getElementById("btn-note-popover-save-edit")
     };
 
     // =========================================================
@@ -5252,6 +5508,7 @@
         state.isSubmitted = false;
         state.autoSubmitted = false;
         state.reviewFilter = "all";
+        resetExamAnnotations();
 
         if (el.quizExamTitleBar) {
           el.quizExamTitleBar.textContent = finalTitle;
@@ -5705,14 +5962,28 @@
         }
       }
 
-      const passageMarkup = q.passage
-        ? `<div class="passage-frame thin-scroll max-h-[340px] sm:max-h-[420px] overflow-y-auto">
+      hideAnnotToolbar();
+      hideNotePopover();
+
+      const passageAnnotKey = getPassageAnnotKey(q, state.currentIndex);
+      const passageRawHtml = q.passage || q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
+      const passageBodyHtml =
+        passageAnnotKey && examAnnotations.htmlByKey[passageAnnotKey]
+          ? examAnnotations.htmlByKey[passageAnnotKey]
+          : passageRawHtml;
+
+      let tableMarkup = "";
+      if (q.passage) {
+        tableMarkup = `<div class="passage-frame thin-scroll max-h-[340px] sm:max-h-[420px] overflow-y-auto">
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-900 mb-2">Ngữ liệu / Dữ kiện câu hỏi</div>
-            <div class="space-y-1.5">${q.passage}</div>
-          </div>`
-        : "";
-      const rawTableMarkup = q.tableHtml ? `<div class="passage-frame thin-scroll">${q.tableHtml}</div>` : "";
-      const tableMarkup = passageMarkup || rawTableMarkup || (q.hasTable ? REVENUE_TABLE_HTML : "");
+            <div class="space-y-1.5" data-annot-key="${escapeHtml(passageAnnotKey)}">${passageBodyHtml}</div>
+          </div>`;
+      } else if (q.tableHtml) {
+        tableMarkup = `<div class="passage-frame thin-scroll" data-annot-key="${escapeHtml(passageAnnotKey)}">${passageBodyHtml}</div>`;
+      } else if (q.hasTable) {
+        tableMarkup = `<div data-annot-key="${escapeHtml(passageAnnotKey)}">${passageBodyHtml}</div>`;
+      }
+
       if (tableMarkup) {
         el.tableContainer.innerHTML = tableMarkup;
         el.tableContainer.classList.remove("hidden");
@@ -5721,8 +5992,11 @@
         el.tableContainer.classList.add("hidden");
       }
 
-      // 6. Nội dung câu hỏi (hỗ trợ HTML <sup>, <sub>, <em>, <u>)
-      el.questionText.innerHTML = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
+      // 6. Nội dung câu hỏi (hỗ trợ HTML <sup>, <sub>, <em>, <u> + Highlight & Ghi chú)
+      const promptAnnotKey = getPromptAnnotKey(q, state.currentIndex);
+      const rawPromptHtml = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
+      el.questionText.setAttribute("data-annot-key", promptAnnotKey);
+      el.questionText.innerHTML = examAnnotations.htmlByKey[promptAnnotKey] || rawPromptHtml;
 
       // 7. 4 Thẻ đáp án A/B/C/D sắc nét
       const selectedIdx = state.answers[state.currentIndex];
@@ -6165,18 +6439,29 @@
             : `<span class="${isCorrect ? "text-emerald-700" : "text-red-600"} font-semibold">${OPTION_LABELS[userAns]}. ${renderOpt(q.options[userAns])}</span>`;
 
           const correctAnsDisplay = `<span class="text-emerald-700 font-semibold">${OPTION_LABELS[q.correct]}. ${renderOpt(q.options[q.correct])}</span>`;
+          const passageAnnotKey = getPassageAnnotKey(q, idx);
+          const promptAnnotKey = getPromptAnnotKey(q, idx);
+          const passageReviewBody =
+            (passageAnnotKey && examAnnotations.htmlByKey[passageAnnotKey]) || q.passage || "";
           const passageReviewMarkup = q.passage
             ? `<details class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
                 <summary class="px-3.5 py-2 text-xs font-semibold text-brand-900 cursor-pointer select-none hover:bg-slate-100 transition">
                   Xem ngữ liệu / bảng số liệu của câu hỏi
                 </summary>
-                <div class="p-3.5 border-t border-slate-200 bg-white text-xs sm:text-sm text-slate-700 leading-relaxed max-h-72 overflow-y-auto thin-scroll space-y-1.5">
-                  ${q.passage}
+                <div class="p-3.5 border-t border-slate-200 bg-white text-xs sm:text-sm text-slate-700 leading-relaxed max-h-72 overflow-y-auto thin-scroll space-y-1.5" data-annot-key="${escapeHtml(passageAnnotKey)}">
+                  ${passageReviewBody}
                 </div>
               </details>`
             : "";
-          const tableMarkup = passageReviewMarkup || q.tableHtml || (q.hasTable ? REVENUE_TABLE_HTML : "");
-          const renderedPrompt = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
+          const rawTableReview =
+            q.tableHtml
+              ? `<div data-annot-key="${escapeHtml(passageAnnotKey)}">${(passageAnnotKey && examAnnotations.htmlByKey[passageAnnotKey]) || q.tableHtml}</div>`
+              : q.hasTable
+              ? `<div data-annot-key="${escapeHtml(passageAnnotKey)}">${(passageAnnotKey && examAnnotations.htmlByKey[passageAnnotKey]) || REVENUE_TABLE_HTML}</div>`
+              : "";
+          const tableMarkup = passageReviewMarkup || rawTableReview;
+          const rawPromptReview = q.isHtml ? (q.prompt || q.text) : formatQuestionText(q.text);
+          const renderedPrompt = (promptAnnotKey && examAnnotations.htmlByKey[promptAnnotKey]) || rawPromptReview;
           const renderedExplanation = q.isHtml ? q.explanation : escapeHtml(q.explanation);
 
           const isGuestQuickLock = state.activeMode === "quick" && !state.user;
@@ -6218,7 +6503,7 @@
 
               ${tableMarkup ? `<div>${tableMarkup}</div>` : ""}
 
-              <p class="text-sm sm:text-[15.5px] font-semibold text-slate-900 leading-relaxed">
+              <p class="text-sm sm:text-[15.5px] font-semibold text-slate-900 leading-relaxed" data-annot-key="${escapeHtml(promptAnnotKey)}">
                 ${renderedPrompt}
               </p>
 
@@ -7218,6 +7503,654 @@
       el.btnFooterZalo.addEventListener("click", openZaloGuideModal);
     }
 
+    // =========================================================
+    // HỆ THỐNG BÔI ĐEN (HIGHLIGHT & GHI CHÚ TRONG PHÒNG THI)
+    // =========================================================
+    const examAnnotations = {
+      htmlByKey: {},
+      notesById: {},
+      seq: 0
+    };
+
+    let annotSession = {
+      range: null,
+      container: null,
+      clickedHlEl: null,
+      activeNoteId: null,
+      selectionDebounceTimer: null
+    };
+
+    function getPassageAnnotKey(q, idx) {
+      if (!q) return "";
+      if (q.unitId) return `passage:${q.unitId}`;
+      if (q.hasTable) return "passage:revenue_table";
+      if (q.passage || q.tableHtml) return `passage:q_${q.id != null ? q.id : idx + 1}`;
+      return "";
+    }
+
+    function getPromptAnnotKey(q, idx) {
+      if (!q) return `prompt:q_${idx + 1}`;
+      return `prompt:${q.id != null ? q.id : "q_" + (idx + 1)}`;
+    }
+
+    function hasAnyAnnotations() {
+      return (
+        Object.keys(examAnnotations.htmlByKey).length > 0 ||
+        Object.keys(examAnnotations.notesById).length > 0
+      );
+    }
+
+    function syncClearAnnotationsBtn() {
+      if (!el.btnClearAllAnnotations) return;
+      el.btnClearAllAnnotations.classList.toggle("hidden", !hasAnyAnnotations());
+    }
+
+    function resetExamAnnotations() {
+      examAnnotations.htmlByKey = {};
+      examAnnotations.notesById = {};
+      examAnnotations.seq = 0;
+      hideAnnotToolbar();
+      hideNotePopover();
+      syncClearAnnotationsBtn();
+    }
+
+    function persistAnnotContainer(container) {
+      if (!container) return;
+      const key = container.getAttribute("data-annot-key");
+      if (!key) return;
+
+      const hasMarks = Boolean(container.querySelector(".vact-hl, .vact-noted, .vact-note-badge"));
+      if (hasMarks) {
+        examAnnotations.htmlByKey[key] = container.innerHTML;
+      } else {
+        delete examAnnotations.htmlByKey[key];
+      }
+
+      // Đồng bộ mọi vùng hiển thị khác có cùng data-annot-key (ví dụ nhiều câu dùng chung 1 bài đọc trong Review)
+      const allSameKey = document.querySelectorAll(`[data-annot-key="${CSS.escape ? CSS.escape(key) : key.replace(/"/g, '\\"')}"]`);
+      allSameKey.forEach((other) => {
+        if (other !== container) {
+          other.innerHTML = container.innerHTML;
+        }
+      });
+
+      syncClearAnnotationsBtn();
+    }
+
+    /** Kiểm tra 1 node có nằm trong vùng an toàn để bôi đen (không phải <svg> hay .vact-note-badge) */
+    function isSafeAnnotTextNode(node) {
+      if (!node || node.nodeType !== Node.TEXT_NODE) return false;
+      if (!node.nodeValue || node.nodeValue.length === 0) return false;
+      const parentEl = node.parentElement;
+      if (!parentEl) return false;
+      if (parentEl.closest("svg") || parentEl.closest(".vact-note-badge")) return false;
+      return true;
+    }
+
+    /**
+     * Thu thập và tách chính xác các TextNode nằm trong Range (KHÔNG dùng range.surroundContents()).
+     * An toàn khi bôi đen cắt ngang <strong>, <em>, <sup>, <sub>, <u>, <table> hoặc nhiều thẻ <p>.
+     */
+    function collectTextNodesInRange(container, range) {
+      if (!container || !range || range.collapsed) return [];
+
+      const rawNodes = [];
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!isSafeAnnotTextNode(node)) return NodeFilter.FILTER_REJECT;
+          try {
+            if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          } catch (_) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      let current;
+      while ((current = walker.nextNode())) {
+        rawNodes.push(current);
+      }
+
+      const slices = [];
+      for (const node of rawNodes) {
+        let target = node;
+        let startOff = target === range.startContainer ? range.startOffset : 0;
+        let endOff = target === range.endContainer ? range.endOffset : target.nodeValue.length;
+
+        if (startOff >= endOff) continue;
+
+        if (endOff < target.nodeValue.length) {
+          target.splitText(endOff);
+        }
+        if (startOff > 0) {
+          target = target.splitText(startOff);
+        }
+
+        if (target.nodeValue && target.nodeValue.trim().length > 0) {
+          slices.push(target);
+        }
+      }
+
+      return slices;
+    }
+
+    /** Gỡ bọc (unwrap) một phần tử <span> mà giữ nguyên toàn bộ thẻ con bên trong */
+    function unwrapElement(elNode) {
+      if (!elNode || !elNode.parentNode) return;
+      const parent = elNode.parentNode;
+      while (elNode.firstChild) {
+        parent.insertBefore(elNode.firstChild, elNode);
+      }
+      parent.removeChild(elNode);
+    }
+
+    /** Tô sáng đoạn Range an toàn với màu yellow | mint | pink */
+    function applyHighlightToRange(container, range, color = "yellow") {
+      if (!container || !range) return false;
+      const textSlices = collectTextNodesInRange(container, range);
+      if (textSlices.length === 0) return false;
+
+      const hlId = `hl_${++examAnnotations.seq}`;
+      for (const textNode of textSlices) {
+        const existingHl = textNode.parentElement && textNode.parentElement.closest(".vact-hl");
+        if (existingHl && existingHl.childNodes.length === 1 && existingHl.firstChild === textNode) {
+          existingHl.setAttribute("data-hl-color", color);
+          existingHl.setAttribute("data-hl-id", hlId);
+        } else {
+          const span = document.createElement("span");
+          span.className = "vact-hl";
+          span.setAttribute("data-hl-id", hlId);
+          span.setAttribute("data-hl-color", color);
+          textNode.parentNode.insertBefore(span, textNode);
+          span.appendChild(textNode);
+        }
+      }
+
+      container.normalize();
+      persistAnnotContainer(container);
+      return true;
+    }
+
+    /** Xóa highlight theo phần tử .vact-hl (giữ nguyên mọi thẻ .vact-noted & .vact-note-badge) */
+    function removeHighlightByElement(hlEl) {
+      if (!hlEl) return;
+      const container = hlEl.closest("[data-annot-key]");
+      if (!container) return;
+      const hlId = hlEl.getAttribute("data-hl-id");
+      const targets = hlId
+        ? Array.from(container.querySelectorAll(`.vact-hl[data-hl-id="${hlId}"]`))
+        : [hlEl];
+      targets.forEach((node) => unwrapElement(node));
+      container.normalize();
+      persistAnnotContainer(container);
+    }
+
+    /** Xóa highlight giao với Range đang chọn (không làm mất ghi chú) */
+    function removeHighlightFromRange(container, range) {
+      if (!container || !range) return;
+      const allHl = Array.from(container.querySelectorAll(".vact-hl"));
+      let removed = false;
+      for (const hl of allHl) {
+        try {
+          if (range.intersectsNode(hl)) {
+            unwrapElement(hl);
+            removed = true;
+          }
+        } catch (_) {}
+      }
+      if (removed) {
+        container.normalize();
+        persistAnnotContainer(container);
+      }
+    }
+
+    /** Kiểm tra Range có giao với đoạn highlight nào không */
+    function rangeHasHighlight(container, range) {
+      if (!container || !range) return false;
+      const allHl = container.querySelectorAll(".vact-hl");
+      for (const hl of allHl) {
+        try {
+          if (range.intersectsNode(hl)) return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    /** Gắn ghi chú vào Range đang chọn và chèn dấu hiệu nhỏ .vact-note-badge ngay cuối đoạn chữ */
+    function applyNoteToRange(container, range, noteText) {
+      const cleanText = String(noteText || "").trim();
+      if (!container || !range || !cleanText) return null;
+
+      const quoteRaw = range.toString().replace(/\s+/g, " ").trim();
+      const quote = quoteRaw.length > 110 ? `${quoteRaw.slice(0, 107)}…` : quoteRaw;
+
+      const textSlices = collectTextNodesInRange(container, range);
+      if (textSlices.length === 0) return null;
+
+      const key = container.getAttribute("data-annot-key") || "";
+      const noteId = `note_${++examAnnotations.seq}`;
+      examAnnotations.notesById[noteId] = {
+        id: noteId,
+        key,
+        quote: quote || "Đoạn văn bản đã chọn",
+        text: cleanText
+      };
+
+      let lastSpan = null;
+      for (const textNode of textSlices) {
+        const span = document.createElement("span");
+        span.className = "vact-noted";
+        span.setAttribute("data-note-id", noteId);
+        textNode.parentNode.insertBefore(span, textNode);
+        span.appendChild(textNode);
+        lastSpan = span;
+      }
+
+      if (lastSpan && lastSpan.parentNode) {
+        const badge = document.createElement("button");
+        badge.type = "button";
+        badge.className = "vact-note-badge";
+        badge.setAttribute("data-note-id", noteId);
+        badge.setAttribute("title", "Xem ghi chú");
+        badge.setAttribute("aria-label", "Xem ghi chú");
+        badge.textContent = "✎";
+        lastSpan.parentNode.insertBefore(badge, lastSpan.nextSibling);
+      }
+
+      persistAnnotContainer(container);
+      return noteId;
+    }
+
+    /** Xóa ghi chú theo noteId (gỡ dấu hiệu nhỏ + gạch chân nét đứt, giữ nguyên highlight nếu có) */
+    function deleteNoteById(noteId) {
+      if (!noteId) return;
+      const meta = examAnnotations.notesById[noteId];
+      const containers = new Set();
+
+      document.querySelectorAll(`[data-note-id="${noteId}"]`).forEach((node) => {
+        const c = node.closest("[data-annot-key]");
+        if (c) containers.add(c);
+      });
+
+      containers.forEach((container) => {
+        container.querySelectorAll(`button.vact-note-badge[data-note-id="${noteId}"]`).forEach((b) => b.remove());
+        container.querySelectorAll(`span.vact-noted[data-note-id="${noteId}"]`).forEach((s) => unwrapElement(s));
+        container.normalize();
+        persistAnnotContainer(container);
+      });
+
+      // Nếu ghi chú thuộc một bài đọc đang ẩn (câu khác), xóa sạch cả trong bộ nhớ htmlByKey
+      if (meta && meta.key && examAnnotations.htmlByKey[meta.key] && containers.size === 0) {
+        const temp = document.createElement("div");
+        temp.innerHTML = examAnnotations.htmlByKey[meta.key];
+        temp.querySelectorAll(`button.vact-note-badge[data-note-id="${noteId}"]`).forEach((b) => b.remove());
+        temp.querySelectorAll(`span.vact-noted[data-note-id="${noteId}"]`).forEach((s) => unwrapElement(s));
+        temp.normalize();
+        if (temp.querySelector(".vact-hl, .vact-noted, .vact-note-badge")) {
+          examAnnotations.htmlByKey[meta.key] = temp.innerHTML;
+        } else {
+          delete examAnnotations.htmlByKey[meta.key];
+        }
+      }
+
+      delete examAnnotations.notesById[noteId];
+      hideNotePopover();
+      syncClearAnnotationsBtn();
+    }
+
+    /** Định vị hộp nổi (Toolbar / Popover) ngay phía trên rect, tự lật xuống dưới hoặc dịch vào nếu sát mép */
+    function positionFloatingBox(boxEl, rect) {
+      if (!boxEl || !rect) return;
+      boxEl.classList.remove("hidden");
+      boxEl.style.visibility = "hidden";
+      boxEl.style.left = "0px";
+      boxEl.style.top = "0px";
+
+      const bw = boxEl.offsetWidth || 240;
+      const bh = boxEl.offsetHeight || 44;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      const pad = 10;
+
+      let left = rect.left + rect.width / 2 - bw / 2;
+      if (left < pad) left = pad;
+      if (left + bw > vw - pad) left = Math.max(pad, vw - bw - pad);
+
+      let top = rect.top - bh - 10;
+      if (top < pad + 48) {
+        top = rect.bottom + 10;
+      }
+      if (top + bh > vh - pad) {
+        top = Math.max(pad, vh - bh - pad);
+      }
+
+      boxEl.style.left = `${Math.round(left)}px`;
+      boxEl.style.top = `${Math.round(top)}px`;
+      boxEl.style.visibility = "visible";
+    }
+
+    function hideAnnotToolbar() {
+      if (el.annotToolbar) el.annotToolbar.classList.add("hidden");
+      if (el.annotActions) el.annotActions.classList.remove("hidden");
+      if (el.annotNoteComposer) el.annotNoteComposer.classList.add("hidden");
+      if (el.annotNoteInput) el.annotNoteInput.value = "";
+      annotSession.range = null;
+      annotSession.container = null;
+      annotSession.clickedHlEl = null;
+    }
+
+    function hideNotePopover() {
+      if (el.notePopover) el.notePopover.classList.add("hidden");
+      if (el.notePopoverView) el.notePopoverView.classList.remove("hidden");
+      if (el.notePopoverEdit) el.notePopoverEdit.classList.add("hidden");
+      annotSession.activeNoteId = null;
+    }
+
+    function showAnnotToolbarForSelection(container, range) {
+      if (!el.annotToolbar || !container || !range) return;
+      hideNotePopover();
+      annotSession.container = container;
+      annotSession.range = range.cloneRange();
+      annotSession.clickedHlEl = null;
+
+      if (el.annotActions) el.annotActions.classList.remove("hidden");
+      if (el.annotNoteComposer) el.annotNoteComposer.classList.add("hidden");
+
+      const hasHl = rangeHasHighlight(container, range);
+      if (el.btnAnnotClearHl) el.btnAnnotClearHl.classList.toggle("hidden", !hasHl);
+
+      const rect = range.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) return;
+      positionFloatingBox(el.annotToolbar, rect);
+    }
+
+    function showAnnotToolbarForHighlight(hlEl) {
+      if (!el.annotToolbar || !hlEl) return;
+      const container = hlEl.closest("[data-annot-key]");
+      if (!container) return;
+
+      hideNotePopover();
+      const range = document.createRange();
+      range.selectNodeContents(hlEl);
+
+      annotSession.container = container;
+      annotSession.range = range;
+      annotSession.clickedHlEl = hlEl;
+
+      if (el.annotActions) el.annotActions.classList.remove("hidden");
+      if (el.annotNoteComposer) el.annotNoteComposer.classList.add("hidden");
+      if (el.btnAnnotClearHl) el.btnAnnotClearHl.classList.remove("hidden");
+
+      positionFloatingBox(el.annotToolbar, hlEl.getBoundingClientRect());
+    }
+
+    function openNotePopover(noteId, anchorEl) {
+      if (!el.notePopover || !noteId) return;
+      const note = examAnnotations.notesById[noteId];
+      if (!note) return;
+
+      hideAnnotToolbar();
+      annotSession.activeNoteId = noteId;
+
+      if (el.notePopoverQuote) {
+        el.notePopoverQuote.textContent = `“${note.quote}”`;
+      }
+      if (el.notePopoverText) {
+        el.notePopoverText.textContent = note.text;
+      }
+      if (el.notePopoverView) el.notePopoverView.classList.remove("hidden");
+      if (el.notePopoverEdit) el.notePopoverEdit.classList.add("hidden");
+
+      const rect = anchorEl ? anchorEl.getBoundingClientRect() : { left: 100, top: 120, width: 20, height: 20, bottom: 140 };
+      positionFloatingBox(el.notePopover, rect);
+    }
+
+    function evaluateCurrentSelection() {
+      // Không ghi đè nếu đang mở hộp nhập ghi chú
+      if (el.annotNoteComposer && !el.annotNoteComposer.classList.contains("hidden")) return;
+
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        if (!annotSession.clickedHlEl) hideAnnotToolbar();
+        return;
+      }
+
+      const text = sel.toString().trim();
+      if (!text) {
+        if (!annotSession.clickedHlEl) hideAnnotToolbar();
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      const startEl = range.startContainer.nodeType === Node.TEXT_NODE ? range.startContainer.parentElement : range.startContainer;
+      const endEl = range.endContainer.nodeType === Node.TEXT_NODE ? range.endContainer.parentElement : range.endContainer;
+      if (!startEl || !endEl) return;
+
+      // Bỏ qua nếu bôi đen trong <svg>, nút bấm, input hoặc ngoài vùng [data-annot-key]
+      if (startEl.closest("svg") || endEl.closest("svg")) return;
+      if (startEl.closest("input, textarea, button")) return;
+
+      const startBox = startEl.closest("[data-annot-key]");
+      const endBox = endEl.closest("[data-annot-key]");
+      if (!startBox || !endBox || startBox !== endBox) {
+        hideAnnotToolbar();
+        return;
+      }
+
+      showAnnotToolbarForSelection(startBox, range);
+    }
+
+    function initAnnotationSystem() {
+      // 1. Desktop mouseup
+      document.addEventListener("mouseup", (e) => {
+        if (el.annotToolbar && el.annotToolbar.contains(e.target)) return;
+        if (el.notePopover && el.notePopover.contains(e.target)) return;
+        setTimeout(evaluateCurrentSelection, 10);
+      });
+
+      // 2. Mobile touch selectionchange (có debounce nhẹ)
+      document.addEventListener("selectionchange", () => {
+        if (annotSession.selectionDebounceTimer) {
+          clearTimeout(annotSession.selectionDebounceTimer);
+        }
+        annotSession.selectionDebounceTimer = setTimeout(() => {
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel && !sel.isCollapsed && sel.toString().trim()) {
+            evaluateCurrentSelection();
+          }
+        }, 180);
+      });
+
+      // 3. Click vào dấu hiệu ghi chú (.vact-note-badge), đoạn có ghi chú (.vact-noted), hoặc đoạn highlight (.vact-hl)
+      document.addEventListener("click", (e) => {
+        if (el.annotToolbar && el.annotToolbar.contains(e.target)) return;
+        if (el.notePopover && el.notePopover.contains(e.target)) return;
+
+        // Nếu đang có vùng bôi đen không rỗng thì ưu tiên thanh bôi đen
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+
+        const badge = e.target.closest(".vact-note-badge[data-note-id]");
+        if (badge) {
+          e.preventDefault();
+          e.stopPropagation();
+          openNotePopover(badge.getAttribute("data-note-id"), badge);
+          return;
+        }
+
+        const notedSpan = e.target.closest(".vact-noted[data-note-id]");
+        if (notedSpan) {
+          openNotePopover(notedSpan.getAttribute("data-note-id"), notedSpan);
+          return;
+        }
+
+        const hlSpan = e.target.closest(".vact-hl");
+        if (hlSpan && hlSpan.closest("[data-annot-key]")) {
+          showAnnotToolbarForHighlight(hlSpan);
+          return;
+        }
+
+        hideAnnotToolbar();
+        hideNotePopover();
+      });
+
+      // 4. Nút chọn màu Highlight trên Toolbar
+      if (el.annotToolbar) {
+        el.annotToolbar.addEventListener("mousedown", (e) => {
+          // Ngăn mất vùng bôi đen khi bấm nút trên thanh công cụ (trừ textarea)
+          if (e.target.tagName !== "TEXTAREA") {
+            e.preventDefault();
+          }
+        });
+
+        el.annotToolbar.addEventListener("click", (e) => {
+          const colorBtn = e.target.closest("button[data-hl-pick]");
+          if (!colorBtn) return;
+          const color = colorBtn.getAttribute("data-hl-pick") || "yellow";
+
+          if (annotSession.clickedHlEl) {
+            const hlId = annotSession.clickedHlEl.getAttribute("data-hl-id");
+            const container = annotSession.container;
+            if (container && hlId) {
+              container.querySelectorAll(`.vact-hl[data-hl-id="${hlId}"]`).forEach((node) => {
+                node.setAttribute("data-hl-color", color);
+              });
+              persistAnnotContainer(container);
+            } else if (annotSession.clickedHlEl) {
+              annotSession.clickedHlEl.setAttribute("data-hl-color", color);
+              persistAnnotContainer(annotSession.container);
+            }
+          } else if (annotSession.container && annotSession.range) {
+            applyHighlightToRange(annotSession.container, annotSession.range, color);
+          }
+
+          if (window.getSelection) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+          }
+          hideAnnotToolbar();
+        });
+      }
+
+      // 5. Nút Xóa highlight
+      if (el.btnAnnotClearHl) {
+        el.btnAnnotClearHl.addEventListener("click", () => {
+          if (annotSession.clickedHlEl) {
+            removeHighlightByElement(annotSession.clickedHlEl);
+          } else if (annotSession.container && annotSession.range) {
+            removeHighlightFromRange(annotSession.container, annotSession.range);
+          }
+          if (window.getSelection) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+          }
+          hideAnnotToolbar();
+        });
+      }
+
+      // 6. Nút mở hộp nhập Ghi chú mini
+      if (el.btnAnnotAddNote) {
+        el.btnAnnotAddNote.addEventListener("click", () => {
+          if (!annotSession.container || !annotSession.range) return;
+          const quoteRaw = annotSession.range.toString().replace(/\s+/g, " ").trim();
+          if (el.annotComposerQuote) {
+            el.annotComposerQuote.textContent = quoteRaw ? `“${quoteRaw}”` : "";
+          }
+          if (el.annotActions) el.annotActions.classList.add("hidden");
+          if (el.annotNoteComposer) el.annotNoteComposer.classList.remove("hidden");
+          const rect = annotSession.range.getBoundingClientRect();
+          positionFloatingBox(el.annotToolbar, rect);
+          setTimeout(() => {
+            if (el.annotNoteInput) el.annotNoteInput.focus();
+          }, 20);
+        });
+      }
+
+      if (el.btnAnnotNoteCancel) {
+        el.btnAnnotNoteCancel.addEventListener("click", () => hideAnnotToolbar());
+      }
+
+      if (el.btnAnnotNoteSave) {
+        el.btnAnnotNoteSave.addEventListener("click", () => {
+          const text = el.annotNoteInput ? el.annotNoteInput.value.trim() : "";
+          if (!text) {
+            if (el.annotNoteInput) el.annotNoteInput.focus();
+            return;
+          }
+          if (annotSession.container && annotSession.range) {
+            applyNoteToRange(annotSession.container, annotSession.range, text);
+          }
+          if (window.getSelection) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+          }
+          hideAnnotToolbar();
+        });
+      }
+
+      // 7. Sự kiện Note Popover (Đóng / Sửa / Lưu sửa / Xóa ghi chú)
+      if (el.btnNotePopoverClose) {
+        el.btnNotePopoverClose.addEventListener("click", () => hideNotePopover());
+      }
+      if (el.btnNotePopoverEdit) {
+        el.btnNotePopoverEdit.addEventListener("click", () => {
+          const note = examAnnotations.notesById[annotSession.activeNoteId];
+          if (!note) return;
+          if (el.notePopoverInput) el.notePopoverInput.value = note.text;
+          if (el.notePopoverView) el.notePopoverView.classList.add("hidden");
+          if (el.notePopoverEdit) el.notePopoverEdit.classList.remove("hidden");
+          setTimeout(() => {
+            if (el.notePopoverInput) el.notePopoverInput.focus();
+          }, 20);
+        });
+      }
+      if (el.btnNotePopoverCancelEdit) {
+        el.btnNotePopoverCancelEdit.addEventListener("click", () => {
+          if (el.notePopoverView) el.notePopoverView.classList.remove("hidden");
+          if (el.notePopoverEdit) el.notePopoverEdit.classList.add("hidden");
+        });
+      }
+      if (el.btnNotePopoverSaveEdit) {
+        el.btnNotePopoverSaveEdit.addEventListener("click", () => {
+          const note = examAnnotations.notesById[annotSession.activeNoteId];
+          const updated = el.notePopoverInput ? el.notePopoverInput.value.trim() : "";
+          if (!note || !updated) return;
+          note.text = updated;
+          if (el.notePopoverText) el.notePopoverText.textContent = updated;
+          if (el.notePopoverView) el.notePopoverView.classList.remove("hidden");
+          if (el.notePopoverEdit) el.notePopoverEdit.classList.add("hidden");
+          showCopyToast("Đã cập nhật ghi chú!");
+        });
+      }
+      if (el.btnNotePopoverDelete) {
+        el.btnNotePopoverDelete.addEventListener("click", () => {
+          if (annotSession.activeNoteId) {
+            deleteNoteById(annotSession.activeNoteId);
+            showCopyToast("Đã xóa ghi chú!");
+          }
+        });
+      }
+
+      // 8. Nút "Xóa tất cả đánh dấu"
+      if (el.btnClearAllAnnotations) {
+        el.btnClearAllAnnotations.addEventListener("click", () => {
+          resetExamAnnotations();
+          if (el.screenQuiz && !el.screenQuiz.classList.contains("hidden")) {
+            renderQuizView();
+          } else if (el.screenResult && !el.screenResult.classList.contains("hidden")) {
+            renderReviewList();
+          }
+          showCopyToast("Đã xóa toàn bộ highlight & ghi chú!");
+        });
+      }
+
+      // 9. Phím Esc đóng Toolbar & Note Popover
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          hideAnnotToolbar();
+          hideNotePopover();
+        }
+      });
+    }
+
     // Khởi tạo ứng dụng (an toàn kể cả khi mất mạng: Tab 1 & Tab 3 vẫn chạy bình thường)
     (function initApp() {
       el.btnContactZalo.href = CONTACT_ZALO_URL;
@@ -7227,6 +8160,7 @@
       renderVactRoom();
       renderLookupConverter();
       renderUniversityList();
+      initAnnotationSystem();
 
       if (window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable()) {
         syncAuthAndProfile();
