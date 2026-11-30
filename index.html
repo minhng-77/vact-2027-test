@@ -6870,7 +6870,7 @@
         .toLowerCase();
     }
 
-    /** Tính thống kê lịch sử làm bài cho 1 đề cụ thể (điểm cao nhất /1200, số lần làm, điểm gần nhất /1200) */
+    /** Tính thống kê lịch sử làm bài cho 1 đề cụ thể CHỈ ở chế độ Focus (bỏ qua chế độ Luyện tập) */
     function getExamAttemptSummary(expectedFullTitle, fallbackSubstring = "") {
       if (!state.user || !Array.isArray(state.profileAttempts) || state.profileAttempts.length === 0) {
         return null;
@@ -6881,7 +6881,11 @@
 
       const matched = state.profileAttempts.filter((a) => {
         if (!a) return false;
-        const normAttempt = normalizeExamAttemptTitle(a.exam_title || a.title || "");
+        const rawTitle = String(a.exam_title || a.title || "").trim();
+        if (!rawTitle) return false;
+        // Chỉ lấy dữ liệu ở chế độ Focus; bỏ qua các lượt làm ở chế độ Luyện tập
+        if (/^\[Luyện tập\]/i.test(rawTitle)) return false;
+        const normAttempt = normalizeExamAttemptTitle(rawTitle);
         if (!normAttempt) return false;
         if (normAttempt === normExpected) return true;
         if (normFallback && normAttempt.includes(normFallback)) return true;
