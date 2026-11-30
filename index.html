@@ -218,6 +218,9 @@
               class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 xl:px-3.5 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs md:text-[13px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap"
             >
               <span>Sổ lỗi</span>
+              <span id="nav-mistakes-pro-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0">
+                PRO
+              </span>
               <span id="nav-mistakes-badge" class="hidden inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold tabular-nums shrink-0">
                 0
               </span>
@@ -3917,6 +3920,7 @@
 
       // Tab Sổ lỗi (Mistake Log & Review)
       navTabMistakes: document.getElementById("nav-tab-mistakes"),
+      navMistakesProBadge: document.getElementById("nav-mistakes-pro-badge"),
       navMistakesBadge: document.getElementById("nav-mistakes-badge"),
       screenMistakes: document.getElementById("screen-mistakes"),
       mistakesGuestCard: document.getElementById("mistakes-guest-card"),
@@ -5443,6 +5447,11 @@
         el.navVactBadge.textContent = "FREE 01";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
+        if (el.navMistakesProBadge) {
+          el.navMistakesProBadge.textContent = "PRO";
+          el.navMistakesProBadge.className =
+            "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
+        }
         el.vactGuestCard.classList.remove("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
@@ -5450,6 +5459,11 @@
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
+        if (el.navMistakesProBadge) {
+          el.navMistakesProBadge.textContent = "PRO";
+          el.navMistakesProBadge.className =
+            "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
+        }
         el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.remove("hidden");
@@ -5458,6 +5472,11 @@
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
           "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
+        if (el.navMistakesProBadge) {
+          el.navMistakesProBadge.textContent = "PRO";
+          el.navMistakesProBadge.className =
+            "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
+        }
         el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.remove("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
