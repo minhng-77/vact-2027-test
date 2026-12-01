@@ -1396,17 +1396,17 @@
     <!-- =========================================================
          MÀN HÌNH 1A: TAB TEST NHANH 25 PHÚT (EXAM BRIEFING + LAUNCH CONSOLE)
          ========================================================= -->
-    <section id="screen-start" class="hidden flex-1 w-full px-3.5 py-6 sm:px-5 lg:px-6 sm:py-8">
+    <section id="screen-start" class="hidden flex-1 w-full px-3.5 py-4 sm:px-5 lg:px-6 sm:py-6 lg:py-8">
       <div class="w-full max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
 
           <!-- ===================================================
-               CỘT TRÁI (7/12): HỒ SƠ BÀI CHẨN ĐOÁN (EXAM BRIEFING)
+               CỘT TRÁI TRÊN DESKTOP / XẾP DƯỚI TRÊN MOBILE (7/12): HỒ SƠ BÀI CHẨN ĐOÁN
                =================================================== -->
-          <div class="lg:col-span-7 space-y-5 min-w-0">
+          <div class="order-2 lg:order-1 lg:col-span-7 space-y-4 lg:space-y-5 min-w-0">
 
-            <!-- 1. Hero Header gọn sắc nét -->
-            <div class="quick-briefing-hero rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-3">
+            <!-- 1. Hero Header gọn sắc nét (Chỉ hiện trên Desktop lg+ để tránh lặp tiêu đề trên Mobile) -->
+            <div class="hidden lg:block quick-briefing-hero rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-900">
                   VACTLAB • CHẨN ĐOÁN NHANH
@@ -1429,8 +1429,17 @@
               </p>
             </div>
 
+            <!-- Dòng phân tách nhẹ trên Mobile giữa Vào thi ngay & Thông tin tham khảo -->
+            <div class="lg:hidden flex items-center gap-2.5 pt-0.5" aria-hidden="true">
+              <span class="h-px flex-1 bg-slate-200"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
+                Chi tiết cấu trúc đề &amp; lợi ích
+              </span>
+              <span class="h-px flex-1 bg-slate-200"></span>
+            </div>
+
             <!-- 2. Khối Cấu trúc ma trận 20 câu -->
-            <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+            <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 shadow-xs p-4 sm:p-6 space-y-3.5 sm:space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
@@ -1459,83 +1468,111 @@
                 </div>
               </div>
 
-              <!-- Lưới 2x2: 4 mảng kiến thức (không lặp tên môn) -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="quick-sub-card p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-sky-500 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-slate-900">01 • Tiếng Việt</span>
-                    <span class="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
+              <!-- Lưới 2x2 ngay trên Mobile (360px+) và Desktop -->
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                <div class="quick-sub-card p-2.5 sm:p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-sky-500 space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">01 • Tiếng Việt</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-700 text-[10px] sm:text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
                   </div>
-                  <p class="text-xs text-slate-500 leading-relaxed">Chính tả, ngữ pháp, biện pháp tu từ, Hán Việt</p>
+                  <p class="text-[11px] sm:text-xs text-slate-500 leading-snug sm:leading-relaxed">Chính tả, ngữ pháp, tu từ, Hán Việt</p>
                 </div>
 
-                <div class="quick-sub-card p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-emerald-500 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-slate-900">02 • Tiếng Anh</span>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
+                <div class="quick-sub-card p-2.5 sm:p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-emerald-500 space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">02 • Tiếng Anh</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
                   </div>
-                  <p class="text-xs text-slate-500 leading-relaxed">Ngữ pháp trọng tâm, từ vựng học thuật, đọc hiểu</p>
+                  <p class="text-[11px] sm:text-xs text-slate-500 leading-snug sm:leading-relaxed">Ngữ pháp, từ vựng học thuật, đọc hiểu</p>
                 </div>
 
-                <div class="quick-sub-card p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-indigo-600 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-slate-900">03 • Toán học</span>
-                    <span class="px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-800 text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
+                <div class="quick-sub-card p-2.5 sm:p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-indigo-600 space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">03 • Toán học</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-800 text-[10px] sm:text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
                   </div>
-                  <p class="text-xs text-slate-500 leading-relaxed">Hàm số, xác suất, lãi kép, hình học Oxyz</p>
+                  <p class="text-[11px] sm:text-xs text-slate-500 leading-snug sm:leading-relaxed">Hàm số, xác suất, lãi kép, Oxyz</p>
                 </div>
 
-                <div class="quick-sub-card p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-amber-500 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-slate-900">04 • Logic &amp; Số liệu</span>
-                    <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
+                <div class="quick-sub-card p-2.5 sm:p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 border-l-4 border-l-amber-500 space-y-1 min-w-0">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">04 • Logic &amp; SL</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] sm:text-[11px] font-bold tabular-nums shrink-0">5 câu</span>
                   </div>
-                  <p class="text-xs text-slate-500 leading-relaxed">Mệnh đề logic, sắp xếp, phân tích bảng biểu</p>
+                  <p class="text-[11px] sm:text-xs text-slate-500 leading-snug sm:leading-relaxed">Mệnh đề, sắp xếp, bảng biểu số liệu</p>
                 </div>
               </div>
             </div>
 
-            <!-- 3. Khối Đầu ra sau 25 phút (3 cột mini ngang) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5 shadow-2xs">
-                <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-800 flex items-center justify-center" aria-hidden="true">
+            <!-- 3. Khối Đầu ra sau 25 phút (Danh sách gọn trên Mobile, 3 cột ngang trên Desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-3 sm:p-4 flex items-start gap-3 sm:block sm:space-y-1.5 shadow-2xs">
+                <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-800 flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                 </div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900">Phân tích 4 trụ cột</div>
-                <p class="text-xs text-slate-500 leading-relaxed">Chỉ rõ mảng mạnh/yếu ngay sau khi nộp.</p>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-slate-900">Phân tích 4 trụ cột</div>
+                  <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Chỉ rõ mảng mạnh/yếu ngay sau khi nộp.</p>
+                </div>
               </div>
 
-              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5 shadow-2xs">
-                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center" aria-hidden="true">
+              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-3 sm:p-4 flex items-start gap-3 sm:block sm:space-y-1.5 shadow-2xs">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900">Lời giải chi tiết</div>
-                <p class="text-xs text-slate-500 leading-relaxed">Giải thích tường tận 100% cả 20 câu (mở cả bản Free).</p>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-slate-900">Lời giải chi tiết</div>
+                  <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Giải thích tường tận 100% cả 20 câu (mở cả bản Free).</p>
+                </div>
               </div>
 
-              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5 shadow-2xs">
-                <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center" aria-hidden="true">
+              <div class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-3 sm:p-4 flex items-start gap-3 sm:block sm:space-y-1.5 shadow-2xs">
+                <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900">Đồng bộ Sổ lỗi</div>
-                <p class="text-xs text-slate-500 leading-relaxed">Tự lưu câu làm sai nếu đã đăng nhập tài khoản.</p>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-bold text-slate-900">Đồng bộ Sổ lỗi</div>
+                  <p class="text-xs text-slate-500 leading-relaxed mt-0.5">Tự lưu câu làm sai nếu đã đăng nhập tài khoản.</p>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- ===================================================
-               CỘT PHẢI (5/12): PHIẾU KHỞI ĐỘNG PHÒNG THI (LAUNCH CONSOLE)
+               CỘT PHẢI TRÊN DESKTOP / HIỆN ĐẦU TIÊN TRÊN MOBILE (5/12): PHIẾU KHỞI ĐỘNG
                =================================================== -->
-          <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4 min-w-0">
+          <div class="order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-24 space-y-3.5 lg:space-y-4 min-w-0">
 
             <!-- Thẻ chính: Phiếu vào phòng thi -->
-            <div class="quick-launch-card rounded-2xl bg-white border border-slate-200 shadow-lg p-5 sm:p-6 space-y-5">
+            <div class="quick-launch-card rounded-2xl bg-white border border-slate-200 shadow-lg p-4 sm:p-6 space-y-4 lg:space-y-5">
+
+              <!-- Tiêu đề gọn chỉ hiện trên Mobile (< lg) để thấy trọn nút Bắt đầu trong 1 màn hình -->
+              <div class="lg:hidden space-y-1.5 pb-3 border-b border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-900">
+                    TEST NHANH • 25 PHÚT
+                  </span>
+                  <span
+                    id="quick-mobile-tier-badge"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-bold"
+                  >
+                    Miễn phí
+                  </span>
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                  Test Nhanh 20 Câu
+                </h2>
+                <p class="text-xs text-slate-500 leading-snug">
+                  Chẩn đoán nhanh 4 mảng: Tiếng Việt • Tiếng Anh • Toán • Logic
+                </p>
+              </div>
+
               <div class="flex items-center justify-between gap-2">
                 <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-700">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1544,27 +1581,27 @@
               </div>
 
               <!-- Lưới thông số nhanh 2x2 -->
-              <div class="grid grid-cols-2 gap-2.5 tabular-nums">
-                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+              <div class="grid grid-cols-2 gap-2 sm:gap-2.5 tabular-nums">
+                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-2.5 sm:p-3">
                   <div class="text-[11px] font-medium text-slate-500">Số lượng</div>
                   <div class="text-sm font-extrabold text-slate-900 mt-0.5">20 câu hỏi</div>
                 </div>
-                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-2.5 sm:p-3">
                   <div class="text-[11px] font-medium text-slate-500">Thời gian</div>
                   <div class="text-sm font-extrabold text-slate-900 mt-0.5">25 phút</div>
                 </div>
-                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-2.5 sm:p-3">
                   <div class="text-[11px] font-medium text-slate-500">Tốc độ chuẩn</div>
                   <div class="text-sm font-extrabold text-slate-900 mt-0.5">1,25 phút / câu</div>
                 </div>
-                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-3">
+                <div class="quick-sub-card rounded-xl bg-slate-50 border border-slate-200/90 p-2.5 sm:p-3">
                   <div class="text-[11px] font-medium text-slate-500">Nguồn đề</div>
                   <div id="quick-console-source" class="text-sm font-extrabold text-brand-900 mt-0.5 truncate">Bộ mẫu chuẩn</div>
                 </div>
               </div>
 
               <!-- Đường kẻ phân cách mảnh + Nhập tên + Nút bắt đầu -->
-              <div class="pt-4 border-t border-slate-100 space-y-4">
+              <div class="pt-3.5 sm:pt-4 border-t border-slate-100 space-y-3.5 sm:space-y-4">
                 <div>
                   <label for="input-student-name" class="block text-xs font-bold text-slate-700 mb-1.5">
                     Họ và tên thí sinh <span class="font-normal text-slate-400">(tùy chọn — in lên phiếu điểm)</span>
@@ -1599,7 +1636,7 @@
             </div>
 
             <!-- Thẻ phụ gọn bên dưới: Lần Test nhanh gần nhất / Mẹo chuẩn bị -->
-            <div id="quick-latest-attempt-card" class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-4 shadow-2xs">
+            <div id="quick-latest-attempt-card" class="quick-panel-card rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs">
               <div class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed">
                 <span class="w-6 h-6 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0 font-bold" aria-hidden="true">💡</span>
                 <p>
@@ -7024,6 +7061,19 @@
       const sourceEl = document.getElementById("quick-console-source");
       if (sourceEl) {
         sourceEl.textContent = isPro ? "Kho PRO ngẫu nhiên" : "Bộ mẫu chuẩn";
+      }
+
+      const mobileTierBadge = document.getElementById("quick-mobile-tier-badge");
+      if (mobileTierBadge) {
+        if (isPro) {
+          mobileTierBadge.className =
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold";
+          mobileTierBadge.textContent = "PRO • Đề ngẫu nhiên";
+        } else {
+          mobileTierBadge.className =
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-bold";
+          mobileTierBadge.textContent = "Miễn phí";
+        }
       }
 
       const latestCard = document.getElementById("quick-latest-attempt-card");
