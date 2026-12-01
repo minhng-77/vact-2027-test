@@ -1138,41 +1138,60 @@
   }
 
   // =========================================================================
-  // THUẬT TOÁN XOAY TUA 1 ĐỀ FULL MIỄN PHÍ MỖI 14 NGÀY (ĐỒNG BỘ TOÀN QUỐC GMT+7)
+  // THUẬT TOÁN XOAY TUA 1 ĐỀ FULL MIỄN PHÍ MỖI 10 NGÀY (KHÓA CỨNG TRONG CHU KỲ)
   // =========================================================================
-  const FREE_ROTATION_EPOCH_MS = Date.parse("2026-12-01T00:00:00+07:00");
-  const FREE_ROTATION_CYCLE_MS = 14 * 24 * 60 * 60 * 1000;
+  const ROTATION_EPOCH_MS = Date.parse("2026-12-01T00:00:00+07:00");
+  const ROTATION_CYCLE_MS = 10 * 24 * 60 * 60 * 1000; // 10 ngày
+  const DEFAULT_PACK_RELEASE_ISO = "2026-12-01T00:00:00+07:00";
 
-  /** Sinh thứ tự xáo trộn cố định (deterministic seeded Fisher-Yates) cho từng vòng, chống trùng ở biên 2 vòng */
-  function getSeededRoundOrder(round, count) {
-    const order = Array.from({ length: count }, (_, i) => i);
-    if (count <= 1) return order;
+  /**
+   * Mốc phát hành mặc định cho các gói Đề Full (Đề 02 → Đề 12 hiện có).
+   * QUY ƯỚC THÊM ĐỀ MỚI (Đề 13, 14...):
+   * Chỉ cần gắn `"releasedAt": "YYYY-MM-DDT00:00:00+07:00"` vào `meta` của tệp đề
+   * (hoặc khai báo trong PACK_RELEASE_DATES bên dưới) là đề đang mở miễn phí của
+   * chu kỳ 10 ngày hiện tại được bảo toàn 100%, và đề mới sẽ tự động tham gia
+   * random kể từ chu kỳ 10 ngày kế tiếp.
+   */
+  const PACK_RELEASE_DATES = {
+    "pack-02": DEFAULT_PACK_RELEASE_ISO,
+    "pack-03": DEFAULT_PACK_RELEASE_ISO,
+    "pack-04": DEFAULT_PACK_RELEASE_ISO,
+    "pack-05": DEFAULT_PACK_RELEASE_ISO,
+    "pack-06": DEFAULT_PACK_RELEASE_ISO,
+    "pack-07": DEFAULT_PACK_RELEASE_ISO,
+    "pack-08": DEFAULT_PACK_RELEASE_ISO,
+    "pack-09": DEFAULT_PACK_RELEASE_ISO,
+    "pack-10": DEFAULT_PACK_RELEASE_ISO,
+    "pack-11": DEFAULT_PACK_RELEASE_ISO,
+    "pack-12": DEFAULT_PACK_RELEASE_ISO
+  };
 
-    let seed = ((round + 1) * 0x9e3779b1 + count * 0x85ebca6b) >>> 0;
-    const nextRand = () => {
-      seed = (seed + 0x6d2b79f5) >>> 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+  }
 
-    for (let i = count - 1; i > 0; i -= 1) {
-      const j = Math.floor(nextRand() * (i + 1));
-      const tmp = order[i];
-      order[i] = order[j];
-      order[j] = tmp;
+  function parsePackOrder(packId, fallbackOrder) {
+    const m = String(packId || "").match(/(\d+)/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (Number.isFinite(n) && n > 0) return n;
     }
+    return fallbackOrder;
+  }
 
-    // Kiểm tra biên giữa 2 vòng: nếu đề đầu tiên của vòng hiện tại trùng đề cuối cùng của vòng trước -> tráo với vị trí 1
-    if (round > 0 && count > 1) {
-      const prevOrder = getSeededRoundOrder(round - 1, count);
-      if (order[0] === prevOrder[count - 1]) {
-        const tmp = order[0];
-        order[0] = order[1];
-        order[1] = tmp;
-      }
-    }
-    return order;
+  function getPackReleasedAtMs(pack) {
+    const iso =
+      (pack && pack.meta && pack.meta.releasedAt) ||
+      (pack && pack.packId && PACK_RELEASE_DATES[pack.packId]) ||
+      DEFAULT_PACK_RELEASE_ISO;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? ms : ROTATION_EPOCH_MS;
   }
 
   /** Đề số 01 (pack-01) luôn là Đề Full miễn phí cố định */
@@ -1184,27 +1203,68 @@
     return examOrId.id === "vact-2027-de-01" || examOrId.sourcePackId === "pack-01";
   }
 
-  /** Trả về thông tin Đề Full đang mở miễn phí cho chu kỳ 14 ngày hiện tại (đồng bộ theo UTC+7, chỉ xoay từ Đề 02 → Đề N, loại trừ Đề 01) */
-  function getActiveFreeFullExamInfo(nowMs) {
-    const realFullExams = FIXED_EXAMS.filter((ex) => Boolean(ex && ex.isOriginalPack));
-    const rotatingPool = realFullExams.filter((ex, idx) => idx > 0 && !isPermanentFreeFullExam(ex));
-    const count = rotatingPool.length;
-    if (count === 0) return null;
+  /**
+   * Trả về thông tin Đề Full đang mở miễn phí cho chu kỳ 10 ngày hiện tại (GMT+7).
+   * - Chỉ xoay tua các Đề Full từ Đề 02 trở đi (loại trừ Đề 01 miễn phí cố định).
+   * - Khóa cứng đề trong suốt 10 ngày của chu kỳ đang diễn ra nhờ lọc theo mốc phát hành
+   *   `packReleasedAtMs <= cycleStartMs`.
+   * - Mỗi khi thêm Đề 13, 14... chỉ cần gắn `"releasedAt": "YYYY-MM-DDT00:00:00+07:00"`
+   *   vào `meta` của tệp đề (hoặc PACK_RELEASE_DATES) để không làm đổi đề giữa chu kỳ.
+   */
+  function getActiveFreeFullExamInfo(nowMs = Date.now()) {
+    const allPacks = collectPacks();
+    const allRotating = allPacks
+      .map((p, idx) => ({
+        packId: p.packId,
+        packIndex: typeof p.packIndex === "number" ? p.packIndex : idx,
+        packOrder: parsePackOrder(p.packId, idx + 1),
+        releasedAtMs: getPackReleasedAtMs(p),
+        meta: p.meta || {}
+      }))
+      .filter((item) => item.packOrder >= 2 && !isPermanentFreeFullExam(item.packId))
+      .sort((a, b) => a.packOrder - b.packOrder);
+
+    if (allRotating.length === 0) return null;
 
     const currentMs = typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now();
-    const cycleIndex = Math.max(0, Math.floor((currentMs - FREE_ROTATION_EPOCH_MS) / FREE_ROTATION_CYCLE_MS));
-    const endsAtMs = FREE_ROTATION_EPOCH_MS + (cycleIndex + 1) * FREE_ROTATION_CYCLE_MS;
-    const round = Math.floor(cycleIndex / count);
-    const pos = cycleIndex % count;
-    const order = getSeededRoundOrder(round, count);
-    const poolIndex = order[pos];
-    const exam = rotatingPool[poolIndex] || rotatingPool[0];
+    const currentCycle = Math.max(0, Math.floor((currentMs - ROTATION_EPOCH_MS) / ROTATION_CYCLE_MS));
+
+    let prevPackId = null;
+    let chosen = allRotating[0];
+
+    for (let c = 0; c <= currentCycle; c += 1) {
+      const cycleStartMs = ROTATION_EPOCH_MS + c * ROTATION_CYCLE_MS;
+      let eligible = allRotating.filter((item) => item.releasedAtMs <= cycleStartMs);
+      if (eligible.length === 0) {
+        eligible = allRotating.slice();
+      }
+      const candidates =
+        prevPackId && eligible.length > 1
+          ? eligible.filter((item) => item.packId !== prevPackId)
+          : eligible;
+      const rng = mulberry32((20261201 ^ Math.imul(c + 1, 2654435761)) >>> 0);
+      const pickIdx = Math.floor(rng() * candidates.length);
+      chosen = candidates[pickIdx] || candidates[0];
+      prevPackId = chosen.packId;
+    }
+
+    const matchedExam = FIXED_EXAMS.find(
+      (ex) => ex && ex.isOriginalPack && ex.sourcePackId === chosen.packId
+    );
+    const padded = String(chosen.packOrder).padStart(2, "0");
+    const examId = matchedExam ? matchedExam.id : `vact-2027-de-${padded}`;
+    const examTitle = matchedExam ? matchedExam.title : `Đề chuẩn số ${padded} — V-ACT 2027`;
+
+    const startsAtMs = ROTATION_EPOCH_MS + currentCycle * ROTATION_CYCLE_MS;
+    const endsAtMs = ROTATION_EPOCH_MS + (currentCycle + 1) * ROTATION_CYCLE_MS;
 
     return {
-      packIndex: poolIndex + 1,
-      examId: exam.id,
-      examTitle: exam.title,
-      cycleIndex,
+      packId: chosen.packId,
+      packIndex: chosen.packIndex,
+      examId,
+      examTitle,
+      cycleIndex: currentCycle,
+      startsAtMs,
       endsAtMs,
       remainingMs: Math.max(0, endsAtMs - currentMs)
     };
@@ -1216,6 +1276,9 @@
     MISTAKE_GROUP_META,
     QUESTIONS,
     FIXED_EXAMS,
+    ROTATION_EPOCH_MS,
+    ROTATION_CYCLE_MS,
+    PACK_RELEASE_DATES,
     buildFixedExams,
     getFixedExamQuestions,
     buildSectionExams,

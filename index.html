@@ -306,7 +306,7 @@
     html.dark .border-amber-300 {
       border-color: rgba(245, 158, 11, 0.35) !important;
     }
-    /* Banner Đề miễn phí chu kỳ 14 ngày ở chế độ Tối (tương phản cao, không bị gradient sáng ghi đè) */
+    /* Banner Đề miễn phí chu kỳ 10 ngày ở chế độ Tối (tương phản cao, không bị gradient sáng ghi đè) */
     html.dark #vact-rotating-free-banner,
     html.dark .rotating-free-banner {
       background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.94)) !important;
@@ -1459,7 +1459,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                  <span>Đăng nhập để mở <strong>Đề Full số 01 miễn phí cố định + 1 Đề Full xoay tua miễn phí mỗi 14 ngày</strong> <em class="text-slate-500">(chấm điểm &amp; chỉ rõ đáp án đúng/sai)</em></span>
+                  <span>Đăng nhập để mở <strong>Đề Full số 01 miễn phí cố định + 1 Đề Full xoay tua miễn phí mỗi 10 ngày</strong> <em class="text-slate-500">(chấm điểm &amp; chỉ rõ đáp án đúng/sai)</em></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-600 font-bold mt-0.5">✓</span>
@@ -2089,7 +2089,7 @@
 
           <!-- PANEL 1: FULL ĐỀ 120 CÂU -->
           <div id="vact-panel-full" class="space-y-4">
-            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 14 NGÀY (CHỈ HIỆN CHO KHÁCH & FREE, THU GỌN) -->
+            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 10 NGÀY (CHỈ HIỆN CHO KHÁCH & FREE, THU GỌN) -->
             <div
               id="vact-rotating-free-banner"
               class="rotating-free-banner hidden rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/80 to-blue-50/80 border border-emerald-200/90 px-4 py-3 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3"
@@ -2098,7 +2098,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse"></span>
-                    <span>Miễn phí chu kỳ 14 ngày</span>
+                    <span>Miễn phí chu kỳ 10 ngày</span>
                   </span>
                   <span
                     id="vact-rotating-free-countdown"
@@ -2111,7 +2111,7 @@
                   Đề chuẩn V-ACT 2027
                 </h2>
                 <p class="rotating-free-desc text-xs text-slate-700 leading-relaxed">
-                  Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 14 ngày.
+                  Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 10 ngày.
                 </p>
               </div>
               <button
@@ -9797,7 +9797,7 @@
         `;
       };
 
-      // 3B. Banner Đề Full miễn phí xoay tua 14 ngày (đồng bộ toàn quốc GMT+7)
+      // 3B. Banner Đề Full miễn phí xoay tua 10 ngày (đồng bộ toàn quốc GMT+7)
       const activeFreeInfo =
         typeof bank.getActiveFreeFullExamInfo === "function" ? bank.getActiveFreeFullExamInfo() : null;
       const activeFreeExamId = activeFreeInfo ? activeFreeInfo.examId : null;
@@ -9922,7 +9922,7 @@
         } else if (showFreeUi && isRotatingFree) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px] font-bold">
-              ✨ Miễn phí 14 ngày
+              ✨ Miễn phí 10 ngày
             </span>
           `;
         } else if (showFreeUi && isPermanentFree) {
@@ -10506,7 +10506,7 @@
       rotatingFreeTimer = setInterval(tick, 1000);
     }
 
-    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Mở miễn phí Đề 01 cố định + 1 Đề xoay tua 14 ngày (từ Đề 02→N) cho tài khoản đã đăng nhập; còn lại PRO */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Mở miễn phí Đề 01 cố định + 1 Đề xoay tua 10 ngày (từ Đề 02→N) cho tài khoản đã đăng nhập; còn lại PRO */
     function startFixedVactExam(examId) {
       const bank = ensureBankReady();
       if (!bank) return;
@@ -10528,7 +10528,7 @@
           state.authReturnRoute = "#/phong-de";
           openAuthModal(
             "login",
-            "Đăng nhập tài khoản miễn phí để làm Đề số 01 và Đề xoay tua 14 ngày"
+            "Đăng nhập tài khoản miễn phí để làm Đề số 01 và Đề xoay tua 10 ngày"
           );
           return;
         }
@@ -14806,7 +14806,7 @@
       if (sessionPlan) {
         sessionPlan.textContent = isPro
           ? "Tài khoản PRO • Đã mở khóa toàn bộ kho đề & Sổ lỗi"
-          : "Tài khoản FREE • Đề số 01 cố định + 1 Đề xoay tua mỗi 14 ngày";
+          : "Tài khoản FREE • Đề số 01 cố định + 1 Đề xoay tua mỗi 10 ngày";
       }
     }
 
