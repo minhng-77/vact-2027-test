@@ -329,6 +329,10 @@
       border-color: rgba(16, 185, 129, 0.4) !important;
       color: #A7F3D0 !important;
     }
+    html.dark .vietqr-qr-box {
+      background-color: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+    }
     html.dark .bg-rose-50,
     html.dark .bg-rose-50\/80,
     html.dark .bg-red-50,
@@ -2033,16 +2037,25 @@
                   Trọn gói <strong class="text-slate-900">49.000đ</strong> vĩnh viễn: mở khóa toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Tạo đề &amp; Test nhanh ngẫu nhiên, lời giải chi tiết 100% và Sổ lỗi tương tác.
                 </p>
               </div>
-              <button
-                id="btn-zalo-guide"
-                type="button"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-brand-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                <span>Xem hướng dẫn mua qua Zalo</span>
-              </button>
+              <div class="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onclick="openVietQrPaymentModal()"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+                >
+                  <span>⚡ Thanh toán VietQR 49k (Mở tự động) →</span>
+                </button>
+                <button
+                  id="btn-zalo-guide"
+                  type="button"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-brand-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  <span>Hoặc xem hướng dẫn qua Zalo</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -3963,6 +3976,201 @@
           >
             Trở lại bài thi
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL THANH TOÁN TỰ ĐỘNG VIETQR — MỞ KHÓA GÓI PRO (49.000Đ)
+         ========================================================= -->
+    <div
+      id="vietqr-payment-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="vietqr-modal-title"
+    >
+      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 shrink-0">
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+              <span>⚡ Tự động kích hoạt trong 5–15 giây</span>
+            </div>
+            <h3 id="vietqr-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              Mở khóa tài khoản VACTLab PRO — 49.000đ
+            </h3>
+          </div>
+          <button
+            id="btn-close-vietqr-modal"
+            type="button"
+            aria-label="Đóng cửa sổ thanh toán"
+            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="p-4 sm:p-6 overflow-y-auto thin-scroll space-y-4">
+          <!-- STATE A: ĐANG TẠO ĐƠN / LỖI -->
+          <div id="vietqr-loading-view" class="hidden py-10 text-center space-y-2.5">
+            <div class="w-9 h-9 mx-auto rounded-full border-4 border-brand-100 border-t-brand-700 animate-spin"></div>
+            <p id="vietqr-loading-text" class="text-xs sm:text-sm font-semibold text-slate-600">
+              Đang khởi tạo mã VietQR thanh toán tự động…
+            </p>
+          </div>
+
+          <!-- STATE B: THANH TOÁN VIETQR (2 CỘT DESKTOP, 1 CỘT MOBILE) -->
+          <div id="vietqr-checkout-view" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-start">
+              <!-- Cột trái: Khung mã QR nền trắng tuyệt đối + trạng thái polling -->
+              <div class="md:col-span-5 flex flex-col items-center gap-3">
+                <div class="vietqr-qr-box w-full max-w-[230px] sm:max-w-[248px] bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-center">
+                  <img
+                    id="vietqr-image"
+                    src=""
+                    alt="Mã VietQR thanh toán gói VACTLab PRO 49.000đ"
+                    class="w-full h-auto rounded-lg block select-none"
+                  />
+                </div>
+
+                <!-- Trạng thái chờ xác nhận tự động -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-brand-900 text-[11px] font-bold">
+                  <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse shrink-0"></span>
+                  <span id="vietqr-poll-status">Đang chờ xác nhận chuyển khoản tự động...</span>
+                </div>
+
+                <button
+                  id="btn-vietqr-check-now"
+                  type="button"
+                  class="w-full max-w-[248px] px-3.5 py-2 min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+                >
+                  Tôi đã chuyển khoản — Kiểm tra ngay
+                </button>
+              </div>
+
+              <!-- Cột phải: Thông tin chuyển khoản chi tiết + nút sao chép -->
+              <div class="md:col-span-7 space-y-3">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2.5 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                    <span class="text-slate-500">Ngân hàng</span>
+                    <span id="vietqr-bank-name" class="font-bold text-slate-900">VietinBank</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                    <span class="text-slate-500 shrink-0">Số tài khoản</span>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span id="vietqr-account-number" class="font-extrabold text-slate-900 tabular-nums tracking-wide">106888361494</span>
+                      <button
+                        id="btn-copy-vietqr-acc"
+                        type="button"
+                        class="px-2 py-0.5 rounded-md bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700 transition cursor-pointer shrink-0"
+                      >
+                        Sao chép
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                    <span class="text-slate-500 shrink-0">Chủ tài khoản</span>
+                    <span id="vietqr-account-name" class="font-bold text-slate-900 text-right truncate">NGUYEN DAO KHOI MINH</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                    <span class="text-slate-500">Số tiền</span>
+                    <span id="vietqr-amount" class="font-extrabold text-base text-emerald-700 tabular-nums">49.000đ</span>
+                  </div>
+
+                  <!-- Nội dung chuyển khoản nổi bật -->
+                  <div class="pt-0.5 space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Nội dung chuyển khoản (Bắt buộc)
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300">
+                      <span id="vietqr-order-code" class="text-sm sm:text-base font-extrabold text-amber-900 tracking-widest tabular-nums select-all">VACT------</span>
+                      <button
+                        id="btn-copy-vietqr-code"
+                        type="button"
+                        class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold transition cursor-pointer shrink-0"
+                      >
+                        Sao chép
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-amber-50/80 border border-amber-200 px-3.5 py-2.5 text-[11px] sm:text-xs text-amber-900 leading-relaxed">
+                  ⚠ <strong>Lưu ý quan trọng:</strong> Giữ nguyên chính xác nội dung chuyển khoản <strong id="vietqr-order-code-inline" class="tracking-wider">VACT------</strong> để hệ thống tự mở khóa <strong>PRO</strong> trong 5–15 giây.
+                </div>
+              </div>
+            </div>
+
+            <!-- Phần dự phòng thu gọn: Nhập mã kích hoạt thủ công -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <button
+                id="btn-toggle-manual-code"
+                type="button"
+                aria-expanded="false"
+                class="text-xs font-semibold text-brand-700 hover:text-brand-900 hover:underline transition cursor-pointer"
+              >
+                Bạn có mã kích hoạt PRO? Nhập mã tại đây ▾
+              </button>
+
+              <div id="vietqr-manual-code-box" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="vietqr-manual-code-input"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="off"
+                    placeholder="NHẬP MÃ PRO (VD: VACT27-XXXX-XXXX)"
+                    class="flex-1 px-3 py-2 min-h-[38px] rounded-lg border border-slate-300 bg-white text-slate-900 text-xs font-semibold uppercase tracking-wider focus:outline-none focus:border-brand-600"
+                  />
+                  <button
+                    id="btn-vietqr-redeem-manual"
+                    type="button"
+                    class="px-4 py-2 min-h-[38px] rounded-lg bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                  >
+                    Kích hoạt mã
+                  </button>
+                </div>
+                <p id="vietqr-manual-feedback" class="hidden text-xs font-semibold"></p>
+              </div>
+
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Nếu lỡ nhập sai nội dung chuyển khoản hoặc sau 2 phút chưa tự mở khóa, gửi ảnh biên lai kèm email tài khoản về
+                <a href="mailto:hotro.vactlab@gmail.com" class="font-semibold text-brand-700 hover:underline">hotro.vactlab@gmail.com</a>
+                để được kích hoạt ngay.
+              </p>
+            </div>
+          </div>
+
+          <!-- STATE C: KÍCH HOẠT PRO THÀNH CÔNG -->
+          <div id="vietqr-success-view" class="hidden py-5 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200 ring-8 ring-emerald-500/10 flex items-center justify-center text-emerald-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h4 id="vietqr-success-title" class="text-xl font-extrabold text-slate-900">
+                Kích hoạt tài khoản PRO thành công!
+              </h4>
+              <p id="vietqr-success-desc" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                Tài khoản của bạn đã mở khóa vĩnh viễn toàn bộ kho Đề Full 120 câu, Đề Từng Phần 30 câu, Lời giải chi tiết 100%, Sổ lỗi tương tác và Avatar PRO.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+              <button
+                id="btn-vietqr-go-vact"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                Vào Phòng Đề ngay →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -5989,12 +6197,12 @@
 
   <!-- Supabase JS SDK v2 + Wrapper -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js?v=20261201-sec1"></script>
+  <script src="./supabase-client.js?v=20261201-pay1"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT (Pack 01) -->
   <script defer src="./vact-2027-question-bank-120.js?v=20260703-sb1"></script>
-  <!-- Gói đề mở rộng Pack 02 → Pack 11 (tự động đăng ký vào window.VACT_QUESTION_PACKS) -->
+  <!-- Gói đề mở rộng Pack 02 → Pack 15 (tự động đăng ký vào window.VACT_QUESTION_PACKS) -->
   <script defer src="./vact-2027-pack-02.js?v=20260703-mp1"></script>
   <script defer src="vact-2027-pack-03.js"></script>
   <script defer src="vact-2027-pack-04.js"></script>
@@ -6016,6 +6224,20 @@
        APPLICATION LOGIC (VANILLA JAVASCRIPT)
        ========================================================= -->
   <script>
+    /**
+     * =========================================================================
+     * CẤU HÌNH THANH TOÁN TỰ ĐỘNG VIETQR (MỞ KHÓA GÓI PRO 49.000Đ)
+     * =========================================================================
+     */
+    const VACT_PAYMENT_CONFIG = {
+      bankCode: "ICB",
+      bankName: "VietinBank",
+      accountNumber: "106888361494",
+      accountName: "NGUYEN DAO KHOI MINH",
+      amount: 49000,
+      supportEmail: "hotro.vactlab@gmail.com"
+    };
+
     /**
      * =========================================================================
      * CẤU HÌNH LIÊN HỆ NHẬN TÀI LIỆU (CHỈ CẦN ĐỔI LINK TẠI ĐÂY)
@@ -7348,6 +7570,8 @@
     function applyHashRoute(rawHash, options = {}) {
       if (_isApplyingHashRoute) return;
       if (isSupabaseAuthHash(rawHash)) return;
+
+      if (typeof closeVietQrPaymentModal === "function") closeVietQrPaymentModal();
 
       const normalized = normalizeHashRoute(rawHash);
       const path = normalized.slice(1); // "/..."
@@ -8994,6 +9218,7 @@
       if (typeof closeAuthModal === "function") closeAuthModal();
       if (typeof closeSubmitModal === "function") closeSubmitModal();
       if (typeof closeExamModeModal === "function") closeExamModeModal();
+      if (typeof closeVietQrPaymentModal === "function") closeVietQrPaymentModal();
 
       try {
         sessionStorage.removeItem("vactlab_active_tab");
@@ -10070,21 +10295,310 @@
       await syncAuthAndProfile();
     }
 
-    function promptUnlockFocus() {
+    // =========================================================
+    // THANH TOÁN TỰ ĐỘNG VIETQR MỞ KHÓA GÓI PRO (49.000Đ)
+    // =========================================================
+    let vietQrPollInterval = null;
+    let vietQrPollStartedAt = 0;
+    let vietQrActiveOrderCode = "";
+    let vietQrIsChecking = false;
+
+    function stopVietQrPolling() {
+      if (vietQrPollInterval) {
+        clearInterval(vietQrPollInterval);
+        vietQrPollInterval = null;
+      }
+      vietQrIsChecking = false;
+    }
+
+    function closeVietQrPaymentModal() {
+      stopVietQrPolling();
+      const modal = document.getElementById("vietqr-payment-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function handleVietQrPaidSuccess(alreadyPro = false) {
+      stopVietQrPolling();
+      if (state.profile) state.profile.is_pro = true;
+      state.isVactUnlocked = true;
+
+      const loadView = document.getElementById("vietqr-loading-view");
+      const checkView = document.getElementById("vietqr-checkout-view");
+      const succView = document.getElementById("vietqr-success-view");
+      const succTitle = document.getElementById("vietqr-success-title");
+      if (loadView) loadView.classList.add("hidden");
+      if (checkView) checkView.classList.add("hidden");
+      if (succView) succView.classList.remove("hidden");
+      if (succTitle) {
+        succTitle.textContent = alreadyPro
+          ? "Tài khoản PRO đã được kích hoạt vĩnh viễn!"
+          : "Kích hoạt tài khoản PRO thành công!";
+      }
+
+      if (!alreadyPro) {
+        await syncAuthAndProfile();
+        if (typeof renderMistakesTabUI === "function") renderMistakesTabUI();
+        if (typeof syncProfileDashboardHeader === "function") syncProfileDashboardHeader();
+        if (typeof syncSettingsAccountVisibility === "function") syncSettingsAccountVisibility();
+        showCopyToast("🎉 Chúc mừng! Tài khoản VACTLab PRO đã được kích hoạt!", 3600);
+      }
+    }
+
+    async function checkVietQrOrderOnce(isManualClick = false) {
+      if (vietQrIsChecking) return;
+      const sb = window.VACT_SUPABASE;
+      if (!sb || typeof sb.checkPaymentOrderStatus !== "function") return;
+
+      const statusEl = document.getElementById("vietqr-poll-status");
+      const checkBtn = document.getElementById("btn-vietqr-check-now");
+      vietQrIsChecking = true;
+      if (isManualClick && checkBtn) {
+        checkBtn.disabled = true;
+        checkBtn.textContent = "Đang kiểm tra giao dịch…";
+      }
+
+      try {
+        const res = await sb.checkPaymentOrderStatus(vietQrActiveOrderCode);
+        if (res && res.ok && res.paid) {
+          await handleVietQrPaidSuccess(false);
+          return;
+        }
+        if (isManualClick) {
+          if (statusEl) statusEl.textContent = "Chưa ghi nhận tiền về — Hệ thống vẫn đang tự động theo dõi...";
+          showCopyToast("Chưa nhận được tín hiệu chuyển khoản. Nếu bạn vừa chuyển, vui lòng chờ 5–15 giây nhé!", 3000);
+        }
+      } catch (_) {
+      } finally {
+        vietQrIsChecking = false;
+        if (isManualClick && checkBtn) {
+          checkBtn.disabled = false;
+          checkBtn.textContent = "Tôi đã chuyển khoản — Kiểm tra ngay";
+        }
+      }
+    }
+
+    function startVietQrPolling() {
+      stopVietQrPolling();
+      vietQrPollStartedAt = Date.now();
+      const MAX_POLL_MS = 15 * 60 * 1000;
+      vietQrPollInterval = setInterval(() => {
+        const modal = document.getElementById("vietqr-payment-modal");
+        if (!modal || modal.classList.contains("hidden")) {
+          stopVietQrPolling();
+          return;
+        }
+        if (Date.now() - vietQrPollStartedAt >= MAX_POLL_MS) {
+          stopVietQrPolling();
+          const statusEl = document.getElementById("vietqr-poll-status");
+          if (statusEl) statusEl.textContent = "Hết thời gian tự động kiểm tra — Bấm nút bên dưới nếu đã chuyển khoản.";
+          return;
+        }
+        checkVietQrOrderOnce(false);
+      }, 4000);
+    }
+
+    async function openVietQrPaymentModal() {
       if (!state.user) {
+        state.authReturnRoute = normalizeHashRoute(window.location.hash || "#/phong-de");
         openAuthModal(
           "login",
-          "Đăng nhập tài khoản để nhập Mã kích hoạt PRO mở khóa từ đề 2 trở đi, Tạo đề & Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…"
+          "Vui lòng đăng nhập tài khoản để hệ thống tự động mở khóa PRO sau khi chuyển khoản"
         );
         return;
       }
-      if (typeof el.vactLockCard.scrollIntoView === "function") {
-        el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      const modal = document.getElementById("vietqr-payment-modal");
+      const loadView = document.getElementById("vietqr-loading-view");
+      const loadText = document.getElementById("vietqr-loading-text");
+      const checkView = document.getElementById("vietqr-checkout-view");
+      const succView = document.getElementById("vietqr-success-view");
+      if (!modal) return;
+
+      // Dọn trạng thái cũ & mở modal
+      stopVietQrPolling();
+      modal.classList.remove("hidden");
+
+      const manualBox = document.getElementById("vietqr-manual-code-box");
+      const manualToggle = document.getElementById("btn-toggle-manual-code");
+      const manualFb = document.getElementById("vietqr-manual-feedback");
+      if (manualBox) manualBox.classList.add("hidden");
+      if (manualToggle) manualToggle.setAttribute("aria-expanded", "false");
+      if (manualFb) manualFb.classList.add("hidden");
+
+      // Nếu đã là PRO -> hiển thị trạng thái đã kích hoạt vĩnh viễn, không tạo đơn mới
+      if (state.profile && state.profile.is_pro) {
+        await handleVietQrPaidSuccess(true);
+        return;
       }
-      showUnlockFeedback("Từ đề 2 trở đi và Tạo đề ngẫu nhiên dành cho tài khoản PRO (kèm Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…). Vui lòng nhập Mã PRO bên trên hoặc xem hướng dẫn qua Zalo.", false);
-      setTimeout(() => {
-        el.inputAccessCode.focus();
-      }, 300);
+
+      if (loadView) loadView.classList.remove("hidden");
+      if (loadText) loadText.textContent = "Đang khởi tạo mã VietQR thanh toán tự động…";
+      if (checkView) checkView.classList.add("hidden");
+      if (succView) succView.classList.add("hidden");
+
+      const sb = window.VACT_SUPABASE;
+      if (!sb || typeof sb.getOrCreatePaymentOrder !== "function") {
+        if (loadText) loadText.textContent = "Không thể kết nối máy chủ thanh toán. Vui lòng thử lại sau.";
+        return;
+      }
+
+      const res = await sb.getOrCreatePaymentOrder(VACT_PAYMENT_CONFIG.amount);
+      if (!res || !res.ok || !res.order || !res.order.order_code) {
+        if (loadText) {
+          loadText.textContent = (res && res.error) || "Không thể khởi tạo đơn thanh toán. Vui lòng thử lại.";
+        }
+        return;
+      }
+
+      const orderCode = String(res.order.order_code).trim();
+      const amount = Number(res.order.amount || VACT_PAYMENT_CONFIG.amount || 49000);
+      vietQrActiveOrderCode = orderCode;
+
+      const qrUrl =
+        `https://img.vietqr.io/image/${VACT_PAYMENT_CONFIG.bankCode}-${VACT_PAYMENT_CONFIG.accountNumber}-compact2.png` +
+        `?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(VACT_PAYMENT_CONFIG.accountName)}`;
+
+      const qrImg = document.getElementById("vietqr-image");
+      const bankEl = document.getElementById("vietqr-bank-name");
+      const accEl = document.getElementById("vietqr-account-number");
+      const nameEl = document.getElementById("vietqr-account-name");
+      const amtEl = document.getElementById("vietqr-amount");
+      const codeEl = document.getElementById("vietqr-order-code");
+      const codeInlineEl = document.getElementById("vietqr-order-code-inline");
+      const pollStatusEl = document.getElementById("vietqr-poll-status");
+
+      if (qrImg) qrImg.src = qrUrl;
+      if (bankEl) bankEl.textContent = VACT_PAYMENT_CONFIG.bankName;
+      if (accEl) accEl.textContent = VACT_PAYMENT_CONFIG.accountNumber;
+      if (nameEl) nameEl.textContent = VACT_PAYMENT_CONFIG.accountName;
+      if (amtEl) amtEl.textContent = `${amount.toLocaleString("vi-VN")}đ`;
+      if (codeEl) codeEl.textContent = orderCode;
+      if (codeInlineEl) codeInlineEl.textContent = orderCode;
+      if (pollStatusEl) pollStatusEl.textContent = "Đang chờ xác nhận chuyển khoản tự động...";
+
+      if (loadView) loadView.classList.add("hidden");
+      if (checkView) checkView.classList.remove("hidden");
+
+      startVietQrPolling();
+    }
+
+    (function initVietQrPaymentModal() {
+      const modal = document.getElementById("vietqr-payment-modal");
+      const btnClose = document.getElementById("btn-close-vietqr-modal");
+      const btnCopyAcc = document.getElementById("btn-copy-vietqr-acc");
+      const btnCopyCode = document.getElementById("btn-copy-vietqr-code");
+      const btnCheckNow = document.getElementById("btn-vietqr-check-now");
+      const btnGoVact = document.getElementById("btn-vietqr-go-vact");
+      const btnToggleManual = document.getElementById("btn-toggle-manual-code");
+      const manualBox = document.getElementById("vietqr-manual-code-box");
+      const manualInput = document.getElementById("vietqr-manual-code-input");
+      const btnRedeemManual = document.getElementById("btn-vietqr-redeem-manual");
+      const manualFb = document.getElementById("vietqr-manual-feedback");
+
+      if (btnClose) btnClose.addEventListener("click", closeVietQrPaymentModal);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeVietQrPaymentModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+          closeVietQrPaymentModal();
+        }
+      });
+
+      const copyTextSafe = async (text, label) => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showCopyToast(`Đã sao chép ${label}: ${text}`);
+        } catch (_) {
+          showCopyToast(`Không thể tự sao chép. Vui lòng chép thủ công: ${text}`);
+        }
+      };
+
+      if (btnCopyAcc) {
+        btnCopyAcc.addEventListener("click", () =>
+          copyTextSafe(VACT_PAYMENT_CONFIG.accountNumber, "số tài khoản")
+        );
+      }
+      if (btnCopyCode) {
+        btnCopyCode.addEventListener("click", () => {
+          if (vietQrActiveOrderCode) copyTextSafe(vietQrActiveOrderCode, "nội dung chuyển khoản");
+        });
+      }
+      if (btnCheckNow) {
+        btnCheckNow.addEventListener("click", () => checkVietQrOrderOnce(true));
+      }
+      if (btnGoVact) {
+        btnGoVact.addEventListener("click", () => {
+          closeVietQrPaymentModal();
+          navigateTo("#/phong-de");
+        });
+      }
+      if (btnToggleManual && manualBox) {
+        btnToggleManual.addEventListener("click", () => {
+          const isHidden = manualBox.classList.toggle("hidden");
+          btnToggleManual.setAttribute("aria-expanded", String(!isHidden));
+          if (!isHidden && manualInput) manualInput.focus();
+        });
+      }
+
+      const submitManualRedeem = async () => {
+        const sb = window.VACT_SUPABASE;
+        if (!sb || typeof sb.redeemCode !== "function" || !manualInput) return;
+        const code = String(manualInput.value || "").trim().toUpperCase();
+        if (!code) {
+          if (manualFb) {
+            manualFb.textContent = "Vui lòng nhập mã kích hoạt PRO.";
+            manualFb.className = "text-xs font-semibold text-rose-600";
+            manualFb.classList.remove("hidden");
+          }
+          return;
+        }
+        if (btnRedeemManual) {
+          btnRedeemManual.disabled = true;
+          btnRedeemManual.textContent = "Đang kích hoạt…";
+        }
+        const res = await sb.redeemCode(code);
+        if (btnRedeemManual) {
+          btnRedeemManual.disabled = false;
+          btnRedeemManual.textContent = "Kích hoạt mã";
+        }
+        if (!res || !res.ok) {
+          if (manualFb) {
+            manualFb.textContent = (res && res.error) || "Mã kích hoạt không hợp lệ hoặc đã được sử dụng.";
+            manualFb.className = "text-xs font-semibold text-rose-600";
+            manualFb.classList.remove("hidden");
+          }
+          return;
+        }
+        manualInput.value = "";
+        if (manualFb) manualFb.classList.add("hidden");
+        await handleVietQrPaidSuccess(false);
+      };
+
+      if (btnRedeemManual) btnRedeemManual.addEventListener("click", submitManualRedeem);
+      if (manualInput) {
+        manualInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitManualRedeem();
+          }
+        });
+      }
+    })();
+
+    function promptUnlockFocus() {
+      openVietQrPaymentModal();
     }
 
     function normalizeExamAttemptTitle(title) {

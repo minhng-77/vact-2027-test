@@ -968,6 +968,121 @@
     }
   }
 
+  /** Sinh mã đơn hàng duy nhất VACT + 6 ký tự dễ đọc (loại bỏ 0/O, 1/I) */
+  function generatePaymentOrderCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let suffix = "";
+    const cryptoObj = global.crypto || global.msCrypto;
+    if (cryptoObj && typeof cryptoObj.getRandomValues === "function") {
+      const buf = new Uint32Array(6);
+      cryptoObj.getRandomValues(buf);
+      for (let i = 0; i < 6; i += 1) {
+        suffix += chars[buf[i] % chars.length];
+      }
+    } else {
+      for (let i = 0; i < 6; i += 1) {
+        suffix += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    return "VACT" + suffix;
+  }
+
+  /** Tái sử dụng đơn pending trong 15 phút gần nhất hoặc tạo đơn VietQR mới trên bảng payment_orders */
+  async function getOrCreatePaymentOrder(amount = 49000) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ thanh toán." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      const cutoffIso = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+      const { data: existing, error: selErr } = await sb
+        .from("payment_orders")
+        .select("order_code, amount, status, created_at")
+        .eq("user_id", user.id)
+        .eq("status", "pending")
+        .gte("created_at", cutoffIso)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!selErr && existing && existing.order_code) {
+        return { ok: true, reused: true, order: existing };
+      }
+
+      const safeAmount = Math.max(1000, Math.round(Number(amount) || 49000));
+      let lastError = null;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const orderCode = generatePaymentOrderCode();
+        const { data: inserted, error: insErr } = await sb
+          .from("payment_orders")
+          .insert({
+            order_code: orderCode,
+            user_id: user.id,
+            amount: safeAmount,
+            status: "pending"
+          })
+          .select("order_code, amount, status, created_at")
+          .single();
+
+        if (!insErr && inserted) {
+          return { ok: true, reused: false, order: inserted };
+        }
+        lastError = insErr;
+        if (!insErr || (insErr.code !== "23505" && !String(insErr.message || "").includes("duplicate"))) {
+          break;
+        }
+      }
+      return {
+        ok: false,
+        error: translateError(lastError) || "Không thể khởi tạo đơn thanh toán. Vui lòng thử lại."
+      };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Kiểm tra trạng thái đơn thanh toán theo order_code (kèm dự phòng profiles.is_pro) */
+  async function checkPaymentOrderStatus(orderCode) {
+    const sb = getClient();
+    if (!sb) return { ok: false, paid: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, paid: false, error: "Phiên đăng nhập đã hết hạn." };
+
+      let orderStatus = "pending";
+      if (orderCode) {
+        const { data: orderRow } = await sb
+          .from("payment_orders")
+          .select("order_code, status")
+          .eq("order_code", String(orderCode).trim())
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (orderRow && orderRow.status) {
+          orderStatus = String(orderRow.status).toLowerCase();
+        }
+      }
+
+      if (orderStatus === "paid") {
+        return { ok: true, paid: true, status: "paid" };
+      }
+
+      const { data: profRow } = await sb
+        .from("profiles")
+        .select("is_pro")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profRow && profRow.is_pro) {
+        return { ok: true, paid: true, status: "paid" };
+      }
+
+      return { ok: true, paid: false, status: orderStatus };
+    } catch (err) {
+      return { ok: false, paid: false, error: translateError(err) };
+    }
+  }
+
   global.VACT_SUPABASE = {
     isAvailable,
     getCurrentUser,
@@ -980,6 +1095,8 @@
     sendEmailVerification,
     markEmailVerified,
     checkEmailVerifiedForReset,
+    getOrCreatePaymentOrder,
+    checkPaymentOrderStatus,
     getProfile,
     updateProfile,
     updateAvatar,
