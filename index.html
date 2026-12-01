@@ -1653,69 +1653,112 @@
     <!-- =========================================================
          MÀN HÌNH 1B: TAB PHÒNG LUYỆN ĐỀ V-ACT 120 CÂU (PRO)
          ========================================================= -->
-    <section id="screen-vact" class="hidden flex-1 px-3.5 py-6 sm:px-5 sm:py-8">
-      <div class="max-w-5xl mx-auto space-y-5 sm:space-y-6">
+    <section id="screen-vact" class="hidden flex-1 px-3.5 py-4 sm:px-5 lg:px-6 sm:py-5">
+      <div class="max-w-6xl mx-auto space-y-4">
 
-        <!-- Official V-ACT Structure Header Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+        <!-- TẦNG 1: 2 CỘT GỌN (TRÁI: PHÒNG LUYỆN ĐỀ + TRẠNG THÁI PRO | PHẢI: TẠO ĐỀ NGẪU NHIÊN) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-stretch">
+
+          <!-- Cột trái (7/12): Thẻ Phòng Luyện Đề thu gọn -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-5 flex flex-col justify-between gap-3">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-brand-900 mb-1.5">
-                Cấu trúc chuẩn ĐHQG TP.HCM (GDPT 2018)
-              </p>
-              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Phòng Luyện Đề V-ACT 2027 — 120 Câu
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-900">
+                  CHUẨN ĐHQG TP.HCM • GDPT 2018
+                </span>
+
+                <!-- Trạng thái PRO gọn gộp ngay góc phải (thay dải thanh xanh dài) -->
+                <span
+                  id="vact-unlocked-banner"
+                  class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold shrink-0"
+                  title="Quyền truy cập V-ACT PRO vĩnh viễn"
+                >
+                  <span aria-hidden="true">✓</span>
+                  <span>PRO đã kích hoạt</span>
+                  <span id="pro-account-email" class="hidden"></span>
+                </span>
+                <button
+                  id="btn-vact-header-upgrade"
+                  type="button"
+                  onclick="promptUnlockFocus()"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold transition cursor-pointer shrink-0"
+                >
+                  Mở khóa PRO 49k →
+                </button>
+              </div>
+
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight mt-1">
+                Phòng Luyện Đề V-ACT 2027
               </h1>
-              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-                Mô phỏng sát phòng thi chuẩn với đồng hồ <strong class="text-slate-800 font-semibold tabular-nums">150 phút</strong>, khung ngữ liệu câu chùm độc lập, đánh dấu câu phân vân và chấm điểm chuyên sâu.
+              <p class="text-xs sm:text-[13px] text-slate-600 mt-1 leading-relaxed">
+                Mô phỏng chuẩn <strong class="text-slate-800 font-semibold tabular-nums">150 phút</strong>, đánh dấu câu phân vân và chấm điểm chuyên sâu.
               </p>
+            </div>
+
+            <!-- 3 chip ma trận 1 dòng gọn gàng -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 tabular-nums">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-700 font-medium">
+                <strong class="text-emerald-700 font-bold">Ngôn ngữ: 60 câu</strong>
+                <span class="text-slate-400 hidden sm:inline">(30 Việt • 30 Anh)</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-700 font-medium">
+                <strong class="text-brand-800 font-bold">Toán học: 30 câu</strong>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-700 font-medium">
+                <strong class="text-amber-700 font-bold">Tư duy KH: 30 câu</strong>
+                <span class="text-slate-400 hidden sm:inline">(12 Logic/SL • 18 KH)</span>
+              </span>
             </div>
           </div>
 
-          <!-- Official 3-Part Breakdown -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Phần 1 • Ngôn ngữ</span>
-                <span class="text-xs font-bold text-slate-900">60 câu (50%)</span>
+          <!-- Cột phải (5/12): Thẻ Tạo đề ngẫu nhiên 120 câu phiên bản thu gọn -->
+          <div
+            id="vact-random-card"
+            class="lg:col-span-5 bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-xs p-3.5 sm:p-5 flex flex-col justify-between gap-3 transition"
+          >
+            <div>
+              <div id="bank-stats-text" class="text-[11px] font-bold uppercase tracking-wider text-blue-300 tabular-nums">
+                68 KHE KIẾN THỨC • 1.320 CÂU
               </div>
-              <div class="text-xs text-slate-600">30 câu Tiếng Việt &amp; 30 câu Tiếng Anh</div>
+              <h2 class="text-base sm:text-lg font-bold text-white leading-snug mt-1">
+                Tạo đề ngẫu nhiên 120 câu
+              </h2>
+              <p id="vact-random-desc" class="text-xs sm:text-[13px] text-slate-300 leading-relaxed mt-1">
+                Rút ngẫu nhiên chuẩn ma trận từ 11 bộ gốc, giữ nguyên ngữ liệu &amp; bảng biểu.
+              </p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-800">Phần 2 • Toán học</span>
-                <span class="text-xs font-bold text-slate-900">30 câu (25%)</span>
-              </div>
-              <div class="text-xs text-slate-600">Giải tích, đại số, xác suất thống kê, hình học</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Phần 3 • Tư duy KH</span>
-                <span class="text-xs font-bold text-slate-900">30 câu (25%)</span>
-              </div>
-              <div class="text-xs text-slate-600">12 câu Logic/Số liệu &amp; 18 câu Suy luận KH</div>
-            </div>
+
+            <button
+              id="btn-start-random-vact"
+              type="button"
+              class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span id="btn-random-vact-label">Tạo đề ngẫu nhiên</span>
+            </button>
           </div>
         </div>
 
         <!-- GUEST PROMPT CARD (Hiển thị khi chưa đăng nhập) -->
-        <div id="vact-guest-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-7 space-y-3">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-50 text-brand-900 text-xs font-semibold">
+        <div id="vact-guest-card" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-900 text-xs font-semibold">
                 Yêu cầu đăng nhập tài khoản
               </div>
-              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">
                 Đăng nhập hoặc tạo tài khoản miễn phí để truy cập Phòng Đề
               </h2>
-              <p class="text-sm text-slate-600 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Hệ thống quản lý quyền mở khóa PRO và lịch sử điểm thi trực tiếp theo tài khoản cá nhân, giúp bạn luyện tập xuyên suốt trên cả máy tính lẫn điện thoại mà không lo mất dữ liệu.
               </p>
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5">
                 <button
                   id="btn-vact-open-login"
                   type="button"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
                 >
                   <span>Đăng nhập / Tạo tài khoản</span>
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1725,14 +1768,14 @@
                 <button
                   id="btn-zalo-guide-guest"
                   type="button"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
                 >
                   <span>Tìm hiểu quyền lợi &amp; mã PRO</span>
                 </button>
               </div>
             </div>
 
-            <div class="md:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div class="md:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2 text-xs text-slate-700">
               <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">Quyền lợi tài khoản V-ACT PRO</div>
               <div class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold">✓</span>
@@ -1744,10 +1787,6 @@
               </div>
               <div class="flex items-start gap-2">
                 <span class="text-emerald-600 font-bold">✓</span>
-                <span><strong>Tùy chỉnh ảnh đại diện (Avatar) độc quyền</strong> (bộ hình minh họa, 7 màu nền &amp; tải ảnh từ thiết bị).</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
                 <span>Kích hoạt 1 lần duy nhất — gắn vĩnh viễn theo tài khoản, lưu lịch sử &amp; biểu đồ điểm.</span>
               </div>
             </div>
@@ -1755,37 +1794,37 @@
         </div>
 
         <!-- ACCESS CODE LOCK GATE (Hiển thị khi đã đăng nhập nhưng is_pro === false) -->
-        <div id="vact-lock-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-7 space-y-3.5">
+        <div id="vact-lock-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-3">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">Chưa kích hoạt PRO</span>
                 <span class="text-xs text-slate-500">Tài khoản: <strong id="lock-card-user-email" class="text-slate-800 font-semibold"></strong></span>
               </div>
 
               <div>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">
                   Kích hoạt quyền truy cập Phòng Luyện Đề V-ACT PRO
                 </h2>
-                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
                   Mỗi mã PRO chỉ sử dụng 1 lần và gắn vĩnh viễn vào tài khoản đang đăng nhập của bạn.
                 </p>
               </div>
 
               <!-- Code Input Row -->
-              <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex flex-col sm:flex-row gap-2">
                 <input
                   id="input-access-code"
                   type="text"
                   maxlength="40"
                   autocomplete="off"
                   placeholder="NHẬP MÃ PRO (VD: VACT27-XXXX-XXXX)"
-                  class="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder:text-slate-400 text-sm sm:text-base font-semibold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
+                  class="flex-1 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder:text-slate-400 text-sm font-semibold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 focus:bg-white transition"
                 />
                 <button
                   id="btn-unlock-vact"
                   type="button"
-                  class="px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+                  class="px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
                 >
                   Mở Khóa Ngay
                 </button>
@@ -1795,17 +1834,17 @@
               <p id="unlock-feedback" class="hidden text-xs sm:text-sm font-semibold"></p>
             </div>
 
-            <div class="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
+            <div class="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-800">Chưa có mã kích hoạt PRO?</div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Trọn gói <strong class="text-slate-900">49.000đ</strong> vĩnh viễn: mở khóa toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Tạo đề &amp; Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar độc quyền, sổ tay công thức PDF…
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Trọn gói <strong class="text-slate-900">49.000đ</strong> vĩnh viễn: mở khóa toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Tạo đề &amp; Test nhanh ngẫu nhiên, lời giải chi tiết 100% và Sổ lỗi tương tác.
                 </p>
               </div>
               <button
                 id="btn-zalo-guide"
                 type="button"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-brand-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-brand-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
               >
                 <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -1816,94 +1855,56 @@
           </div>
         </div>
 
-        <!-- UNLOCKED STATUS BAR (Hiển thị khi profile.is_pro === true) -->
-        <div id="vact-unlocked-banner" class="hidden rounded-xl bg-emerald-50/80 border border-emerald-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <div class="text-xs sm:text-sm text-emerald-950">
-              <span class="font-semibold">Quyền truy cập V-ACT PRO vĩnh viễn</span>
-              <span class="mx-1.5 text-emerald-400">•</span>
-              <span id="pro-account-email" class="text-emerald-800"></span>
-            </div>
-          </div>
-          <span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-wide">PRO ĐÃ KÍCH HOẠT</span>
-        </div>
-
         <!-- PHÒNG ĐỀ CONTENT WRAPPER (Hiển thị đầy đủ cả Full Đề 120 câu & Luyện Từng Phần 30 câu) -->
-        <div id="vact-pro-content" class="space-y-6">
-          <!-- SUB-TAB SWITCHER: FULL ĐỀ (120 CÂU) VS LUYỆN TỪNG PHẦN (30 CÂU) -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5" role="tablist" aria-label="Chế độ luyện đề">
-            <button
-              id="vact-subtab-full"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+        <div id="vact-pro-content" class="space-y-4">
+          <!-- TẦNG 2: THANH CHUYỂN CHẾ ĐỘ GỌN + THỐNG KÊ KHO ĐỀ -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div
+              class="bg-white rounded-xl border border-slate-200 shadow-2xs p-1 inline-flex w-full sm:w-auto gap-1"
+              role="tablist"
+              aria-label="Chế độ luyện đề"
             >
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span>Full Đề (120 câu • 150 phút)</span>
-            </button>
-            <button
-              id="vact-subtab-section"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              class="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition cursor-pointer"
-            >
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-              </svg>
-              <span>Luyện Từng Phần (30 câu)</span>
-            </button>
+              <button
+                id="vact-subtab-full"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-brand-900 text-white font-semibold text-xs sm:text-[13px] shadow-xs transition cursor-pointer whitespace-nowrap"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Full Đề (120 câu)</span>
+              </button>
+              <button
+                id="vact-subtab-section"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-[13px] transition cursor-pointer whitespace-nowrap"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span>Luyện Từng Phần (30 câu)</span>
+              </button>
+            </div>
+
+            <div id="vact-tier2-stats" class="hidden sm:block text-xs sm:text-[13px] font-medium text-slate-500 tabular-nums">
+              11 Đề Full • 44 Đề phần • 1.320 câu gốc
+            </div>
           </div>
 
           <!-- PANEL 1: FULL ĐỀ 120 CÂU -->
-          <div id="vact-panel-full" class="space-y-6">
-            <!-- FEATURED RANDOM EXAM GENERATOR CARD -->
-            <div id="vact-random-card" class="bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div class="space-y-2 max-w-2xl">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-blue-200 text-[11px] font-semibold uppercase tracking-wider">
-                    <span>Thuật toán phân bổ cân bằng 68 khe kiến thức</span>
-                  </div>
-                  <h2 class="text-lg sm:text-xl font-bold text-white">
-                    Tạo đề ngẫu nhiên từ Kho đề chuẩn hóa
-                  </h2>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Mỗi lượt bấm tự động rút ngẫu nhiên đúng ma trận <strong class="text-white font-semibold tabular-nums">120 câu / 150 phút</strong> (60 Ngôn ngữ • 30 Toán • 30 Tư duy khoa học), bảo toàn nguyên vẹn ngữ liệu bài đọc và bảng số liệu.
-                  </p>
-                  <div id="bank-stats-text" class="text-xs font-medium text-emerald-300 pt-0.5 tabular-nums">
-                    <!-- Rendered by JS -->
-                  </div>
-                </div>
-
-                <button
-                  id="btn-start-random-vact"
-                  type="button"
-                  class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
-                >
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                  </svg>
-                  <span id="btn-random-vact-label">Tạo đề ngẫu nhiên từ Kho đề</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 14 NGÀY (CHỈ HIỆN CHO KHÁCH & FREE) -->
+          <div id="vact-panel-full" class="space-y-4">
+            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 14 NGÀY (CHỈ HIỆN CHO KHÁCH & FREE, THU GỌN) -->
             <div
               id="vact-rotating-free-banner"
-              class="rotating-free-banner hidden rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/80 to-blue-50/80 border border-emerald-200/90 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+              class="rotating-free-banner hidden rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/80 to-blue-50/80 border border-emerald-200/90 px-4 py-3 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3"
             >
-              <div class="space-y-1.5 min-w-0">
+              <div class="space-y-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-200 animate-pulse"></span>
                     <span>Miễn phí chu kỳ 14 ngày</span>
                   </span>
@@ -1914,17 +1915,17 @@
                     Còn -- ngày • --:--:--
                   </span>
                 </div>
-                <h2 id="vact-rotating-free-title" class="rotating-free-title text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                <h2 id="vact-rotating-free-title" class="rotating-free-title text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   Đề chuẩn V-ACT 2027
                 </h2>
-                <p class="rotating-free-desc text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                <p class="rotating-free-desc text-xs text-slate-700 leading-relaxed">
                   Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 14 ngày.
                 </p>
               </div>
               <button
                 id="btn-start-rotating-free-exam"
                 type="button"
-                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0 whitespace-nowrap"
+                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <span id="btn-start-rotating-free-label">Làm ngay Đề này →</span>
               </button>
@@ -8727,6 +8728,7 @@
       el.vactProContent.classList.remove("hidden");
 
       // 1. Cập nhật huy hiệu trên thanh điều hướng & Banner trạng thái tài khoản
+      const headerUpgradeBtn = document.getElementById("btn-vact-header-upgrade");
       if (!isLoggedIn) {
         el.navVactBadge.textContent = "FREE 01";
         el.navVactBadge.className =
@@ -8739,6 +8741,7 @@
         el.vactGuestCard.classList.remove("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
+        if (headerUpgradeBtn) headerUpgradeBtn.classList.remove("hidden");
       } else if (isPro) {
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
@@ -8752,6 +8755,10 @@
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.remove("hidden");
         el.proAccountEmail.textContent = state.profile.email || "";
+        el.vactUnlockedBanner.title = state.profile.email
+          ? `Tài khoản PRO: ${state.profile.email}`
+          : "Quyền truy cập V-ACT PRO vĩnh viễn";
+        if (headerUpgradeBtn) headerUpgradeBtn.classList.add("hidden");
       } else {
         el.navVactBadge.textContent = "PRO";
         el.navVactBadge.className =
@@ -8765,29 +8772,41 @@
         el.vactLockCard.classList.remove("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
         el.lockCardUserEmail.textContent = state.profile.email || "";
+        if (headerUpgradeBtn) headerUpgradeBtn.classList.remove("hidden");
       }
 
-      // 2. Thống kê kho câu hỏi hiện có (Multi-Pack)
+      // 2. Thống kê kho câu hỏi hiện có (Multi-Pack, tự động cập nhật theo số bộ đề thực tế)
       const stats = bank.getBankStats();
-      const packInfo = stats.packs > 0 ? ` — ${stats.packs} bộ gốc` : "";
-      el.bankStatsText.textContent = `Kho đề hiện có: ${stats.total} câu chuẩn hóa${packInfo} (${stats.language} Ngôn ngữ • ${stats.math} Toán học • ${stats.science} Tư duy khoa học)`;
+      const packCount = stats.packs || 11;
+      const totalStr = Number(stats.total || 0).toLocaleString("vi-VN");
+      el.bankStatsText.textContent = `68 KHE KIẾN THỨC • ${totalStr} CÂU`;
+      const randomDescEl = document.getElementById("vact-random-desc");
+      if (randomDescEl) {
+        randomDescEl.textContent = `Rút ngẫu nhiên chuẩn ma trận từ ${packCount} bộ gốc, giữ nguyên ngữ liệu & bảng biểu.`;
+      }
+      const tier2StatsEl = document.getElementById("vact-tier2-stats");
+      if (tier2StatsEl) {
+        tier2StatsEl.textContent = `${packCount} Đề Full • ${packCount * 4} Đề phần • ${totalStr} câu gốc`;
+      }
 
-      // 3. Khối & Nút Tạo đề ngẫu nhiên từ Kho đề (chỉ mở cho PRO)
+      // 3. Khối & Nút Tạo đề ngẫu nhiên từ Kho đề (chỉ mở cho PRO, nằm gọn bên phải Tầng 1)
       const randomCard = document.getElementById("vact-random-card");
       if (isPro) {
         if (randomCard) {
-          randomCard.className = "bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7 transition";
+          randomCard.className =
+            "lg:col-span-5 bg-brand-950 text-white rounded-2xl border border-slate-800 shadow-xs p-3.5 sm:p-5 flex flex-col justify-between gap-3 transition";
         }
-        el.btnRandomVactLabel.textContent = "Tạo đề ngẫu nhiên từ Kho đề";
+        el.btnRandomVactLabel.textContent = "Tạo đề ngẫu nhiên";
         el.btnStartRandomVact.className =
-          "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0";
+          "w-full sm:w-auto self-start inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0";
       } else {
         if (randomCard) {
-          randomCard.className = "bg-brand-950/90 text-white rounded-2xl border border-slate-800 shadow-sm p-5 sm:p-7 opacity-90 hover:opacity-100 transition";
+          randomCard.className =
+            "lg:col-span-5 bg-brand-950/95 text-white rounded-2xl border border-slate-800 shadow-xs p-3.5 sm:p-5 flex flex-col justify-between gap-3 opacity-95 hover:opacity-100 transition";
         }
         el.btnRandomVactLabel.textContent = "🔒 PRO • Mở khóa Tạo đề ngẫu nhiên";
         el.btnStartRandomVact.className =
-          "w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-sm transition cursor-pointer shrink-0";
+          "w-full sm:w-auto self-start inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold text-xs sm:text-sm transition cursor-pointer shrink-0";
       }
 
       // Helper dựng danh sách đề thật + ô chờ "Sắp ra mắt" cuốn chiếu & phân trang 10 đề/trang
@@ -9081,9 +9100,9 @@
       // 5. Đồng bộ 2 mục con: Full Đề (120 câu) vs Luyện Từng Phần (30 câu)
       const isSectionTab = state.vactSubTab === "section";
       const subActiveCls =
-        "flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
+        "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-brand-900 text-white font-semibold text-xs sm:text-[13px] shadow-xs transition cursor-pointer whitespace-nowrap";
       const subIdleCls =
-        "flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition cursor-pointer";
+        "flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg bg-transparent hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-[13px] transition cursor-pointer whitespace-nowrap";
 
       if (el.vactSubtabFull && el.vactSubtabSection) {
         el.vactSubtabFull.className = !isSectionTab ? subActiveCls : subIdleCls;
