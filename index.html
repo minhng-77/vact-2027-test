@@ -515,6 +515,7 @@
 
           <!-- Center (Order 3 on mobile full-width row, Order 2 on desktop inline): Segmented 5-Tab Pill Control -->
           <div
+            id="nav-tabs-bar"
             class="order-3 lg:order-2 w-full lg:w-auto min-w-0 max-w-full flex items-center justify-start overflow-x-auto no-scrollbar snap-x snap-mandatory p-1 rounded-full bg-slate-100 border border-slate-200/80 gap-0.5"
             role="tablist"
             aria-label="Chức năng VACTLab"
@@ -527,7 +528,7 @@
               class="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 xl:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 snap-center"
             >
               <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l-1-8z" />
               </svg>
               <span>Test nhanh</span>
             </button>
@@ -590,8 +591,56 @@
             </button>
           </div>
 
-          <!-- Right (Order 2 on mobile, Order 3 on desktop): Account Controls -->
+          <!-- Right (Order 2 on mobile, Order 3 on desktop): Contextual Header Controls -->
           <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
+            <!-- Nút đổi Sáng/Tối gọn (hiện ở Trang chủ #/ và Trang Đăng nhập #/dang-nhap) -->
+            <button
+              id="btn-header-theme-toggle"
+              type="button"
+              title="Chuyển giao diện Sáng / Tối"
+              aria-label="Chuyển giao diện Sáng / Tối"
+              class="hidden inline-flex items-center justify-center w-9 h-9 min-h-[36px] rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-brand-900 transition cursor-pointer shrink-0"
+            >
+              <svg id="header-theme-icon-moon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+              <svg id="header-theme-icon-sun" class="hidden w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </button>
+
+            <!-- Nút phụ trên Trang chủ cho Khách: Test nhanh 25p -->
+            <button
+              id="btn-home-nav-quick"
+              type="button"
+              class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 min-h-[36px] rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-semibold text-xs sm:text-[13px] transition cursor-pointer whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l-1-8z" />
+              </svg>
+              <span>Test nhanh 25p</span>
+            </button>
+
+            <!-- Nút chính trên Trang chủ cho Tài khoản đã đăng nhập: Vào học ngay -->
+            <button
+              id="btn-home-nav-enter"
+              type="button"
+              class="hidden inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 min-h-[36px] rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-[13px] shadow-sm transition cursor-pointer whitespace-nowrap"
+            >
+              <span>Vào học ngay</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <!-- Nút quay lại Trang chủ khi đang ở Trang Đăng nhập #/dang-nhap -->
+            <button
+              id="btn-auth-nav-home"
+              type="button"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-[13px] transition cursor-pointer whitespace-nowrap"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Về trang chủ</span>
+            </button>
+
             <!-- Logged Out -->
             <div id="auth-logged-out" class="flex items-center">
               <button
@@ -3110,7 +3159,7 @@
     <!-- =========================================================
          CHÂN TRANG 3 CỘT VACTLAB (TỰ ĐỘNG ẨN KHI BẬT FOCUS MODE)
          ========================================================= -->
-    <footer id="main-footer" class="bg-white border-t border-slate-200 mt-auto">
+    <footer id="main-footer" class="order-last bg-white border-t border-slate-200 mt-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-6 py-8 sm:py-10">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200/80">
           <!-- Cột 1: Giới thiệu VACTLab -->
@@ -3139,34 +3188,34 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Điều hướng nhanh</h3>
             <ul class="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <button type="button" data-footer-tab="home" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/" data-footer-tab="home" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Trang chủ
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" data-footer-tab="quick" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/test-nhanh" data-footer-tab="quick" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Test nhanh
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" data-footer-tab="vact" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/phong-de" data-footer-tab="vact" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Phòng luyện đề 120 câu
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" data-footer-tab="mistakes" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/so-loi" data-footer-tab="mistakes" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Sổ lỗi &amp; Ôn câu sai
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" data-footer-tab="arena" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/dau-truong" data-footer-tab="arena" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Đấu trường
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" data-footer-tab="lookup" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
+                <a href="#/quy-doi" data-footer-tab="lookup" class="text-slate-600 hover:text-brand-900 font-medium transition cursor-pointer">
                   Quy đổi &amp; 112 Trường
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -3484,23 +3533,23 @@
          ========================================================= -->
     <div
       id="auth-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+      class="hidden flex-1 w-full px-3.5 py-8 sm:px-5 sm:py-12 flex items-center justify-center"
+      role="region"
       aria-labelledby="auth-modal-title"
     >
-      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-5 sm:p-6 max-h-[92vh] overflow-y-auto thin-scroll">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-7">
         <div class="flex items-start justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
           <div>
-            <h3 id="auth-modal-title" class="text-lg font-bold text-slate-900">
+            <h3 id="auth-modal-title" class="text-lg sm:text-xl font-bold text-slate-900">
               Tài khoản VACTLab
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">Đồng bộ quyền PRO &amp; lịch sử điểm thi trên mọi thiết bị</p>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">Đồng bộ quyền PRO &amp; lịch sử điểm thi trên mọi thiết bị</p>
           </div>
           <button
             id="btn-close-auth-x"
             type="button"
-            aria-label="Đóng cửa sổ đăng nhập"
+            title="Quay lại"
+            aria-label="Quay lại"
             class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
           >
             ✕
@@ -3786,12 +3835,23 @@
          ========================================================= -->
     <div
       id="profile-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/50 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+      class="hidden flex-1 w-full px-3.5 py-6 sm:px-5 sm:py-8"
+      role="region"
       aria-labelledby="profile-modal-title"
     >
-      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            id="btn-profile-page-back"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Quay lại</span>
+          </button>
+          <span class="text-xs font-semibold text-slate-500">Hồ sơ &amp; Lịch sử học tập</span>
+        </div>
+      <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
         <!-- Academic Identity Header Banner -->
         <div class="bg-brand-950 text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 shrink-0">
           <div class="flex items-start justify-between gap-3">
@@ -4205,6 +4265,7 @@
 
         </div>
       </div>
+      </div>
     </div>
 
     <!-- =========================================================
@@ -4346,12 +4407,23 @@
          ========================================================= -->
     <div
       id="settings-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/55 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+      class="hidden flex-1 w-full px-3.5 py-6 sm:px-5 sm:py-8"
+      role="region"
       aria-labelledby="settings-modal-title"
     >
-      <div class="w-full max-w-lg max-h-[92dvh] bg-white rounded-2xl shadow-xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            id="btn-settings-page-back"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Quay lại</span>
+          </button>
+          <span class="text-xs font-semibold text-slate-500">Cài đặt hệ thống &amp; Tài khoản</span>
+        </div>
+      <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
         <!-- Modal Header -->
         <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-slate-100 shrink-0">
           <div class="flex items-center gap-2.5">
@@ -4647,6 +4719,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -5228,6 +5301,15 @@
     // =========================================================
     const el = {
       mainNavbar: document.getElementById("main-navbar"),
+      navTabsBar: document.getElementById("nav-tabs-bar"),
+      btnHeaderThemeToggle: document.getElementById("btn-header-theme-toggle"),
+      headerThemeIconMoon: document.getElementById("header-theme-icon-moon"),
+      headerThemeIconSun: document.getElementById("header-theme-icon-sun"),
+      btnHomeNavQuick: document.getElementById("btn-home-nav-quick"),
+      btnHomeNavEnter: document.getElementById("btn-home-nav-enter"),
+      btnAuthNavHome: document.getElementById("btn-auth-nav-home"),
+      btnProfilePageBack: document.getElementById("btn-profile-page-back"),
+      btnSettingsPageBack: document.getElementById("btn-settings-page-back"),
       trustInfoStrip: document.getElementById("trust-info-strip"),
       mainFooter: document.getElementById("main-footer"),
       btnFooterZalo: document.getElementById("btn-footer-zalo"),
@@ -5700,8 +5782,57 @@
       }, durationMs);
     }
 
-    /** Chuyển màn hình hiển thị (tự động ẩn Header & Dải thông tin khi vào Focus Mode) */
+    /** Cập nhật icon Sáng/Tối trên nút toggle gọn ở Header (Trang chủ & Trang Đăng nhập) */
+    function syncHeaderThemeIcon() {
+      const isDark = document.documentElement.classList.contains("dark");
+      if (el.headerThemeIconMoon) el.headerThemeIconMoon.classList.toggle("hidden", isDark);
+      if (el.headerThemeIconSun) el.headerThemeIconSun.classList.toggle("hidden", !isDark);
+    }
+
+    /** Đồng bộ thanh Header theo từng nhánh màn hình: Trang chủ tối giản, Trang Đăng nhập, 5 Tab + Hồ sơ/Cài đặt, Phòng thi */
+    function syncHeaderMode(screenName) {
+      const activeScreen = screenName || state.currentScreen || "home";
+      const isLoggedIn = Boolean(state.user);
+      syncHeaderThemeIcon();
+
+      if (activeScreen === "home") {
+        if (el.navTabsBar) el.navTabsBar.classList.add("hidden");
+        if (el.btnHeaderThemeToggle) el.btnHeaderThemeToggle.classList.remove("hidden");
+        if (el.btnAuthNavHome) el.btnAuthNavHome.classList.add("hidden");
+        if (el.btnOpenSettings) el.btnOpenSettings.classList.add("hidden");
+        if (el.btnHomeNavQuick) el.btnHomeNavQuick.classList.toggle("hidden", isLoggedIn);
+        if (el.btnHomeNavEnter) el.btnHomeNavEnter.classList.toggle("hidden", !isLoggedIn);
+        if (el.authLoggedOut) el.authLoggedOut.classList.toggle("hidden", isLoggedIn);
+        if (el.authLoggedIn) el.authLoggedIn.classList.toggle("hidden", !isLoggedIn);
+        return;
+      }
+
+      if (activeScreen === "auth") {
+        if (el.navTabsBar) el.navTabsBar.classList.add("hidden");
+        if (el.btnHeaderThemeToggle) el.btnHeaderThemeToggle.classList.remove("hidden");
+        if (el.btnAuthNavHome) el.btnAuthNavHome.classList.remove("hidden");
+        if (el.btnHomeNavQuick) el.btnHomeNavQuick.classList.add("hidden");
+        if (el.btnHomeNavEnter) el.btnHomeNavEnter.classList.add("hidden");
+        if (el.btnOpenSettings) el.btnOpenSettings.classList.add("hidden");
+        if (el.authLoggedOut) el.authLoggedOut.classList.add("hidden");
+        if (el.authLoggedIn) el.authLoggedIn.classList.add("hidden");
+        return;
+      }
+
+      // 5 Tab chính, Hồ sơ (#/ho-so), Cài đặt (#/cai-dat) và Màn hình kết quả
+      if (el.navTabsBar) el.navTabsBar.classList.remove("hidden");
+      if (el.btnHeaderThemeToggle) el.btnHeaderThemeToggle.classList.add("hidden");
+      if (el.btnAuthNavHome) el.btnAuthNavHome.classList.add("hidden");
+      if (el.btnHomeNavQuick) el.btnHomeNavQuick.classList.add("hidden");
+      if (el.btnHomeNavEnter) el.btnHomeNavEnter.classList.add("hidden");
+      if (el.btnOpenSettings) el.btnOpenSettings.classList.remove("hidden");
+      if (el.authLoggedOut) el.authLoggedOut.classList.toggle("hidden", isLoggedIn);
+      if (el.authLoggedIn) el.authLoggedIn.classList.toggle("hidden", !isLoggedIn);
+    }
+
+    /** Chuyển màn hình hiển thị (tự động ẩn Header & Dải thông tin khi vào Phòng thi) */
     function showScreen(screenName) {
+      state.currentScreen = screenName;
       if (el.screenHome) el.screenHome.classList.add("hidden");
       el.screenStart.classList.add("hidden");
       el.screenVact.classList.add("hidden");
@@ -5710,12 +5841,15 @@
       el.screenLookup.classList.add("hidden");
       el.screenQuiz.classList.add("hidden");
       el.screenResult.classList.add("hidden");
+      if (el.authModal) el.authModal.classList.add("hidden");
+      if (el.profileModal) el.profileModal.classList.add("hidden");
+      if (el.settingsModal) el.settingsModal.classList.add("hidden");
 
       if (screenName === "quiz") {
         el.mainNavbar.classList.add("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.add("hidden");
-      } else if (screenName === "result") {
+      } else if (screenName === "result" || screenName === "auth") {
         el.mainNavbar.classList.remove("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.remove("hidden");
@@ -5733,23 +5867,92 @@
       if (screenName === "lookup") el.screenLookup.classList.remove("hidden");
       if (screenName === "quiz") el.screenQuiz.classList.remove("hidden");
       if (screenName === "result") el.screenResult.classList.remove("hidden");
+      if (screenName === "auth" && el.authModal) el.authModal.classList.remove("hidden");
+      if (screenName === "profile" && el.profileModal) el.profileModal.classList.remove("hidden");
+      if (screenName === "settings" && el.settingsModal) el.settingsModal.classList.remove("hidden");
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      syncHeaderMode(screenName);
+      window.scrollTo(0, 0);
     }
 
-    /** Chuyển giữa Trang chủ và 5 Tab chính trên thanh Segmented Pill Control */
-    function switchTab(tabName, options = {}) {
-      stopTimer();
-      if (!options.preserveActiveSession) {
-        clearActiveSessionSnapshot();
-      }
-      state.activeTab = tabName;
-      if (!options.skipPersist) {
-        try {
-          sessionStorage.setItem("vactlab_active_tab", tabName);
-        } catch (_) {}
-      }
+    // =========================================================
+    // BỘ ĐỊNH TUYẾN HASH ROUTER (#/...) & BẢO VỆ SUPABASE AUTH
+    // =========================================================
 
+    /** Quy tắc an toàn bắt buộc: tuyệt đối không ghi đè hash token xác thực của Supabase */
+    function isSupabaseAuthHash(hashStr) {
+      const raw = String(hashStr || "");
+      if (!raw) return false;
+      const lower = raw.toLowerCase();
+      return (
+        lower.includes("access_token=") ||
+        lower.includes("refresh_token=") ||
+        lower.includes("type=recovery") ||
+        lower.includes("type=signup") ||
+        lower.includes("error=")
+      );
+    }
+
+    function normalizeHashRoute(route) {
+      let r = String(route || "").trim();
+      if (!r || r === "#" || r === "/") return "#/";
+      if (r.startsWith("#/")) {
+        r = r.replace(/\/+$/, "");
+        return r === "#" ? "#/" : r;
+      }
+      if (r.startsWith("/")) {
+        r = "#" + r.replace(/\/+$/, "");
+        return r === "#" ? "#/" : r;
+      }
+      return "#/" + r.replace(/^#+/, "").replace(/^\/+/, "").replace(/\/+$/, "");
+    }
+
+    function getRouteForTab(tabName) {
+      if (tabName === "home") return "#/";
+      if (tabName === "quick") return "#/test-nhanh";
+      if (tabName === "vact") {
+        const page = state.vactSubTab === "section" ? state.currentSectionPage : state.currentFullPage;
+        return page > 1 ? `#/phong-de/trang-${page}` : "#/phong-de";
+      }
+      if (tabName === "arena") return "#/dau-truong";
+      if (tabName === "mistakes") return "#/so-loi";
+      if (tabName === "lookup") return "#/quy-doi";
+      if (tabName === "auth") return "#/dang-nhap";
+      if (tabName === "profile") return "#/ho-so";
+      if (tabName === "settings") return "#/cai-dat";
+      return "#/";
+    }
+
+    function buildQuizRouteSlug(mode, title) {
+      if (mode === "quick") return "test-nhanh";
+      if (mode === "mistakes") return "so-loi";
+      if (mode === "arena") return "dau-truong";
+      const m = String(title || "").match(/Đề\s*(?:số\s*)?(\d{1,2})/i);
+      if (m) return `de-${String(m[1]).padStart(2, "0")}`;
+      if (/ngẫu nhiên/i.test(String(title || ""))) return "ngau-nhien";
+      return "phong-de";
+    }
+
+    function updateDocumentTitleForRoute(routeKey) {
+      const titles = {
+        home: "VACTLab — Luyện thi ĐGNL V-ACT",
+        auth: "VACTLab — Đăng nhập",
+        quick: "VACTLab — Test nhanh 25 phút",
+        vact: "VACTLab — Phòng Đề",
+        arena: "VACTLab — Đấu trường IRT",
+        mistakes: "VACTLab — Sổ lỗi cá nhân hóa",
+        lookup: "VACTLab — Quy đổi điểm & 112 Trường",
+        profile: "VACTLab — Hồ sơ",
+        settings: "VACTLab — Cài đặt",
+        quiz: "VACTLab — Phòng thi",
+        result: "VACTLab — Kết quả bài thi"
+      };
+      if (titles[routeKey]) {
+        document.title = titles[routeKey];
+      }
+    }
+
+    function setNavTabHighlight(tabName) {
       const activeTabClass =
         "inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 xl:px-3 py-1.5 min-h-[36px] rounded-full text-[11px] sm:text-xs font-semibold bg-white text-brand-900 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0 snap-center";
       const idleTabClass =
@@ -5774,6 +5977,214 @@
           } catch (_) {}
         }
       });
+    }
+
+    let _isApplyingHashRoute = false;
+
+    /** Hàm điều hướng trung tâm Hash Router */
+    function navigateTo(route, options = {}) {
+      const targetHash = normalizeHashRoute(route);
+      if (isSupabaseAuthHash(window.location.hash)) {
+        applyHashRoute(targetHash, options);
+        return;
+      }
+
+      if (options.replace) {
+        try {
+          window.history.replaceState(null, "", targetHash);
+        } catch (_) {}
+        applyHashRoute(targetHash, options);
+        return;
+      }
+
+      if (window.location.hash === targetHash) {
+        applyHashRoute(targetHash, options);
+      } else {
+        window.location.hash = targetHash;
+      }
+    }
+
+    /** Giải mã & hiển thị đúng màn hình tương ứng với đường dẫn #/... */
+    function applyHashRoute(rawHash, options = {}) {
+      if (_isApplyingHashRoute) return;
+      if (isSupabaseAuthHash(rawHash)) return;
+
+      const normalized = normalizeHashRoute(rawHash);
+      const path = normalized.slice(1); // "/..."
+
+      // Bảo vệ khi đang làm bài dở mà người dùng bấm Back/Forward rời khỏi #/thi/...
+      const isCurrentlyInActiveQuiz =
+        state.currentScreen === "quiz" &&
+        !state.isSubmitted &&
+        el.screenQuiz &&
+        !el.screenQuiz.classList.contains("hidden");
+
+      if (isCurrentlyInActiveQuiz && !path.startsWith("/thi/") && !options.forceLeaveQuiz) {
+        const confirmed = window.confirm(
+          "Bạn đang làm bài dở. Bạn có chắc chắn muốn thoát khỏi phòng thi không? Tiến độ hiện tại sẽ bị hủy."
+        );
+        if (!confirmed) {
+          const stayHash = `#/thi/${state.activeQuizSlug || buildQuizRouteSlug(state.activeMode, state.activeExamTitle)}`;
+          try {
+            window.history.pushState(null, "", stayHash);
+          } catch (_) {}
+          return;
+        }
+        // Dọn sạch đồng hồ, Floating Toolbar/Note Popover và examAnnotations khi xác nhận thoát
+        stopTimer();
+        if (typeof hideAnnotToolbar === "function") hideAnnotToolbar();
+        if (typeof hideNotePopover === "function") hideNotePopover();
+        if (typeof resetExamAnnotations === "function") resetExamAnnotations();
+        clearActiveSessionSnapshot();
+      }
+
+      _isApplyingHashRoute = true;
+      try {
+        if (path !== "/dang-nhap") {
+          state.lastNonAuthRoute = normalized;
+        }
+        if (path !== "/ho-so" && path !== "/cai-dat" && path !== "/dang-nhap") {
+          state.lastAppRoute = normalized;
+        }
+
+        if (path === "/" || path === "") {
+          switchTab("home", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("home");
+          return;
+        }
+
+        if (path === "/dang-nhap") {
+          stopTimer();
+          setNavTabHighlight("");
+          if (!state.authModalTab) setAuthModalTab("login");
+          showScreen("auth");
+          updateDocumentTitleForRoute("auth");
+          return;
+        }
+
+        if (path === "/test-nhanh") {
+          switchTab("quick", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("quick");
+          return;
+        }
+
+        const phongDePageMatch = path.match(/^\/phong-de(?:\/trang-(\d+))?$/);
+        if (phongDePageMatch) {
+          const reqPage = phongDePageMatch[1] ? Math.max(1, parseInt(phongDePageMatch[1], 10) || 1) : 1;
+          if (state.vactSubTab === "section") {
+            state.currentSectionPage = reqPage;
+          } else {
+            state.currentFullPage = reqPage;
+          }
+          switchTab("vact", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("vact");
+          return;
+        }
+
+        if (path === "/dau-truong") {
+          switchTab("arena", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("arena");
+          return;
+        }
+
+        if (path === "/so-loi") {
+          switchTab("mistakes", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("mistakes");
+          return;
+        }
+
+        if (path === "/quy-doi") {
+          switchTab("lookup", { fromRouter: true, skipPersist: options.skipPersist });
+          updateDocumentTitleForRoute("lookup");
+          return;
+        }
+
+        if (path === "/ho-so") {
+          stopTimer();
+          if (!state.user && !options.isInitial) {
+            state.authReturnRoute = "#/ho-so";
+            navigateTo("#/dang-nhap", { replace: true });
+            return;
+          }
+          setNavTabHighlight("");
+          showScreen("profile");
+          updateDocumentTitleForRoute("profile");
+          if (typeof hydrateProfilePageView === "function") hydrateProfilePageView();
+          return;
+        }
+
+        if (path === "/cai-dat") {
+          stopTimer();
+          setNavTabHighlight("");
+          showScreen("settings");
+          updateDocumentTitleForRoute("settings");
+          if (typeof hydrateSettingsPageView === "function") hydrateSettingsPageView();
+          return;
+        }
+
+        if (path.startsWith("/thi/")) {
+          const slug = path.slice("/thi/".length);
+          const hasLiveQuiz =
+            Array.isArray(state.activeQuestions) &&
+            state.activeQuestions.length > 0 &&
+            (state.currentScreen === "quiz" || state.currentScreen === "result" || state.isSubmitted || state.timerInterval);
+
+          if (hasLiveQuiz && !state.isSubmitted) {
+            showScreen("quiz");
+            updateDocumentTitleForRoute("quiz");
+            return;
+          }
+          if (hasLiveQuiz && state.isSubmitted) {
+            showScreen("result");
+            updateDocumentTitleForRoute("result");
+            return;
+          }
+          // Gõ thẳng link #/thi/... hoặc F5 khi chưa có phiên thi hoạt động -> điều hướng an toàn
+          const fallbackRoute =
+            slug === "test-nhanh"
+              ? "#/test-nhanh"
+              : slug === "so-loi"
+              ? "#/so-loi"
+              : slug === "dau-truong"
+              ? "#/dau-truong"
+              : "#/phong-de";
+          _isApplyingHashRoute = false;
+          navigateTo(fallbackRoute, { replace: true });
+          return;
+        }
+
+        // Đường dẫn lạ -> tự động điều hướng về #/ (chưa đăng nhập) hoặc #/test-nhanh (đã đăng nhập)
+        const unknownFallback = state.user ? "#/test-nhanh" : "#/";
+        _isApplyingHashRoute = false;
+        navigateTo(unknownFallback, { replace: true });
+      } finally {
+        _isApplyingHashRoute = false;
+      }
+    }
+
+    /** Chuyển giữa Trang chủ và 5 Tab chính trên thanh Segmented Pill Control */
+    function switchTab(tabName, options = {}) {
+      if (!options.fromRouter) {
+        navigateTo(getRouteForTab(tabName), {
+          replace: Boolean(options.replace),
+          skipPersist: options.skipPersist,
+          forceLeaveQuiz: options.forceLeaveQuiz
+        });
+        return;
+      }
+
+      stopTimer();
+      if (!options.preserveActiveSession) {
+        clearActiveSessionSnapshot();
+      }
+      state.activeTab = tabName;
+      if (!options.skipPersist) {
+        try {
+          sessionStorage.setItem("vactlab_active_tab", tabName);
+        } catch (_) {}
+      }
+
+      setNavTabHighlight(tabName);
 
       if (tabName === "home") {
         showScreen("home");
@@ -5942,8 +6353,16 @@
           node.setAttribute("aria-selected", String(isActive));
         });
 
+        state.activeQuizSlug = buildQuizRouteSlug(state.activeMode, state.activeExamTitle);
+        if (!isSupabaseAuthHash(window.location.hash)) {
+          try {
+            window.history.replaceState(null, "", `#/thi/${state.activeQuizSlug}`);
+          } catch (_) {}
+        }
+
         if (snap.screen === "result" || state.isSubmitted) {
           submitQuiz({ isRestore: true });
+          updateDocumentTitleForRoute("result");
           return true;
         }
 
@@ -5951,6 +6370,7 @@
         updateTimerUI();
         renderQuizView();
         showScreen("quiz");
+        updateDocumentTitleForRoute("quiz");
         startQuizTimerLoop();
         return true;
       } catch (err) {
@@ -6128,8 +6548,8 @@
         if (typeof syncHomeProCta === "function") syncHomeProCta();
         if (!state.hasInitialAuthRouted) {
           state.hasInitialAuthRouted = true;
-          if (!state.hasSavedTabOnBoot) {
-            switchTab("home", { skipPersist: true });
+          if (!state.hasDeepLinkOnBoot && !state.isPasswordRecoveryActive) {
+            navigateTo("#/", { replace: true, skipPersist: true });
           }
         }
         return;
@@ -6164,16 +6584,15 @@
       const isViewingResult = el.screenResult && !el.screenResult.classList.contains("hidden");
       const isInQuiz = el.screenQuiz && !el.screenQuiz.classList.contains("hidden");
 
-      // Điều hướng thông minh khi mới tải trang hoặc khi Khách vừa đăng nhập thành công
+      // Điều hướng thông minh khi mới tải trang (giữ nguyên Deep Link #/... nếu người dùng vào trực tiếp)
       if (!state.hasInitialAuthRouted) {
         state.hasInitialAuthRouted = true;
-        if (!state.hasSavedTabOnBoot && !isInQuiz && !isViewingResult) {
-          switchTab(state.user ? "quick" : "home", { skipPersist: true });
+        if (!state.hasDeepLinkOnBoot && !isInQuiz && !isViewingResult && !state.isPasswordRecoveryActive) {
+          navigateTo(state.user ? "#/test-nhanh" : "#/", { replace: true, skipPersist: true });
         }
-      } else if (!wasLoggedIn && state.user) {
-        if (state.activeTab === "home" && !isViewingResult && !isInQuiz) {
-          switchTab("quick");
-        }
+      } else if (state.currentScreen === "profile" && !state.user) {
+        state.authReturnRoute = "#/ho-so";
+        navigateTo("#/dang-nhap", { replace: true });
       }
 
       // Nếu khách vừa đăng nhập/đăng ký thành công: tự động mở khóa lời giải bài vừa làm & lưu lên Supabase
@@ -6392,6 +6811,7 @@
       if (typeof syncSettingsAccountVisibility === "function") {
         syncSettingsAccountVisibility();
       }
+      syncHeaderMode(state.currentScreen);
     }
 
     // --- Modal Đăng nhập / Đăng ký / Quên mật khẩu ---
@@ -6476,6 +6896,20 @@
     }
 
     function openAuthModal(defaultTab = "login", noticeMsg = "") {
+      // Lưu đường dẫn trước đó (returnTo) để quay về đúng nhánh sau khi đăng nhập thành công
+      if (state.currentScreen === "result" && state.isSubmitted) {
+        state.authReturnToResult = true;
+        state.authReturnRoute = null;
+      } else {
+        state.authReturnToResult = false;
+        const curHash = normalizeHashRoute(window.location.hash || getRouteForTab(state.activeTab));
+        if (curHash !== "#/" && curHash !== "#/dang-nhap" && !curHash.startsWith("#/thi/")) {
+          state.authReturnRoute = curHash;
+        } else if (state.currentScreen !== "auth") {
+          state.authReturnRoute = null;
+        }
+      }
+
       setAuthModalTab(defaultTab);
       if (noticeMsg) {
         el.authFeedback.textContent = noticeMsg;
@@ -6483,16 +6917,56 @@
           "mb-4 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold bg-brand-50 border border-brand-200 text-brand-900";
         el.authFeedback.classList.remove("hidden");
       }
-      el.authModal.classList.remove("hidden");
+      navigateTo("#/dang-nhap");
       setTimeout(() => {
         if (defaultTab === "register" && el.registerName) el.registerName.focus();
         else if (defaultTab === "forgot" && el.forgotEmail) el.forgotEmail.focus();
         else if (el.loginEmail) el.loginEmail.focus();
-      }, 50);
+      }, 60);
     }
 
-    function closeAuthModal() {
-      el.authModal.classList.add("hidden");
+    function closeAuthModal(options = {}) {
+      const afterAuthSuccess = Boolean(options && options.afterAuthSuccess);
+      if (afterAuthSuccess) {
+        if (state.authReturnToResult && state.isSubmitted) {
+          state.authReturnToResult = false;
+          state.authReturnRoute = null;
+          const slug = state.activeQuizSlug || buildQuizRouteSlug(state.activeMode, state.activeExamTitle);
+          try {
+            window.history.replaceState(null, "", `#/thi/${slug}`);
+          } catch (_) {}
+          showScreen("result");
+          updateDocumentTitleForRoute("result");
+          renderReviewList();
+          renderQuickResultTierBar();
+          if (typeof syncResultGuestLocks === "function") syncResultGuestLocks();
+          return;
+        }
+        const target =
+          state.authReturnRoute && state.authReturnRoute !== "#/" && state.authReturnRoute !== "#/dang-nhap"
+            ? state.authReturnRoute
+            : "#/test-nhanh";
+        state.authReturnRoute = null;
+        state.authReturnToResult = false;
+        navigateTo(target, { replace: true });
+        return;
+      }
+
+      if (state.currentScreen === "auth") {
+        if (state.authReturnToResult && state.isSubmitted) {
+          state.authReturnToResult = false;
+          showScreen("result");
+          updateDocumentTitleForRoute("result");
+          return;
+        }
+        const backTarget =
+          state.lastNonAuthRoute && state.lastNonAuthRoute !== "#/dang-nhap"
+            ? state.lastNonAuthRoute
+            : "#/";
+        navigateTo(backTarget);
+      } else if (el.authModal) {
+        el.authModal.classList.add("hidden");
+      }
     }
 
     async function handleForgotPasswordSubmit(e) {
@@ -6636,7 +7110,7 @@
 
       el.formLogin.reset();
       await syncAuthAndProfile();
-      closeAuthModal();
+      closeAuthModal({ afterAuthSuccess: true });
     }
 
     async function handleRegisterSubmit(e) {
@@ -6674,7 +7148,7 @@
       } else {
         el.formRegister.reset();
         await syncAuthAndProfile();
-        closeAuthModal();
+        closeAuthModal({ afterAuthSuccess: true });
       }
     }
 
@@ -7232,9 +7706,10 @@
         .join("");
     }
 
-    async function openProfileModal() {
+    async function hydrateProfilePageView() {
       await syncAuthAndProfile();
       if (!state.user || !state.profile) {
+        state.authReturnRoute = "#/ho-so";
         openAuthModal("login");
         return;
       }
@@ -7263,14 +7738,25 @@
       setProfileView("dashboard");
       syncProfileDashboardHeader();
       renderProfileDashboardStats();
-
-      el.profileModal.classList.remove("hidden");
       await loadProfileAttempts();
     }
 
+    async function openProfileModal() {
+      if (!state.user) {
+        state.authReturnRoute = "#/ho-so";
+        openAuthModal("login");
+        return;
+      }
+      navigateTo("#/ho-so");
+    }
+
     function closeProfileModal() {
-      el.profileModal.classList.add("hidden");
       setProfileView("dashboard");
+      if (state.currentScreen === "profile") {
+        navigateTo(state.lastAppRoute || "#/test-nhanh");
+      } else if (el.profileModal) {
+        el.profileModal.classList.add("hidden");
+      }
     }
 
     async function handleSaveProfile(e) {
@@ -8243,6 +8729,13 @@
         updateTimerUI();
         renderQuizView();
         showScreen("quiz");
+        state.activeQuizSlug = buildQuizRouteSlug(mode, finalTitle);
+        if (!isSupabaseAuthHash(window.location.hash)) {
+          try {
+            window.history.pushState(null, "", `#/thi/${state.activeQuizSlug}`);
+          } catch (_) {}
+        }
+        updateDocumentTitleForRoute("quiz");
         saveActiveSessionSnapshot("quiz");
         startQuizTimerLoop();
       } catch (err) {
@@ -9648,6 +10141,10 @@
         const nextPage = Number(btn.dataset.pageNum);
         if (!Number.isFinite(nextPage) || nextPage < 1 || nextPage === state.currentFullPage) return;
         state.currentFullPage = nextPage;
+        if (!isSupabaseAuthHash(window.location.hash)) {
+          const targetHash = nextPage > 1 ? `#/phong-de/trang-${nextPage}` : "#/phong-de";
+          try { window.history.pushState(null, "", targetHash); } catch (_) {}
+        }
         renderVactRoom();
         scrollLightlyToAnchor(el.vactFullReadyBadge || el.vactFixedExamsGrid);
       });
@@ -9705,6 +10202,10 @@
         const nextPage = Number(btn.dataset.pageNum);
         if (!Number.isFinite(nextPage) || nextPage < 1 || nextPage === state.currentSectionPage) return;
         state.currentSectionPage = nextPage;
+        if (!isSupabaseAuthHash(window.location.hash)) {
+          const targetHash = nextPage > 1 ? `#/phong-de/trang-${nextPage}` : "#/phong-de";
+          try { window.history.pushState(null, "", targetHash); } catch (_) {}
+        }
         renderVactRoom();
         scrollLightlyToAnchor(el.vactSectionGridHeading || el.vactSectionExamsGrid);
       });
@@ -10431,12 +10932,32 @@
       renderUniversityList();
     });
 
-    // Sự kiện Tài khoản (Header + Modal Đăng nhập / Đăng ký)
+    // Sự kiện Header tối giản (Trang chủ #/ & Trang Đăng nhập #/dang-nhap) + Nút quay lại trang Hồ sơ/Cài đặt
+    if (el.btnHeaderThemeToggle) {
+      el.btnHeaderThemeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+    }
+    if (el.btnHomeNavQuick) {
+      el.btnHomeNavQuick.addEventListener("click", () => navigateTo("#/test-nhanh"));
+    }
+    if (el.btnHomeNavEnter) {
+      el.btnHomeNavEnter.addEventListener("click", () => navigateTo("#/test-nhanh"));
+    }
+    if (el.btnAuthNavHome) {
+      el.btnAuthNavHome.addEventListener("click", () => navigateTo("#/"));
+    }
+    if (el.btnProfilePageBack) {
+      el.btnProfilePageBack.addEventListener("click", closeProfileModal);
+    }
+    if (el.btnSettingsPageBack) {
+      el.btnSettingsPageBack.addEventListener("click", closeSettingsModal);
+    }
+
+    // Sự kiện Tài khoản (Header + Trang Đăng nhập / Đăng ký / Quên mật khẩu)
     el.btnOpenAuth.addEventListener("click", () => openAuthModal("login"));
-    el.btnCloseAuthX.addEventListener("click", closeAuthModal);
-    el.authModal.addEventListener("click", (e) => {
-      if (e.target === el.authModal) closeAuthModal();
-    });
+    el.btnCloseAuthX.addEventListener("click", () => closeAuthModal());
     el.authTabLogin.addEventListener("click", () => setAuthModalTab("login"));
     el.authTabRegister.addEventListener("click", () => setAuthModalTab("register"));
     el.formLogin.addEventListener("submit", handleLoginSubmit);
@@ -10493,12 +11014,9 @@
     }
     el.btnLogout.addEventListener("click", handleLogout);
 
-    // Sự kiện Modal Hồ sơ & Lịch sử làm bài (Modal Cài đặt được gắn trong initSettingsSystem)
+    // Sự kiện Trang Hồ sơ & Lịch sử làm bài (Trang Cài đặt được gắn trong initSettingsSystem)
     el.btnOpenProfile.addEventListener("click", openProfileModal);
     el.btnCloseProfileX.addEventListener("click", closeProfileModal);
-    el.profileModal.addEventListener("click", (e) => {
-      if (e.target === el.profileModal) closeProfileModal();
-    });
     el.formProfile.addEventListener("submit", handleSaveProfile);
     el.btnRefreshAttempts.addEventListener("click", loadProfileAttempts);
     if (el.profileTargetPresets) {
@@ -11918,6 +12436,7 @@
         window.localStorage.setItem("vactlab_theme", normalized);
       } catch (_) {}
       syncSettingsThemeButtons();
+      syncHeaderThemeIcon();
     }
 
     function syncSettingsAccountVisibility() {
@@ -11928,7 +12447,7 @@
       if (userBox) userBox.classList.toggle("hidden", !isLoggedIn);
     }
 
-    function openSettingsModal() {
+    function hydrateSettingsPageView() {
       if (!el.settingsModal) return;
       syncSettingsThemeButtons();
       syncSettingsAccountVisibility();
@@ -11962,12 +12481,18 @@
       }
       if (chkAttempts) chkAttempts.checked = true;
       if (chkMistakes) chkMistakes.checked = false;
+    }
 
-      el.settingsModal.classList.remove("hidden");
+    function openSettingsModal() {
+      navigateTo("#/cai-dat");
     }
 
     function closeSettingsModal() {
-      if (el.settingsModal) el.settingsModal.classList.add("hidden");
+      if (state.currentScreen === "settings") {
+        navigateTo(state.lastAppRoute || "#/test-nhanh");
+      } else if (el.settingsModal) {
+        el.settingsModal.classList.add("hidden");
+      }
     }
 
     function buildFeedbackPageContext() {
@@ -11995,11 +12520,6 @@
       }
       if (el.btnCloseSettingsX) {
         el.btnCloseSettingsX.addEventListener("click", closeSettingsModal);
-      }
-      if (el.settingsModal) {
-        el.settingsModal.addEventListener("click", (e) => {
-          if (e.target === el.settingsModal) closeSettingsModal();
-        });
       }
 
       // 1. Chuyển đổi Sáng / Tối
@@ -12855,22 +13375,44 @@
         hydrateAfterDeferredBank();
       }
 
-      const hasSupabase = Boolean(window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable());
-      const restoredActiveSession = restoreActiveSessionIfAny();
+      // Lắng nghe nút Back / Forward trên trình duyệt & điện thoại cho Hash Router (#/...)
+      window.addEventListener("hashchange", () => {
+        if (isSupabaseAuthHash(window.location.hash)) return;
+        applyHashRoute(window.location.hash);
+      });
 
-      if (restoredActiveSession) {
+      const hasSupabase = Boolean(window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable());
+      const initialRawHash = window.location.hash || "";
+      const isAuthCallbackHash = isSupabaseAuthHash(initialRawHash);
+      const isDeepLinkRoute =
+        !isAuthCallbackHash &&
+        initialRawHash.startsWith("#/") &&
+        normalizeHashRoute(initialRawHash) !== "#/";
+
+      state.hasDeepLinkOnBoot = Boolean(isDeepLinkRoute);
+
+      const isQuizDeepLink = !isAuthCallbackHash && initialRawHash.startsWith("#/thi/");
+      const restoredActiveSession =
+        !isAuthCallbackHash && (!isDeepLinkRoute || isQuizDeepLink) ? restoreActiveSessionIfAny() : false;
+
+      if (isAuthCallbackHash) {
+        // Tuyệt đối không ghi đè hash của Supabase Auth (access_token, type=recovery, error=...)
         state.hasInitialAuthRouted = true;
-      } else if (savedTab) {
-        switchTab(savedTab, { skipPersist: true });
+      } else if (restoredActiveSession) {
+        state.hasInitialAuthRouted = true;
+      } else if (isDeepLinkRoute) {
+        // Giữ nguyên đúng nhánh con khi người dùng vào trực tiếp bằng Deep Link (VD: #/dau-truong, #/test-nhanh, #/phong-de/trang-2)
+        state.hasInitialAuthRouted = true;
+        applyHashRoute(initialRawHash, { isInitial: true, skipPersist: true });
       } else if (!hasSupabase) {
-        switchTab("home", { skipPersist: true });
+        navigateTo("#/", { replace: true, skipPersist: true });
       } else {
         // Chống chớp Trang chủ cho tài khoản đã đăng nhập: đợi getSession() ngắn gọn (tối đa 900ms dự phòng mạng chậm)
         el.screenStart.classList.add("hidden");
         if (el.screenHome) el.screenHome.classList.add("hidden");
         setTimeout(() => {
-          if (!state.hasInitialAuthRouted && !state.hasSavedTabOnBoot && !state.isPasswordRecoveryActive) {
-            switchTab("home", { skipPersist: true });
+          if (!state.hasInitialAuthRouted && !state.hasDeepLinkOnBoot && !state.isPasswordRecoveryActive) {
+            navigateTo("#/", { replace: true, skipPersist: true });
           }
         }, 900);
       }
