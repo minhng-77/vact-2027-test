@@ -1137,6 +1137,69 @@
     });
   }
 
+  // =========================================================================
+  // THUẬT TOÁN XOAY TUA 1 ĐỀ FULL MIỄN PHÍ MỖI 14 NGÀY (ĐỒNG BỘ TOÀN QUỐC GMT+7)
+  // =========================================================================
+  const FREE_ROTATION_EPOCH_MS = Date.parse("2026-12-01T00:00:00+07:00");
+  const FREE_ROTATION_CYCLE_MS = 14 * 24 * 60 * 60 * 1000;
+
+  /** Sinh thứ tự xáo trộn cố định (deterministic seeded Fisher-Yates) cho từng vòng, chống trùng ở biên 2 vòng */
+  function getSeededRoundOrder(round, count) {
+    const order = Array.from({ length: count }, (_, i) => i);
+    if (count <= 1) return order;
+
+    let seed = ((round + 1) * 0x9e3779b1 + count * 0x85ebca6b) >>> 0;
+    const nextRand = () => {
+      seed = (seed + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+
+    for (let i = count - 1; i > 0; i -= 1) {
+      const j = Math.floor(nextRand() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+
+    // Kiểm tra biên giữa 2 vòng: nếu đề đầu tiên của vòng hiện tại trùng đề cuối cùng của vòng trước -> tráo với vị trí 1
+    if (round > 0 && count > 1) {
+      const prevOrder = getSeededRoundOrder(round - 1, count);
+      if (order[0] === prevOrder[count - 1]) {
+        const tmp = order[0];
+        order[0] = order[1];
+        order[1] = tmp;
+      }
+    }
+    return order;
+  }
+
+  /** Trả về thông tin Đề Full đang mở miễn phí cho chu kỳ 14 ngày hiện tại (đồng bộ theo UTC+7) */
+  function getActiveFreeFullExamInfo(nowMs) {
+    const realFullExams = FIXED_EXAMS.filter((ex) => Boolean(ex && ex.isOriginalPack));
+    const count = realFullExams.length;
+    if (count === 0) return null;
+
+    const currentMs = typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now();
+    const cycleIndex = Math.max(0, Math.floor((currentMs - FREE_ROTATION_EPOCH_MS) / FREE_ROTATION_CYCLE_MS));
+    const endsAtMs = FREE_ROTATION_EPOCH_MS + (cycleIndex + 1) * FREE_ROTATION_CYCLE_MS;
+    const round = Math.floor(cycleIndex / count);
+    const pos = cycleIndex % count;
+    const order = getSeededRoundOrder(round, count);
+    const packIndex = order[pos];
+    const exam = realFullExams[packIndex] || realFullExams[0];
+
+    return {
+      packIndex,
+      examId: exam.id,
+      examTitle: exam.title,
+      cycleIndex,
+      endsAtMs,
+      remainingMs: Math.max(0, endsAtMs - currentMs)
+    };
+  }
+
   const API = {
     SECTIONS,
     SECTION_CONFIGS,
@@ -1151,6 +1214,7 @@
     getQuestionLookupMap,
     getMistakeAnalytics,
     buildMistakeReviewExam,
+    getActiveFreeFullExamInfo,
     generateRandomExam,
     getBankStats,
     get PACKS() {
