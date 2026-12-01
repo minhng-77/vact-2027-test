@@ -337,6 +337,12 @@
     html.dark #btn-drawer-upgrade-pro {
       color: #0F172A !important;
     }
+    html.dark .vact-star-empty {
+      color: #475569 !important;
+    }
+    html.dark .vact-diff-track {
+      background-color: #1E293B !important;
+    }
     html.dark .bg-rose-50,
     html.dark .bg-rose-50\/80,
     html.dark .bg-red-50,
@@ -2089,6 +2095,7 @@
                 <h2 id="vact-rotating-free-title" class="rotating-free-title text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
                   Đề chuẩn V-ACT 2027
                 </h2>
+                <div id="vact-rotating-free-difficulty" class="pt-0.5"></div>
                 <p class="rotating-free-desc text-xs text-slate-700 leading-relaxed">
                   Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 10 ngày.
                 </p>
@@ -2108,19 +2115,30 @@
 
             <!-- FIXED EXAMS LIST (ĐỀ CHUẨN CỐ ĐỊNH) -->
             <div class="space-y-3.5">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-0.5">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 px-0.5">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-slate-900">
                     Danh sách Đề chuẩn cố định
                   </h2>
                   <p class="text-xs sm:text-sm text-slate-500">Bộ đề độc lập chuẩn cấu trúc ĐHQG-HCM • 120 câu • 150 phút</p>
                 </div>
-                <span
-                  id="vact-full-ready-badge"
-                  class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tabular-nums shrink-0"
-                >
-                  Sẵn sàng: 11 đề
-                </span>
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <select
+                    id="vact-full-difficulty-filter"
+                    aria-label="Lọc đề chuẩn theo độ khó"
+                    class="px-3 py-1.5 min-h-[34px] rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold shadow-2xs focus:outline-none focus:border-brand-600 cursor-pointer"
+                  >
+                    <option value="all">Tất cả độ khó</option>
+                    <option value="standard">Cơ bản &amp; Chuẩn (≤ 3.5★)</option>
+                    <option value="hard">Phân hóa &amp; Thử thách (≥ 4.0★)</option>
+                  </select>
+                  <span
+                    id="vact-full-ready-badge"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tabular-nums shrink-0"
+                  >
+                    Sẵn sàng: 15 đề
+                  </span>
+                </div>
               </div>
 
               <div id="vact-fixed-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2179,19 +2197,30 @@
 
             <!-- Section Exams Grid -->
             <div class="space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-0.5">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 px-0.5">
                 <div>
                   <h2 id="vact-section-grid-heading" class="text-lg sm:text-xl font-bold text-slate-900">
                     Đề Tiếng Việt (30 câu • 35 phút)
                   </h2>
                   <p class="text-xs sm:text-sm text-slate-500">Trích tự động từ kho Đề chuẩn V-ACT 2027 — <strong class="text-amber-700 font-semibold">Chỉ dành cho tài khoản PRO</strong></p>
                 </div>
-                <span
-                  id="vact-section-ready-badge"
-                  class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tabular-nums shrink-0"
-                >
-                  Sẵn sàng: 11 đề
-                </span>
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <select
+                    id="vact-section-difficulty-filter"
+                    aria-label="Lọc đề từng phần theo độ khó"
+                    class="px-3 py-1.5 min-h-[34px] rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold shadow-2xs focus:outline-none focus:border-brand-600 cursor-pointer"
+                  >
+                    <option value="all">Tất cả độ khó</option>
+                    <option value="standard">Cơ bản &amp; Chuẩn (≤ 3.5★)</option>
+                    <option value="hard">Phân hóa &amp; Thử thách (≥ 4.0★)</option>
+                  </select>
+                  <span
+                    id="vact-section-ready-badge"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tabular-nums shrink-0"
+                  >
+                    Sẵn sàng: 15 đề
+                  </span>
+                </div>
               </div>
 
               <div id="vact-section-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3070,6 +3099,10 @@
               >
                 PRO • Đề ngẫu nhiên từ kho đề
               </span>
+              <span
+                id="quiz-difficulty-badge"
+                class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold whitespace-nowrap shrink-0 tabular-nums"
+              ></span>
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <button
@@ -6597,7 +6630,7 @@
   <script defer src="vact-2027-pack-14.js"></script>
   <script defer src="vact-2027-pack-15.js"></script>
   <!-- Bộ điều phối kho câu hỏi Multi-Pack Phòng Luyện Đề V-ACT -->
-  <script defer src="./question-bank.js?v=20261201-p14"></script>
+  <script defer src="./question-bank.js?v=20261201-diff1"></script>
 
   <!-- =========================================================
        APPLICATION LOGIC (VANILLA JAVASCRIPT)
@@ -8318,6 +8351,9 @@
 
         if (el.quizExamTitleBar) {
           el.quizExamTitleBar.textContent = state.activeExamTitle;
+        }
+        if (typeof updateQuizDifficultyBadge === "function") {
+          updateQuizDifficultyBadge(state.activeQuestions);
         }
         if (el.quizProRandomBadge) {
           const showProQuickBadge = Boolean(state.activeMode === "quick" && state.isQuickRandomPro);
@@ -11084,6 +11120,172 @@
       navigateTo("#/mua-pro");
     }
 
+    // =========================================================
+    // HỆ THỐNG ĐÁNH GIÁ & HIỂN THỊ THANH ĐỘ KHÓ (1.0★ – 5.0★)
+    // =========================================================
+    let _vactDiffGradSeq = 0;
+
+    function computeVactDifficultyStatsSafe(questions, overrideStars) {
+      if (window.VACT_BANK && typeof window.VACT_BANK.computeVactDifficultyStats === "function") {
+        return window.VACT_BANK.computeVactDifficultyStats(questions, overrideStars);
+      }
+      const list = Array.isArray(questions) ? questions : [];
+      let l1 = 0, l2 = 0, l3 = 0, l4 = 0;
+      for (const q of list) {
+        const d = Number(q && q.difficulty);
+        if (Number.isFinite(d) && d > 0) {
+          if (d <= 1) l1 += 1;
+          else if (d === 2) l2 += 1;
+          else if (d === 3) l3 += 1;
+          else l4 += 1;
+        } else {
+          l2 += 1;
+        }
+      }
+      const total = l1 + l2 + l3 + l4;
+      const weightedAvg = total > 0 ? (l1 * 1.0 + l2 * 2.0 + l3 * 3.5 + l4 * 5.0) / total : 2.0;
+      const rawStars =
+        overrideStars !== null && overrideStars !== undefined && Number.isFinite(Number(overrideStars)) && Number(overrideStars) > 0
+          ? Number(overrideStars)
+          : 2.0 + ((weightedAvg - 1.75) / (2.55 - 1.75)) * 3.0;
+      const stars = Math.round(Math.max(1.0, Math.min(5.0, rawStars)) * 2) / 2;
+      let label = "Chuẩn đề thật";
+      let tier = "standard";
+      if (stars <= 2.5) {
+        label = "Nền tảng";
+        tier = "foundation";
+      } else if (stars <= 3.5) {
+        label = "Chuẩn đề thật";
+        tier = "standard";
+      } else if (stars === 4.0) {
+        label = "Phân hóa khá";
+        tier = "differentiated";
+      } else {
+        label = "Thử thách 950+";
+        tier = "challenge";
+      }
+      return { l1, l2, l3, l4, total, weightedAvg: Number(weightedAvg.toFixed(3)), stars, label, tier };
+    }
+
+    function matchesDifficultyFilter(stats, filterMode) {
+      if (!filterMode || filterMode === "all") return true;
+      const stars = stats && Number.isFinite(Number(stats.stars)) ? Number(stats.stars) : 3.0;
+      if (filterMode === "standard") return stars <= 3.5;
+      if (filterMode === "hard") return stars >= 4.0;
+      return true;
+    }
+
+    /** Render 5 ngôi sao SVG (đầy / nửa / rỗng) + số sao + nhãn độ khó + thanh 4 mức NB-TH-VD-VDC */
+    function renderDifficultyStars(stats, options = {}) {
+      if (!stats || !Number.isFinite(Number(stats.stars))) return "";
+      const stars = Number(stats.stars);
+      const compact = Boolean(options.compact);
+      const label = stats.label || "Chuẩn đề thật";
+      const total = Math.max(1, Number(stats.total || (stats.l1 + stats.l2 + stats.l3 + stats.l4) || 1));
+      const p1 = Math.round(((stats.l1 || 0) / total) * 1000) / 10;
+      const p2 = Math.round(((stats.l2 || 0) / total) * 1000) / 10;
+      const p3 = Math.round(((stats.l3 || 0) / total) * 1000) / 10;
+      const p4 = Math.max(0, Math.round((100 - p1 - p2 - p3) * 10) / 10);
+      const breakdownText = `NB: ${stats.l1 || 0} • TH: ${stats.l2 || 0} • VD: ${stats.l3 || 0} • VDC: ${stats.l4 || 0}`;
+
+      const starPath =
+        "M12 2.25l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.14l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z";
+
+      let starsHtml = "";
+      for (let i = 1; i <= 5; i += 1) {
+        if (stars >= i) {
+          starsHtml += `<svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="#F59E0B" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}"/></svg>`;
+        } else if (stars >= i - 0.5) {
+          _vactDiffGradSeq += 1;
+          const gid = `vact-star-half-${_vactDiffGradSeq}`;
+          starsHtml += `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="50%" stop-color="#F59E0B"/><stop offset="50%" stop-color="#CBD5E1"/></linearGradient></defs><path fill="url(#${gid})" d="${starPath}"/></svg>`;
+        } else {
+          starsHtml += `<svg class="w-3.5 h-3.5 vact-star-empty text-slate-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}"/></svg>`;
+        }
+      }
+
+      let pillClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (stars <= 2.5) {
+        pillClass = "bg-sky-50 text-sky-700 border-sky-200";
+      } else if (stars === 4.0) {
+        pillClass = "bg-amber-50 text-amber-800 border-amber-200";
+      } else if (stars >= 4.5) {
+        pillClass = "bg-rose-50 text-rose-700 border-rose-200";
+      }
+
+      const barHtml = compact
+        ? ""
+        : `
+          <div class="mt-1.5 space-y-1">
+            <div class="vact-diff-track w-full h-1.5 rounded-full bg-slate-100 overflow-hidden flex" title="${escapeHtml(breakdownText)}">
+              ${p1 > 0 ? `<span class="h-full bg-emerald-500" style="width:${p1}%"></span>` : ""}
+              ${p2 > 0 ? `<span class="h-full bg-blue-500" style="width:${p2}%"></span>` : ""}
+              ${p3 > 0 ? `<span class="h-full bg-amber-500" style="width:${p3}%"></span>` : ""}
+              ${p4 > 0 ? `<span class="h-full bg-rose-500" style="width:${p4}%"></span>` : ""}
+            </div>
+            <div data-diff-detail class="hidden text-[10px] font-medium text-slate-500 tabular-nums">
+              ${escapeHtml(breakdownText)}
+            </div>
+          </div>
+        `;
+
+      return `
+        <div
+          class="${compact ? "inline-flex" : "mt-2.5"} flex-col group/diff cursor-pointer select-none"
+          title="${escapeHtml(breakdownText)}"
+          onclick="const d = this.querySelector('[data-diff-detail]'); if (d) d.classList.toggle('hidden');"
+        >
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-0.5" aria-label="Độ khó ${stars.toFixed(1)} trên 5 sao">
+              ${starsHtml}
+            </span>
+            <span class="text-[11px] font-extrabold text-slate-800 tabular-nums">${stars.toFixed(1)}/5</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold leading-none ${pillClass}">
+              ${escapeHtml(label)}
+            </span>
+          </div>
+          ${barHtml}
+        </div>
+      `;
+    }
+
+    function updateQuizDifficultyBadge(questions) {
+      const badge = document.getElementById("quiz-difficulty-badge");
+      if (!badge) return;
+      if (!Array.isArray(questions) || questions.length === 0) {
+        badge.classList.add("hidden");
+        return;
+      }
+      const stats = computeVactDifficultyStatsSafe(questions);
+      const breakdownText = `NB: ${stats.l1} • TH: ${stats.l2} • VD: ${stats.l3} • VDC: ${stats.l4}`;
+      badge.textContent = `★ ${stats.stars.toFixed(1)}/5 • ${stats.label}`;
+      badge.title = breakdownText;
+      let cls = "bg-emerald-50 border-emerald-200 text-emerald-800";
+      if (stats.stars <= 2.5) cls = "bg-sky-50 border-sky-200 text-sky-800";
+      else if (stats.stars === 4.0) cls = "bg-amber-50 border-amber-200 text-amber-800";
+      else if (stats.stars >= 4.5) cls = "bg-rose-50 border-rose-200 text-rose-800";
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold whitespace-nowrap shrink-0 tabular-nums ${cls}`;
+    }
+
+    (function initVactDifficultyFilters() {
+      const fullSel = document.getElementById("vact-full-difficulty-filter");
+      const secSel = document.getElementById("vact-section-difficulty-filter");
+      if (fullSel) {
+        fullSel.addEventListener("change", () => {
+          state.vactFullDiffFilter = fullSel.value || "all";
+          state.currentFullPage = 1;
+          renderVactRoom();
+        });
+      }
+      if (secSel) {
+        secSel.addEventListener("change", () => {
+          state.vactSectionDiffFilter = secSel.value || "all";
+          state.currentSectionPage = 1;
+          renderVactRoom();
+        });
+      }
+    })();
+
     function normalizeExamAttemptTitle(title) {
       return String(title || "")
         .replace(/^\[(Focus|Luyện tập)\]\s*/i, "")
@@ -11315,11 +11517,19 @@
       const rotBtnLabel = document.getElementById("btn-start-rotating-free-label");
 
       const rotVerifyNote = document.getElementById("vact-rotating-verify-note");
+      const rotDiffEl = document.getElementById("vact-rotating-free-difficulty");
       const needsEmailVerify = Boolean(isLoggedIn && !isPro && !isEmailVerified);
 
       if (rotBanner && activeFreeInfo && !isPro) {
         rotBanner.classList.remove("hidden");
         if (rotTitle) rotTitle.textContent = activeFreeInfo.examTitle;
+        if (rotDiffEl) {
+          const rotExamObj = bank.FIXED_EXAMS.find((e) => e.id === activeFreeInfo.examId);
+          const rotStats =
+            (rotExamObj && rotExamObj.difficultyStats) ||
+            computeVactDifficultyStatsSafe(bank.getFixedExamQuestions(activeFreeInfo.examId));
+          rotDiffEl.innerHTML = renderDifficultyStars(rotStats, { compact: true });
+        }
         if (rotVerifyNote) rotVerifyNote.classList.toggle("hidden", !needsEmailVerify);
         if (rotBtnLabel) {
           if (!state.user) {
@@ -11348,11 +11558,15 @@
         if (typeof stopRotatingFreeCountdown === "function") stopRotatingFreeCountdown();
       }
 
-      // 4. Danh sách Đề chuẩn cố định (10 đề/trang + 4 ô "Sắp ra mắt" cuốn chiếu)
-      const realFullExams = bank.FIXED_EXAMS.filter((ex) => Boolean(ex.isOriginalPack));
+      // 4. Danh sách Đề chuẩn cố định (10 đề/trang + 4 ô "Sắp ra mắt" cuốn chiếu + lọc độ khó)
+      const fullFilterMode = state.vactFullDiffFilter || "all";
+      const allRealFullExams = bank.FIXED_EXAMS.filter((ex) => Boolean(ex.isOriginalPack));
+      const realFullExams = allRealFullExams.filter((ex) =>
+        matchesDifficultyFilter(ex.difficultyStats, fullFilterMode)
+      );
       const fullPageInfo = buildPaginatedItems(
         realFullExams,
-        UPCOMING_FULL_SLOTS,
+        fullFilterMode === "all" ? UPCOMING_FULL_SLOTS : 0,
         state.currentFullPage,
         (num, padded) => ({
           isUpcoming: true,
@@ -11366,7 +11580,15 @@
       );
       state.currentFullPage = fullPageInfo.page;
 
-      el.vactFixedExamsGrid.innerHTML = fullPageInfo.pageItems.map((exam, localIdx) => {
+      el.vactFixedExamsGrid.innerHTML =
+        fullPageInfo.pageItems.length === 0
+          ? `
+            <div class="md:col-span-2 rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2">
+              <p class="text-sm font-bold text-slate-800">Chưa có Đề Full nào thuộc mức độ khó này</p>
+              <p class="text-xs text-slate-500">Bạn có thể chuyển bộ lọc về "Tất cả độ khó" hoặc thử mục Luyện Từng Phần (30 câu) để chọn các đề Toán / Khoa học phân hóa ≥ 4.0★.</p>
+            </div>
+          `
+          : fullPageInfo.pageItems.map((exam, localIdx) => {
         if (exam.isUpcoming) {
           return `
             <article data-upcoming-card="${exam.padded}" class="bg-slate-50/80 rounded-2xl border border-dashed border-slate-300 hover:border-slate-400 p-5 flex flex-col justify-between gap-4 transition cursor-pointer">
@@ -11508,6 +11730,7 @@
                   60 Ngôn ngữ • 30 Toán • 30 KH
                 </span>
               </div>
+              ${renderDifficultyStars(exam.difficultyStats)}
               ${guestFreeNoteHtml}
               ${
                 isDemoSubset
@@ -11594,10 +11817,14 @@
         }
 
         if (el.vactSectionExamsGrid) {
-          const realSecExams = bank.buildSectionExams(activeKey).filter((ex) => Boolean(ex.isOriginalPack));
+          const secFilterMode = state.vactSectionDiffFilter || "all";
+          const allRealSecExams = bank.buildSectionExams(activeKey).filter((ex) => Boolean(ex.isOriginalPack));
+          const realSecExams = allRealSecExams.filter((ex) =>
+            matchesDifficultyFilter(ex.difficultyStats, secFilterMode)
+          );
           const secPageInfo = buildPaginatedItems(
             realSecExams,
-            UPCOMING_SECTION_SLOTS,
+            secFilterMode === "all" ? UPCOMING_SECTION_SLOTS : 0,
             state.currentSectionPage,
             (num, padded) => ({
               isUpcoming: true,
@@ -11616,7 +11843,15 @@
             el.vactSectionReadyBadge.textContent = `Sẵn sàng: ${secPageInfo.realCount} đề`;
           }
 
-          el.vactSectionExamsGrid.innerHTML = secPageInfo.pageItems
+          el.vactSectionExamsGrid.innerHTML =
+            secPageInfo.pageItems.length === 0
+              ? `
+                <div class="md:col-span-2 rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2">
+                  <p class="text-sm font-bold text-slate-800">Không có đề ${escapeHtml(secCfg.label)} nào thuộc mức độ khó này</p>
+                  <p class="text-xs text-slate-500">Hãy chọn "Tất cả độ khó" hoặc chuyển sang môn khác để luyện tập.</p>
+                </div>
+              `
+              : secPageInfo.pageItems
             .map((sExam) => {
               if (sExam.isUpcoming) {
                 return `
@@ -11729,6 +11964,7 @@
                         ${escapeHtml(sExam.sectionLabel)}
                       </span>
                     </div>
+                    ${renderDifficultyStars(sExam.difficultyStats)}
                   </div>
                   <div>
                     <button type="button" data-section-examid="${escapeHtml(sExam.id)}" data-section-key="${escapeHtml(sExam.sectionKey)}" class="${btnClass}">
@@ -11872,6 +12108,9 @@
 
         if (el.quizExamTitleBar) {
           el.quizExamTitleBar.textContent = finalTitle;
+        }
+        if (typeof updateQuizDifficultyBadge === "function") {
+          updateQuizDifficultyBadge(questions);
         }
         if (el.quizProRandomBadge) {
           const showProQuickBadge = Boolean(mode === "quick" && state.isQuickRandomPro);

@@ -355,6 +355,77 @@
   }
 
   /**
+   * Tính đánh giá độ khó khách quan có trọng số (thang 1.0★ – 5.0★, bước 0.5★)
+   * dựa trên phân bố 4 mức Nhận biết (1), Thông hiểu (2), Vận dụng (3), Vận dụng cao (4).
+   */
+  function computeVactDifficultyStats(questions, overrideStars) {
+    const list = Array.isArray(questions) ? questions : [];
+    let l1 = 0;
+    let l2 = 0;
+    let l3 = 0;
+    let l4 = 0;
+
+    for (const q of list) {
+      const d = Number(q && q.difficulty);
+      if (Number.isFinite(d) && d > 0) {
+        if (d <= 1) l1 += 1;
+        else if (d === 2) l2 += 1;
+        else if (d === 3) l3 += 1;
+        else l4 += 1;
+      } else {
+        l2 += 1;
+      }
+    }
+
+    const total = l1 + l2 + l3 + l4;
+    const weightedAvg =
+      total > 0 ? (l1 * 1.0 + l2 * 2.0 + l3 * 3.5 + l4 * 5.0) / total : 2.0;
+
+    let rawStars;
+    if (
+      overrideStars !== null &&
+      overrideStars !== undefined &&
+      Number.isFinite(Number(overrideStars)) &&
+      Number(overrideStars) > 0
+    ) {
+      rawStars = Number(overrideStars);
+    } else {
+      rawStars = 2.0 + ((weightedAvg - 1.75) / (2.55 - 1.75)) * (5.0 - 2.0);
+    }
+
+    const clamped = Math.max(1.0, Math.min(5.0, rawStars));
+    const stars = Math.round(clamped * 2) / 2;
+
+    let label = "Chuẩn đề thật";
+    let tier = "standard";
+    if (stars <= 2.5) {
+      label = "Nền tảng";
+      tier = "foundation";
+    } else if (stars <= 3.5) {
+      label = "Chuẩn đề thật";
+      tier = "standard";
+    } else if (stars === 4.0) {
+      label = "Phân hóa khá";
+      tier = "differentiated";
+    } else {
+      label = "Thử thách 950+";
+      tier = "challenge";
+    }
+
+    return {
+      l1,
+      l2,
+      l3,
+      l4,
+      total,
+      weightedAvg: Number(weightedAvg.toFixed(3)),
+      stars,
+      label,
+      tier
+    };
+  }
+
+  /**
    * Tự động gom toàn bộ các gói đề (Multi-Pack Registry):
    * - Pack 01: từ window.VACT_QUESTION_BANK_V2.UNITS
    * - Pack 02, 03, ...: từ window.VACT_QUESTION_PACKS (chỉ cần nhúng thêm <script> là tự nhận)
@@ -520,6 +591,13 @@
           }
         }
 
+        const flatExamQs = flattenUnitsSafe(pickedUnits);
+        const overrideStars =
+          sourcePack && sourcePack.meta && sourcePack.meta.difficultyStars !== undefined
+            ? sourcePack.meta.difficultyStars
+            : null;
+        const difficultyStats = computeVactDifficultyStats(flatExamQs, overrideStars);
+
         exams.push({
           id,
           code,
@@ -533,6 +611,7 @@
           sourcePackId: sourcePack.packId,
           badge: "Bộ gốc chuẩn",
           badgeType: "original",
+          difficultyStats,
           units: pickedUnits
         });
       } else {
@@ -562,6 +641,8 @@
           currentSlotChoices.push(choiceIdx);
         }
 
+        const difficultyStats = computeVactDifficultyStats(flattenUnitsSafe(pickedUnits));
+
         exams.push({
           id,
           code,
@@ -574,6 +655,7 @@
           sourcePackId: null,
           badge: "Đề tổ hợp chuẩn ma trận",
           badgeType: "composite",
+          difficultyStats,
           units: pickedUnits
         });
       }
@@ -765,6 +847,8 @@
       const examOrder = Number.isFinite(exam.packOrder) && exam.packOrder > 0 ? exam.packOrder : examIndex + 1;
       const padded = String(examOrder).padStart(2, "0");
 
+      const difficultyStats = computeVactDifficultyStats(sliced);
+
       return {
         id: `${exam.id}-${cfg.key}`,
         parentExamId: exam.id,
@@ -781,6 +865,7 @@
         durationSeconds: cfg.durationSeconds,
         isOriginalPack: Boolean(exam.isOriginalPack),
         isFree: examIndex === 0,
+        difficultyStats,
         questions: sliced
       };
     });
@@ -1315,6 +1400,7 @@
     buildMistakeReviewExam,
     isPermanentFreeFullExam,
     getActiveFreeFullExamInfo,
+    computeVactDifficultyStats,
     generateRandomExam,
     getBankStats,
     get PACKS() {
@@ -1332,6 +1418,7 @@
   };
 
   global.VACT_BANK = API;
+  global.computeVactDifficultyStats = computeVactDifficultyStats;
   if (typeof module !== "undefined" && module.exports) {
     module.exports = API;
   }
