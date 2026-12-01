@@ -1175,10 +1175,20 @@
     return order;
   }
 
-  /** Trả về thông tin Đề Full đang mở miễn phí cho chu kỳ 14 ngày hiện tại (đồng bộ theo UTC+7) */
+  /** Đề số 01 (pack-01) luôn là Đề Full miễn phí cố định */
+  function isPermanentFreeFullExam(examOrId) {
+    if (!examOrId) return false;
+    if (typeof examOrId === "string") {
+      return examOrId === "vact-2027-de-01" || examOrId === "pack-01";
+    }
+    return examOrId.id === "vact-2027-de-01" || examOrId.sourcePackId === "pack-01";
+  }
+
+  /** Trả về thông tin Đề Full đang mở miễn phí cho chu kỳ 14 ngày hiện tại (đồng bộ theo UTC+7, chỉ xoay từ Đề 02 → Đề N, loại trừ Đề 01) */
   function getActiveFreeFullExamInfo(nowMs) {
     const realFullExams = FIXED_EXAMS.filter((ex) => Boolean(ex && ex.isOriginalPack));
-    const count = realFullExams.length;
+    const rotatingPool = realFullExams.filter((ex, idx) => idx > 0 && !isPermanentFreeFullExam(ex));
+    const count = rotatingPool.length;
     if (count === 0) return null;
 
     const currentMs = typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now();
@@ -1187,11 +1197,11 @@
     const round = Math.floor(cycleIndex / count);
     const pos = cycleIndex % count;
     const order = getSeededRoundOrder(round, count);
-    const packIndex = order[pos];
-    const exam = realFullExams[packIndex] || realFullExams[0];
+    const poolIndex = order[pos];
+    const exam = rotatingPool[poolIndex] || rotatingPool[0];
 
     return {
-      packIndex,
+      packIndex: poolIndex + 1,
       examId: exam.id,
       examTitle: exam.title,
       cycleIndex,
@@ -1214,6 +1224,7 @@
     getQuestionLookupMap,
     getMistakeAnalytics,
     buildMistakeReviewExam,
+    isPermanentFreeFullExam,
     getActiveFreeFullExamInfo,
     generateRandomExam,
     getBankStats,

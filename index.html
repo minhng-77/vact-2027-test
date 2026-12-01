@@ -1147,11 +1147,11 @@
               <ul class="space-y-2.5 text-sm text-slate-700">
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                  <span>Test nhanh 20 câu <strong>(có lời giải chi tiết)</strong></span>
+                  <span>Test nhanh 25p không cần đăng nhập <strong>(có lời giải chi tiết)</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                  <span><strong>1 Đề Full 120 câu xoay tua miễn phí mỗi 14 ngày</strong> <em class="text-slate-500">(chấm điểm &amp; chỉ rõ đáp án đúng/sai)</em></span>
+                  <span>Đăng nhập để mở <strong>Đề Full số 01 miễn phí cố định + 1 Đề Full xoay tua miễn phí mỗi 14 ngày</strong> <em class="text-slate-500">(chấm điểm &amp; chỉ rõ đáp án đúng/sai)</em></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-600 font-bold mt-0.5">✓</span>
@@ -1168,14 +1168,14 @@
             </button>
           </div>
 
-          <!-- Gói VIP PRO 49.000đ -->
+          <!-- Gói PRO 49.000đ -->
           <div class="home-pro-card relative rounded-2xl bg-white border-2 border-blue-600 p-6 sm:p-7 shadow-lg shadow-blue-600/10 flex flex-col justify-between gap-6 vact-reveal">
             <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold tracking-wide shadow-xs">
               Phổ biến nhất
             </span>
             <div class="space-y-4">
               <div>
-                <div class="text-sm font-bold text-blue-600 uppercase tracking-wider">Gói VIP PRO • Mở khóa 1 lần</div>
+                <div class="text-sm font-bold text-blue-600 uppercase tracking-wider">Tài khoản PRO • Mở khóa 1 lần</div>
                 <div class="mt-2 flex items-baseline gap-1.5">
                   <span class="text-3xl font-extrabold text-slate-900 tabular-nums">49.000đ</span>
                   <span class="text-xs text-slate-500">/ dùng trọn đời tài khoản</span>
@@ -1192,7 +1192,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-blue-600 font-bold mt-0.5">✓</span>
-                  <span>Test nhanh PRO ngẫu nhiên toàn kho &amp; <strong>luyện vá lỗi Sổ lỗi không giới hạn</strong></span>
+                  <span>Test nhanh PRO toàn kho &amp; <strong>ôn vá lỗi Sổ lỗi không giới hạn</strong></span>
                 </li>
               </ul>
             </div>
@@ -1815,7 +1815,7 @@
                   <h2 id="vact-section-grid-heading" class="text-lg sm:text-xl font-bold text-slate-900">
                     Đề Tiếng Việt (30 câu • 35 phút)
                   </h2>
-                  <p class="text-xs sm:text-sm text-slate-500">Trích tự động từ kho Đề chuẩn V-ACT 2027 — <strong class="text-amber-700 font-semibold">Chỉ dành cho thành viên VIP PRO</strong></p>
+                  <p class="text-xs sm:text-sm text-slate-500">Trích tự động từ kho Đề chuẩn V-ACT 2027 — <strong class="text-amber-700 font-semibold">Chỉ dành cho tài khoản PRO</strong></p>
                 </div>
                 <span
                   id="vact-section-ready-badge"
@@ -8624,7 +8624,7 @@
         rotBanner.classList.remove("hidden");
         if (rotTitle) rotTitle.textContent = activeFreeInfo.examTitle;
         if (rotBtnLabel) {
-          rotBtnLabel.textContent = state.user ? "Làm ngay Đề này →" : "Đăng nhập làm miễn phí →";
+          rotBtnLabel.textContent = state.user ? "Làm ngay Đề này →" : "Đăng nhập để làm đề này →";
         }
         if (rotBtn) {
           rotBtn.dataset.rotatingExamId = activeFreeInfo.examId;
@@ -8687,7 +8687,7 @@
                     120 câu • 150 phút
                   </span>
                   <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/70 border border-dashed border-slate-300 font-medium">
-                    Tự mở miễn phí cho VIP PRO khi phát hành
+                    Tự mở miễn phí cho PRO khi phát hành
                   </span>
                 </div>
               </div>
@@ -8703,7 +8703,12 @@
 
         const availableCount = bank.getFixedExamQuestions(exam.id).length;
         const isDemoSubset = availableCount < exam.officialQuestions;
-        const isFreeExam = Boolean(activeFreeExamId && exam.id === activeFreeExamId);
+        const isPermanentFree =
+          typeof bank.isPermanentFreeFullExam === "function"
+            ? bank.isPermanentFreeFullExam(exam)
+            : exam.id === "vact-2027-de-01";
+        const isRotatingFree = Boolean(activeFreeExamId && exam.id === activeFreeExamId);
+        const isFreeExam = isPermanentFree || isRotatingFree;
         const locked = !isFreeExam && !isPro;
 
         const attemptStats = !locked && state.user
@@ -8717,7 +8722,7 @@
               <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span>VIP PRO</span>
+              <span>PRO</span>
             </span>
           `;
         } else if (attemptStats) {
@@ -8727,10 +8732,16 @@
               <span>${attemptStats.bestScore1200}/1200</span>
             </span>
           `;
-        } else if (isFreeExam) {
+        } else if (isRotatingFree) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px] font-bold">
               ✨ Miễn phí 14 ngày
+            </span>
+          `;
+        } else if (isPermanentFree) {
+          rightBadgesHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px] font-bold">
+              ✓ Miễn phí
             </span>
           `;
         } else {
@@ -8746,6 +8757,11 @@
           `
           : "";
 
+        const guestFreeNoteHtml =
+          isFreeExam && !state.user
+            ? `<p class="text-[11px] text-emerald-700 font-semibold mt-2.5">Cần đăng nhập để làm bài</p>`
+            : "";
+
         const cardClass = locked
           ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : isFreeExam
@@ -8759,7 +8775,7 @@
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
         const btnInner = locked
-          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa VIP PRO để làm đề này</span>`
+          ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
           : isFreeExam && !state.user
           ? `<span>Đăng nhập để làm miễn phí</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
@@ -8787,6 +8803,7 @@
                   60 Ngôn ngữ • 30 Toán • 30 KH
                 </span>
               </div>
+              ${guestFreeNoteHtml}
               ${
                 isDemoSubset
                   ? `<p class="text-[11px] text-amber-700 font-medium mt-2.5">Chế độ kho mẫu hiện nạp: ${availableCount} câu để test luồng thi.</p>`
@@ -8934,7 +8951,7 @@
                 `;
               }
 
-              // Toàn bộ phần Luyện Từng Phần (30 câu) chỉ dành cho thành viên VIP PRO
+              // Toàn bộ phần Luyện Từng Phần (30 câu) chỉ dành cho tài khoản PRO
               const isFreeExam = false;
               const locked = !isPro;
 
@@ -8949,7 +8966,7 @@
                     <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
-                    <span>Chỉ dành cho VIP PRO</span>
+                    <span>Chỉ dành cho PRO</span>
                   </span>
                 `;
               } else if (attemptStats) {
@@ -9302,7 +9319,7 @@
       rotatingFreeTimer = setInterval(tick, 1000);
     }
 
-    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Chỉ mở miễn phí 1 Đề xoay tua 14 ngày cho tài khoản đã đăng nhập; còn lại VIP PRO */
+    /** Bắt đầu Đề mẫu cố định (Full 120 câu) — Mở miễn phí Đề 01 cố định + 1 Đề xoay tua 14 ngày (từ Đề 02→N) cho tài khoản đã đăng nhập; còn lại PRO */
     function startFixedVactExam(examId) {
       const bank = ensureBankReady();
       if (!bank) return;
@@ -9310,15 +9327,21 @@
       const exam = bank.FIXED_EXAMS.find((e) => e.id === examId);
       if (!exam || !exam.isOriginalPack) return;
 
+      const isPermanentFree =
+        typeof bank.isPermanentFreeFullExam === "function"
+          ? bank.isPermanentFreeFullExam(exam)
+          : exam.id === "vact-2027-de-01";
       const freeInfo =
         typeof bank.getActiveFreeFullExamInfo === "function" ? bank.getActiveFreeFullExamInfo() : null;
-      const isFreeExam = Boolean(freeInfo && freeInfo.examId === examId);
+      const isRotatingFree = Boolean(freeInfo && freeInfo.examId === examId);
+      const isFreeExam = isPermanentFree || isRotatingFree;
 
       if (isFreeExam) {
         if (!state.user) {
+          state.authReturnRoute = "#/phong-de";
           openAuthModal(
             "login",
-            "Đăng nhập tài khoản miễn phí để làm Đề xoay tua 14 ngày"
+            "Đăng nhập tài khoản miễn phí để làm Đề số 01 và Đề xoay tua 14 ngày"
           );
           return;
         }
@@ -9338,7 +9361,7 @@
       });
     }
 
-    /** Bắt đầu Đề ngẫu nhiên Full 120 câu (VIP PRO) — mở Modal chọn chế độ */
+    /** Bắt đầu Đề ngẫu nhiên Full 120 câu (PRO) — mở Modal chọn chế độ */
     function startRandomVactExam() {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
@@ -9360,7 +9383,7 @@
       });
     }
 
-    /** Bắt đầu Đề Luyện Từng Phần 30 câu — Chỉ dành cho thành viên VIP PRO */
+    /** Bắt đầu Đề Luyện Từng Phần 30 câu — Chỉ dành cho tài khoản PRO */
     function startSectionVactExam(sectionKey, sectionExamId) {
       if (!state.isVactUnlocked) {
         promptUnlockFocus();
@@ -10436,8 +10459,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
               <div class="space-y-0.5">
-                <div class="font-bold text-slate-900">Lời giải chi tiết dành cho thành viên VIP PRO</div>
-                <p class="text-xs text-slate-600 leading-relaxed">Đây là Đề Full xoay tua miễn phí 14 ngày nên chỉ hiển thị đáp án đúng/sai. Nâng cấp VIP PRO (49.000đ) để mở khóa trọn bộ lời giải chi tiết, toàn bộ Đề Full và 44+ Đề Từng Phần.</p>
+                <div class="font-bold text-slate-900">Lời giải chi tiết dành cho tài khoản PRO</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Đây là Đề Full miễn phí nên chỉ hiển thị đáp án đúng/sai. Nâng cấp PRO (49.000đ) để mở khóa trọn bộ lời giải chi tiết, toàn bộ Đề Full và 44+ Đề Từng Phần.</p>
               </div>
             </div>
             <button
@@ -10445,7 +10468,7 @@
               data-action="unlock-vact-pro"
               class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0 whitespace-nowrap"
             >
-              Mở khóa VIP PRO 49k →
+              Mở khóa PRO 49k →
             </button>
           </div>
         `;
@@ -10517,7 +10540,7 @@
       }
     }
 
-    /** Kiểm tra quyền xem lời giải chi tiết: mở cho VIP PRO và Test nhanh 25p / Đấu trường; khóa với Free ở Đề xoay tua 14 ngày */
+    /** Kiểm tra quyền xem lời giải chi tiết: mở cho PRO và Test nhanh 25p / Đấu trường; khóa với Free ở Đề Full miễn phí */
     function canViewDetailedExplanation(examContext, isPro) {
       if (isPro) return true;
       const mode = (examContext && examContext.mode) || state.activeMode || "quick";
@@ -12770,8 +12793,8 @@
                               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                             <div class="space-y-0.5">
-                              <div class="font-bold text-slate-900">Lời giải chi tiết dành cho thành viên VIP PRO</div>
-                              <p class="text-xs text-slate-600 leading-relaxed">Nâng cấp VIP PRO (49.000đ) để xem lời giải chi tiết 100% câu hỏi, mở khóa toàn bộ Đề Full, 44+ Đề Từng Phần và dọn sạch Sổ lỗi.</p>
+                              <div class="font-bold text-slate-900">Lời giải chi tiết dành cho tài khoản PRO</div>
+                              <p class="text-xs text-slate-600 leading-relaxed">Nâng cấp PRO (49.000đ) để xem lời giải chi tiết 100% câu hỏi, mở khóa toàn bộ Đề Full, 44+ Đề Từng Phần và dọn sạch Sổ lỗi.</p>
                             </div>
                           </div>
                           <button
@@ -12779,7 +12802,7 @@
                             data-action="mistakes-unlock-pro"
                             class="w-full sm:w-auto px-4 py-2 min-h-[38px] rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0 whitespace-nowrap"
                           >
-                            Mở khóa VIP PRO 49k →
+                            Mở khóa PRO 49k →
                           </button>
                         </div>
                       `;
@@ -12801,7 +12824,7 @@
                             data-resolve-qid="${safeQid}"
                             class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl ${isPro ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900"} text-xs font-bold shadow-xs transition cursor-pointer"
                           >
-                            <span>${isPro ? "✓ Đã hiểu — Xóa khỏi Sổ lỗi" : "🔒 ✓ Đã hiểu — Xóa khỏi Sổ lỗi (VIP PRO)"}</span>
+                            <span>${isPro ? "✓ Đã hiểu — Xóa khỏi Sổ lỗi" : "🔒 ✓ Đã hiểu — Xóa khỏi Sổ lỗi (PRO)"}</span>
                           </button>
                         </div>
                       </div>
@@ -12929,7 +12952,7 @@
         ${
           canSeeExp
             ? `<div class="text-slate-700"><span class="font-bold text-brand-900">Giải thích: </span>${renderedExp}</div>`
-            : `<div class="text-xs text-amber-800 font-semibold">🔒 Lời giải chi tiết dành cho thành viên VIP PRO (49.000đ).</div>`
+            : `<div class="text-xs text-amber-800 font-semibold">🔒 Lời giải chi tiết dành cho tài khoản PRO (49.000đ).</div>`
         }
       `;
       el.mistakeInstantFeedback.classList.remove("hidden");
@@ -13079,7 +13102,7 @@
           if (!btn) return;
           if (!state.profile || !state.profile.is_pro) {
             if (el.mistakesProUpsell) el.mistakesProUpsell.classList.remove("hidden");
-            showCopyToast("Tính năng đánh dấu 'Đã hiểu' và dọn sạch Sổ lỗi dành cho tài khoản VIP PRO (49.000đ).", 2800);
+            showCopyToast("Tính năng đánh dấu 'Đã hiểu' và dọn sạch Sổ lỗi dành cho tài khoản PRO (49.000đ).", 2800);
             return;
           }
           const qid = btn.dataset.resolveQid;
@@ -13274,7 +13297,7 @@
       }
       if (overviewPlan) {
         overviewPlan.textContent = isLoggedIn
-          ? `${isPro ? "Gói VIP PRO" : "Gói FREE"}${email ? ` • ${email}` : ""}`
+          ? `${isPro ? "Gói PRO" : "Gói FREE"}${email ? ` • ${email}` : ""}`
           : "Đăng nhập để đồng bộ Sổ lỗi & quyền PRO";
       }
       if (sessionEmail) {
@@ -13282,8 +13305,8 @@
       }
       if (sessionPlan) {
         sessionPlan.textContent = isPro
-          ? "Tài khoản VIP PRO • Đã mở khóa toàn bộ kho đề & Sổ lỗi"
-          : "Tài khoản FREE • Mở khóa 1 Đề Full xoay tua mỗi 14 ngày";
+          ? "Tài khoản PRO • Đã mở khóa toàn bộ kho đề & Sổ lỗi"
+          : "Tài khoản FREE • Đề số 01 cố định + 1 Đề xoay tua mỗi 14 ngày";
       }
     }
 
