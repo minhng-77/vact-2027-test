@@ -4014,11 +4014,25 @@
         <!-- Scrollable Body -->
         <div class="p-4 sm:p-6 overflow-y-auto thin-scroll space-y-4">
           <!-- STATE A: ĐANG TẠO ĐƠN / LỖI -->
-          <div id="vietqr-loading-view" class="hidden py-10 text-center space-y-2.5">
-            <div class="w-9 h-9 mx-auto rounded-full border-4 border-brand-100 border-t-brand-700 animate-spin"></div>
-            <p id="vietqr-loading-text" class="text-xs sm:text-sm font-semibold text-slate-600">
+          <div id="vietqr-loading-view" class="hidden py-8 text-center space-y-3">
+            <div id="vietqr-loading-spinner" class="w-9 h-9 mx-auto rounded-full border-4 border-brand-100 border-t-brand-700 animate-spin"></div>
+            <div id="vietqr-error-icon" class="hidden w-12 h-12 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </div>
+            <p id="vietqr-loading-text" class="text-xs sm:text-sm font-semibold text-slate-600 max-w-md mx-auto leading-relaxed">
               Đang khởi tạo mã VietQR thanh toán tự động…
             </p>
+            <div id="vietqr-error-actions" class="hidden pt-1">
+              <button
+                id="btn-vietqr-retry"
+                type="button"
+                class="px-5 py-2 min-h-[38px] rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition cursor-pointer"
+              >
+                Thử lại
+              </button>
+            </div>
           </div>
 
           <!-- STATE B: THANH TOÁN VIETQR (2 CỘT DESKTOP, 1 CỘT MOBILE) -->
@@ -4107,7 +4121,9 @@
             </div>
 
             <!-- Phần dự phòng thu gọn: Nhập mã kích hoạt thủ công -->
-            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+          </div>
+
+          <div id="vietqr-footer-fallback" class="pt-3 border-t border-slate-100 space-y-2.5">
               <button
                 id="btn-toggle-manual-code"
                 type="button"
@@ -4143,7 +4159,6 @@
                 <a href="mailto:hotro.vactlab@gmail.com" class="font-semibold text-brand-700 hover:underline">hotro.vactlab@gmail.com</a>
                 để được kích hoạt ngay.
               </p>
-            </div>
           </div>
 
           <!-- STATE C: KÍCH HOẠT PRO THÀNH CÔNG -->
@@ -10324,10 +10339,12 @@
 
       const loadView = document.getElementById("vietqr-loading-view");
       const checkView = document.getElementById("vietqr-checkout-view");
+      const footerFallback = document.getElementById("vietqr-footer-fallback");
       const succView = document.getElementById("vietqr-success-view");
       const succTitle = document.getElementById("vietqr-success-title");
       if (loadView) loadView.classList.add("hidden");
       if (checkView) checkView.classList.add("hidden");
+      if (footerFallback) footerFallback.classList.add("hidden");
       if (succView) succView.classList.remove("hidden");
       if (succTitle) {
         succTitle.textContent = alreadyPro
@@ -10409,10 +10426,21 @@
 
       const modal = document.getElementById("vietqr-payment-modal");
       const loadView = document.getElementById("vietqr-loading-view");
+      const loadSpinner = document.getElementById("vietqr-loading-spinner");
+      const errIcon = document.getElementById("vietqr-error-icon");
+      const errActions = document.getElementById("vietqr-error-actions");
       const loadText = document.getElementById("vietqr-loading-text");
       const checkView = document.getElementById("vietqr-checkout-view");
+      const footerFallback = document.getElementById("vietqr-footer-fallback");
       const succView = document.getElementById("vietqr-success-view");
       if (!modal) return;
+
+      const showVietQrErrorState = (msg) => {
+        if (loadSpinner) loadSpinner.classList.add("hidden");
+        if (errIcon) errIcon.classList.remove("hidden");
+        if (errActions) errActions.classList.remove("hidden");
+        if (loadText) loadText.textContent = msg;
+      };
 
       // Dọn trạng thái cũ & mở modal
       stopVietQrPolling();
@@ -10432,21 +10460,23 @@
       }
 
       if (loadView) loadView.classList.remove("hidden");
+      if (loadSpinner) loadSpinner.classList.remove("hidden");
+      if (errIcon) errIcon.classList.add("hidden");
+      if (errActions) errActions.classList.add("hidden");
       if (loadText) loadText.textContent = "Đang khởi tạo mã VietQR thanh toán tự động…";
       if (checkView) checkView.classList.add("hidden");
+      if (footerFallback) footerFallback.classList.remove("hidden");
       if (succView) succView.classList.add("hidden");
 
       const sb = window.VACT_SUPABASE;
       if (!sb || typeof sb.getOrCreatePaymentOrder !== "function") {
-        if (loadText) loadText.textContent = "Không thể kết nối máy chủ thanh toán. Vui lòng thử lại sau.";
+        showVietQrErrorState("Không thể kết nối máy chủ thanh toán. Vui lòng thử lại sau.");
         return;
       }
 
       const res = await sb.getOrCreatePaymentOrder(VACT_PAYMENT_CONFIG.amount);
       if (!res || !res.ok || !res.order || !res.order.order_code) {
-        if (loadText) {
-          loadText.textContent = (res && res.error) || "Không thể khởi tạo đơn thanh toán. Vui lòng thử lại.";
-        }
+        showVietQrErrorState((res && res.error) || "Không thể khởi tạo đơn thanh toán. Vui lòng thử lại.");
         return;
       }
 
@@ -10485,6 +10515,7 @@
     (function initVietQrPaymentModal() {
       const modal = document.getElementById("vietqr-payment-modal");
       const btnClose = document.getElementById("btn-close-vietqr-modal");
+      const btnRetry = document.getElementById("btn-vietqr-retry");
       const btnCopyAcc = document.getElementById("btn-copy-vietqr-acc");
       const btnCopyCode = document.getElementById("btn-copy-vietqr-code");
       const btnCheckNow = document.getElementById("btn-vietqr-check-now");
@@ -10496,6 +10527,7 @@
       const manualFb = document.getElementById("vietqr-manual-feedback");
 
       if (btnClose) btnClose.addEventListener("click", closeVietQrPaymentModal);
+      if (btnRetry) btnRetry.addEventListener("click", () => openVietQrPaymentModal());
       if (modal) {
         modal.addEventListener("click", (e) => {
           if (e.target === modal) closeVietQrPaymentModal();
