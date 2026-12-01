@@ -363,14 +363,28 @@
     const packs = [];
     const seenIds = new Set();
 
+    const extractPackOrder = (packId, meta, fallback) => {
+      if (meta && Number.isFinite(Number(meta.packOrder)) && Number(meta.packOrder) > 0) {
+        return Math.round(Number(meta.packOrder));
+      }
+      const m = String(packId || "").match(/(\d+)/);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+      return fallback;
+    };
+
     const v2 = getV2Bank();
     if (v2 && Array.isArray(v2.UNITS) && v2.UNITS.length > 0) {
       const pack1Id = (v2.meta && v2.meta.packId) || "pack-01";
+      const meta1 = v2.meta || { name: "V-ACT 2027 — Bộ gốc 01" };
       seenIds.add(pack1Id);
       packs.push({
         packId: pack1Id,
         packIndex: 0,
-        meta: v2.meta || { name: "V-ACT 2027 — Bộ gốc 01" },
+        packOrder: extractPackOrder(pack1Id, meta1, 1),
+        meta: meta1,
         units: v2.UNITS
       });
     }
@@ -381,13 +395,20 @@
       const pid = pack.packId || `pack-${String(packs.length + 1).padStart(2, "0")}`;
       if (seenIds.has(pid)) continue;
       seenIds.add(pid);
+      const pMeta = pack.meta || { name: `V-ACT 2027 — ${pid}` };
       packs.push({
         packId: pid,
         packIndex: packs.length,
-        meta: pack.meta || { name: `V-ACT 2027 — ${pid}` },
+        packOrder: extractPackOrder(pid, pMeta, packs.length + 1),
+        meta: pMeta,
         units: pack.UNITS
       });
     }
+
+    packs.sort((a, b) => a.packOrder - b.packOrder);
+    packs.forEach((p, idx) => {
+      p.packIndex = idx;
+    });
 
     return packs;
   }
@@ -470,7 +491,11 @@
     let prevSlotChoices = null;
 
     for (let examIndex = 0; examIndex < totalExams; examIndex += 1) {
-      const examNum = examIndex + 1;
+      const sourcePack = examIndex < packCount ? packs[examIndex] : null;
+      const examNum =
+        sourcePack && Number.isFinite(sourcePack.packOrder) && sourcePack.packOrder > 0
+          ? sourcePack.packOrder
+          : examIndex + 1;
       const padded = String(examNum).padStart(2, "0");
       const id = `vact-2027-de-${padded}`;
       const code = `ĐỀ SỐ ${padded}`;
@@ -479,9 +504,8 @@
       const pickedUnits = [];
       const currentSlotChoices = [];
 
-      if (examIndex < packCount) {
+      if (sourcePack) {
         // Đề độc lập: lấy trọn bộ 120 câu nguyên bản của gói gốc tương ứng theo đúng thứ tự 68 khe
-        const sourcePack = packs[examIndex];
         const packSlotMap = new Map();
         for (const u of sourcePack.units) {
           if (!packSlotMap.has(u.slot)) packSlotMap.set(u.slot, u);
@@ -500,6 +524,7 @@
           id,
           code,
           title,
+          packOrder: examNum,
           description: `Trọn bộ 120 câu nguyên bản từ Bộ gốc ${padded} đã kiểm định chuẩn ĐHQG-HCM: 60 Ngôn ngữ, 30 Toán học, 30 Tư duy khoa học.`,
           officialQuestions: 120,
           officialMinutes: 150,
@@ -737,7 +762,8 @@
       const sliced = fullQuestions
         .slice(cfg.rangeStart, cfg.rangeEnd)
         .map((q, idx) => ({ ...q, number: idx + 1 }));
-      const padded = String(examIndex + 1).padStart(2, "0");
+      const examOrder = Number.isFinite(exam.packOrder) && exam.packOrder > 0 ? exam.packOrder : examIndex + 1;
+      const padded = String(examOrder).padStart(2, "0");
 
       return {
         id: `${exam.id}-${cfg.key}`,
