@@ -763,13 +763,6 @@
               Hồ sơ cá nhân
             </h1>
           </div>
-          <button
-            id="btn-focused-topbar-switch"
-            type="button"
-            class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs sm:text-[13px] font-semibold text-slate-600 hover:text-brand-900 hover:bg-slate-100 transition cursor-pointer shrink-0 whitespace-nowrap"
-          >
-            Cài đặt
-          </button>
         </div>
       </div>
     </nav>
@@ -4494,39 +4487,28 @@
          ========================================================= -->
     <div
       id="settings-modal"
-      class="hidden flex-1 w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-7"
+      class="hidden flex-1 w-full px-3 sm:px-5 lg:px-6 py-4 sm:py-5"
       role="region"
       aria-labelledby="settings-modal-title"
     >
-      <div class="max-w-6xl mx-auto">
-        <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden md:grid md:grid-cols-[288px_minmax(0,1fr)] md:min-h-[600px]">
+      <div class="max-w-5xl mx-auto">
+        <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden md:grid md:grid-cols-[272px_minmax(0,1fr)] md:min-h-[500px]">
 
           <!-- ===================================================
-               CỘT TRÁI: SIDEBAR CÀI ĐẶT (STICKY TRÊN DESKTOP)
+               CỘT TRÁI: SIDEBAR CÀI ĐẶT
                =================================================== -->
           <aside
             id="settings-sidebar"
-            class="border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/60 p-4 sm:p-5"
+            class="border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/60 p-4"
             aria-label="Danh mục cài đặt"
           >
-            <div class="md:sticky md:top-20 space-y-4">
-              <!-- Tiêu đề Sidebar + Nút đóng gọn -->
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <h2 id="settings-modal-title" class="text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
-                    Cài đặt
-                  </h2>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Tùy chỉnh giao diện, tài khoản &amp; phản hồi</p>
-                </div>
-                <button
-                  id="btn-close-settings-x"
-                  type="button"
-                  aria-label="Đóng cài đặt"
-                  title="Đóng cài đặt"
-                  class="hidden md:inline-flex w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
-                >
-                  ✕
-                </button>
+            <div class="space-y-3.5">
+              <!-- Tiêu đề Sidebar -->
+              <div>
+                <h2 id="settings-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                  Cài đặt
+                </h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">Tùy chỉnh giao diện, tài khoản &amp; phản hồi</p>
               </div>
 
               <!-- Ô tìm kiếm cài đặt (lọc tức thì có dấu / không dấu) -->
@@ -5017,19 +4999,12 @@
 
               <!-- Tài khoản đã đăng nhập -->
               <div data-settings-auth="user" class="hidden space-y-4">
-                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
                   <div class="min-w-0">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Đang đăng nhập với</div>
                     <div id="settings-session-email" class="text-sm sm:text-base font-extrabold text-slate-900 truncate mt-0.5">Tài khoản VACTLab</div>
                     <div id="settings-session-plan" class="text-xs text-slate-500 mt-0.5">Gói FREE</div>
                   </div>
-                  <button
-                    type="button"
-                    onclick="navigateTo('#/ho-so')"
-                    class="w-full sm:w-auto px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer shrink-0"
-                  >
-                    Mở Hồ sơ cá nhân →
-                  </button>
                 </div>
 
                 <button
@@ -5684,7 +5659,6 @@
       navbarFocusedRow: document.getElementById("navbar-focused-row"),
       btnFocusedTopbarBack: document.getElementById("btn-focused-topbar-back"),
       focusedTopbarTitle: document.getElementById("focused-topbar-title"),
-      btnFocusedTopbarSwitch: document.getElementById("btn-focused-topbar-switch"),
       navTabsBar: document.getElementById("nav-tabs-bar"),
       btnHeaderThemeToggle: document.getElementById("btn-header-theme-toggle"),
       headerThemeIconMoon: document.getElementById("header-theme-icon-moon"),
@@ -5709,7 +5683,6 @@
       btnOpenProfile: document.getElementById("btn-open-profile"),
       btnOpenSettings: document.getElementById("btn-open-settings"),
       settingsModal: document.getElementById("settings-modal"),
-      btnCloseSettingsX: document.getElementById("btn-close-settings-x"),
       headerUserAvatar: document.getElementById("header-user-avatar"),
       headerUserName: document.getElementById("header-user-name"),
       headerPlanBadge: document.getElementById("header-plan-badge"),
@@ -6182,20 +6155,6 @@
         if (el.navbarFocusedRow) el.navbarFocusedRow.classList.remove("hidden");
         if (el.focusedTopbarTitle) {
           el.focusedTopbarTitle.textContent = activeScreen === "profile" ? "Hồ sơ cá nhân" : "Cài đặt";
-        }
-        if (el.btnFocusedTopbarSwitch) {
-          if (activeScreen === "profile") {
-            el.btnFocusedTopbarSwitch.textContent = "Cài đặt";
-            el.btnFocusedTopbarSwitch.dataset.targetRoute = "#/cai-dat";
-            el.btnFocusedTopbarSwitch.classList.remove("hidden");
-          } else if (isLoggedIn) {
-            el.btnFocusedTopbarSwitch.textContent = "Hồ sơ";
-            el.btnFocusedTopbarSwitch.dataset.targetRoute = "#/ho-so";
-            el.btnFocusedTopbarSwitch.classList.remove("hidden");
-          } else {
-            el.btnFocusedTopbarSwitch.dataset.targetRoute = "";
-            el.btnFocusedTopbarSwitch.classList.add("hidden");
-          }
         }
         return;
       }
@@ -11508,12 +11467,6 @@
         } else {
           navigateTo(getFocusedBackRoute());
         }
-      });
-    }
-    if (el.btnFocusedTopbarSwitch) {
-      el.btnFocusedTopbarSwitch.addEventListener("click", () => {
-        const target = el.btnFocusedTopbarSwitch.dataset.targetRoute;
-        if (target) navigateTo(target);
       });
     }
 
