@@ -489,7 +489,7 @@
          ========================================================= -->
     <nav id="main-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5">
-        <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2.5 gap-x-3 xl:gap-x-6">
+        <div id="navbar-default-row" class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2.5 gap-x-3 xl:gap-x-6">
           <!-- Left: VACTLab Geometric Brand (Click to open Home Landing Page) -->
           <div
             id="brand-logo-home"
@@ -698,6 +698,31 @@
               </svg>
             </button>
           </div>
+        </div>
+
+        <!-- Focused Topbar: chỉ hiển thị ở #/ho-so và #/cai-dat (ẩn hoàn toàn 5 Tab & các nút chức năng thừa) -->
+        <div id="navbar-focused-row" class="hidden flex items-center justify-between gap-3 min-h-[40px]">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <button
+              id="btn-focused-topbar-back"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm transition cursor-pointer shrink-0 whitespace-nowrap"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Quay lại</span>
+            </button>
+            <span class="h-5 w-px bg-slate-200 shrink-0" aria-hidden="true"></span>
+            <h1 id="focused-topbar-title" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
+              Hồ sơ cá nhân
+            </h1>
+          </div>
+          <button
+            id="btn-focused-topbar-switch"
+            type="button"
+            class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs sm:text-[13px] font-semibold text-slate-600 hover:text-brand-900 hover:bg-slate-100 transition cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            Cài đặt
+          </button>
         </div>
       </div>
     </nav>
@@ -3865,18 +3890,7 @@
       role="region"
       aria-labelledby="profile-modal-title"
     >
-      <div class="max-w-3xl mx-auto space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            id="btn-profile-page-back"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer"
-          >
-            <span aria-hidden="true">←</span>
-            <span>Quay lại</span>
-          </button>
-          <span class="text-xs font-semibold text-slate-500">Hồ sơ &amp; Lịch sử học tập</span>
-        </div>
+      <div class="max-w-3xl mx-auto">
       <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
         <!-- Academic Identity Header Banner -->
         <div class="bg-brand-950 text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 shrink-0">
@@ -4437,18 +4451,7 @@
       role="region"
       aria-labelledby="settings-modal-title"
     >
-      <div class="max-w-2xl mx-auto space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            id="btn-settings-page-back"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer"
-          >
-            <span aria-hidden="true">←</span>
-            <span>Quay lại</span>
-          </button>
-          <span class="text-xs font-semibold text-slate-500">Cài đặt hệ thống &amp; Tài khoản</span>
-        </div>
+      <div class="max-w-3xl mx-auto">
       <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
         <!-- Modal Header -->
         <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-slate-100 shrink-0">
@@ -5327,6 +5330,11 @@
     // =========================================================
     const el = {
       mainNavbar: document.getElementById("main-navbar"),
+      navbarDefaultRow: document.getElementById("navbar-default-row"),
+      navbarFocusedRow: document.getElementById("navbar-focused-row"),
+      btnFocusedTopbarBack: document.getElementById("btn-focused-topbar-back"),
+      focusedTopbarTitle: document.getElementById("focused-topbar-title"),
+      btnFocusedTopbarSwitch: document.getElementById("btn-focused-topbar-switch"),
       navTabsBar: document.getElementById("nav-tabs-bar"),
       btnHeaderThemeToggle: document.getElementById("btn-header-theme-toggle"),
       headerThemeIconMoon: document.getElementById("header-theme-icon-moon"),
@@ -5334,8 +5342,6 @@
       btnHomeNavQuick: document.getElementById("btn-home-nav-quick"),
       btnHomeNavEnter: document.getElementById("btn-home-nav-enter"),
       btnAuthNavHome: document.getElementById("btn-auth-nav-home"),
-      btnProfilePageBack: document.getElementById("btn-profile-page-back"),
-      btnSettingsPageBack: document.getElementById("btn-settings-page-back"),
       trustInfoStrip: document.getElementById("trust-info-strip"),
       mainFooter: document.getElementById("main-footer"),
       btnFooterZalo: document.getElementById("btn-footer-zalo"),
@@ -5815,11 +5821,37 @@
       if (el.headerThemeIconSun) el.headerThemeIconSun.classList.toggle("hidden", !isDark);
     }
 
-    /** Đồng bộ thanh Header theo từng nhánh màn hình: Trang chủ tối giản, Trang Đăng nhập, 5 Tab + Hồ sơ/Cài đặt, Phòng thi */
+    /** Đồng bộ thanh Header theo từng nhánh màn hình: Trang chủ tối giản, Trang Đăng nhập, Chế độ tập trung (Hồ sơ/Cài đặt), 5 Tab, Phòng thi */
     function syncHeaderMode(screenName) {
       const activeScreen = screenName || state.currentScreen || "home";
       const isLoggedIn = Boolean(state.user);
       syncHeaderThemeIcon();
+
+      if (activeScreen === "profile" || activeScreen === "settings") {
+        if (el.navbarDefaultRow) el.navbarDefaultRow.classList.add("hidden");
+        if (el.navbarFocusedRow) el.navbarFocusedRow.classList.remove("hidden");
+        if (el.focusedTopbarTitle) {
+          el.focusedTopbarTitle.textContent = activeScreen === "profile" ? "Hồ sơ cá nhân" : "Cài đặt";
+        }
+        if (el.btnFocusedTopbarSwitch) {
+          if (activeScreen === "profile") {
+            el.btnFocusedTopbarSwitch.textContent = "Cài đặt";
+            el.btnFocusedTopbarSwitch.dataset.targetRoute = "#/cai-dat";
+            el.btnFocusedTopbarSwitch.classList.remove("hidden");
+          } else if (isLoggedIn) {
+            el.btnFocusedTopbarSwitch.textContent = "Hồ sơ";
+            el.btnFocusedTopbarSwitch.dataset.targetRoute = "#/ho-so";
+            el.btnFocusedTopbarSwitch.classList.remove("hidden");
+          } else {
+            el.btnFocusedTopbarSwitch.dataset.targetRoute = "";
+            el.btnFocusedTopbarSwitch.classList.add("hidden");
+          }
+        }
+        return;
+      }
+
+      if (el.navbarDefaultRow) el.navbarDefaultRow.classList.remove("hidden");
+      if (el.navbarFocusedRow) el.navbarFocusedRow.classList.add("hidden");
 
       if (activeScreen === "home") {
         if (el.navTabsBar) el.navTabsBar.classList.add("hidden");
@@ -5845,7 +5877,7 @@
         return;
       }
 
-      // 5 Tab chính, Hồ sơ (#/ho-so), Cài đặt (#/cai-dat) và Màn hình kết quả
+      // 5 Tab chính và Màn hình kết quả
       if (el.navTabsBar) el.navTabsBar.classList.remove("hidden");
       if (el.btnHeaderThemeToggle) el.btnHeaderThemeToggle.classList.add("hidden");
       if (el.btnAuthNavHome) el.btnAuthNavHome.classList.add("hidden");
@@ -5875,7 +5907,7 @@
         el.mainNavbar.classList.add("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.add("hidden");
-      } else if (screenName === "result" || screenName === "auth") {
+      } else if (screenName === "result" || screenName === "auth" || screenName === "profile" || screenName === "settings") {
         el.mainNavbar.classList.remove("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.remove("hidden");
@@ -6033,6 +6065,25 @@
       }
     }
 
+    /** Kiểm tra xem đường dẫn có thuộc nhóm màn hình học tập chính hay không */
+    function isMainLearningRoute(path) {
+      return (
+        path === "/" ||
+        path === "" ||
+        path === "/test-nhanh" ||
+        /^\/phong-de(?:\/trang-\d+)?$/.test(path) ||
+        path === "/dau-truong" ||
+        path === "/so-loi" ||
+        path === "/quy-doi"
+      );
+    }
+
+    /** Đích quay lại thông minh từ #/ho-so và #/cai-dat (tránh lặp qua lại giữa 2 trang) */
+    function getFocusedBackRoute() {
+      if (state.lastMainRoute) return state.lastMainRoute;
+      return state.user ? "#/test-nhanh" : "#/";
+    }
+
     /** Giải mã & hiển thị đúng màn hình tương ứng với đường dẫn #/... */
     function applyHashRoute(rawHash, options = {}) {
       if (_isApplyingHashRoute) return;
@@ -6072,7 +6123,8 @@
         if (path !== "/dang-nhap") {
           state.lastNonAuthRoute = normalized;
         }
-        if (path !== "/ho-so" && path !== "/cai-dat" && path !== "/dang-nhap") {
+        if (isMainLearningRoute(path)) {
+          state.lastMainRoute = normalized;
           state.lastAppRoute = normalized;
         }
 
@@ -7782,7 +7834,7 @@
     function closeProfileModal() {
       setProfileView("dashboard");
       if (state.currentScreen === "profile") {
-        navigateTo(state.lastAppRoute || "#/test-nhanh");
+        navigateTo(getFocusedBackRoute());
       } else if (el.profileModal) {
         el.profileModal.classList.add("hidden");
       }
@@ -11073,11 +11125,22 @@
     if (el.btnAuthNavHome) {
       el.btnAuthNavHome.addEventListener("click", () => navigateTo("#/"));
     }
-    if (el.btnProfilePageBack) {
-      el.btnProfilePageBack.addEventListener("click", closeProfileModal);
+    if (el.btnFocusedTopbarBack) {
+      el.btnFocusedTopbarBack.addEventListener("click", () => {
+        if (state.currentScreen === "profile") {
+          closeProfileModal();
+        } else if (state.currentScreen === "settings") {
+          closeSettingsModal();
+        } else {
+          navigateTo(getFocusedBackRoute());
+        }
+      });
     }
-    if (el.btnSettingsPageBack) {
-      el.btnSettingsPageBack.addEventListener("click", closeSettingsModal);
+    if (el.btnFocusedTopbarSwitch) {
+      el.btnFocusedTopbarSwitch.addEventListener("click", () => {
+        const target = el.btnFocusedTopbarSwitch.dataset.targetRoute;
+        if (target) navigateTo(target);
+      });
     }
 
     // Sự kiện Tài khoản (Header + Trang Đăng nhập / Đăng ký / Quên mật khẩu)
@@ -12825,7 +12888,7 @@
 
     function closeSettingsModal() {
       if (state.currentScreen === "settings") {
-        navigateTo(state.lastAppRoute || "#/test-nhanh");
+        navigateTo(getFocusedBackRoute());
       } else if (el.settingsModal) {
         el.settingsModal.classList.add("hidden");
       }
