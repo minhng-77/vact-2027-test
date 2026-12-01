@@ -1898,7 +1898,7 @@
          MÀN HÌNH 1B: TAB PHÒNG LUYỆN ĐỀ V-ACT 120 CÂU (PRO)
          ========================================================= -->
     <section id="screen-vact" class="hidden flex-1 px-3.5 py-4 sm:px-5 lg:px-6 sm:py-5">
-      <div class="max-w-6xl mx-auto space-y-4">
+      <div class="max-w-6xl mx-auto space-y-3 sm:space-y-4">
 
         <!-- TẦNG 1: 2 CỘT GỌN (TRÁI: PHÒNG LUYỆN ĐỀ + TRẠNG THÁI PRO | PHẢI: TẠO ĐỀ NGẪU NHIÊN) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-stretch">
@@ -1982,58 +1982,6 @@
               </svg>
               <span id="btn-random-vact-label">Tạo đề ngẫu nhiên</span>
             </button>
-          </div>
-        </div>
-
-        <!-- GUEST PROMPT CARD (Hiển thị khi chưa đăng nhập) -->
-        <div id="vact-guest-card" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <div class="md:col-span-7 space-y-2.5">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-900 text-xs font-semibold">
-                Yêu cầu đăng nhập tài khoản
-              </div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">
-                Đăng nhập hoặc tạo tài khoản miễn phí để truy cập Phòng Đề
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Hệ thống quản lý quyền mở khóa PRO và lịch sử điểm thi trực tiếp theo tài khoản cá nhân, giúp bạn luyện tập xuyên suốt trên cả máy tính lẫn điện thoại mà không lo mất dữ liệu.
-              </p>
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5">
-                <button
-                  id="btn-vact-open-login"
-                  type="button"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
-                >
-                  <span>Đăng nhập / Tạo tài khoản</span>
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </button>
-                <button
-                  id="btn-zalo-guide-guest"
-                  type="button"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
-                >
-                  <span>Tìm hiểu quyền lợi &amp; mã PRO</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="md:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2 text-xs text-slate-700">
-              <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">Quyền lợi tài khoản V-ACT PRO</div>
-              <div class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Mở khóa toàn bộ kho <strong>Đề chuẩn 120 câu</strong> &amp; <strong>Luyện Từng Phần 30 câu</strong> bám sát ma trận ĐHQG-HCM.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Tạo không giới hạn <strong>Đề ngẫu nhiên chuẩn 68 khe</strong>, <strong>Test nhanh 20 câu ngẫu nhiên</strong> &amp; <strong>Luyện vá Sổ lỗi cá nhân hóa</strong>.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Kích hoạt 1 lần duy nhất — gắn vĩnh viễn theo tài khoản, lưu lịch sử &amp; biểu đồ điểm.</span>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -6311,9 +6259,6 @@
       quickProRandomBadge: document.getElementById("quick-pro-random-badge"),
 
       // Phòng Luyện Đề V-ACT (Full Đề & Luyện Từng Phần)
-      vactGuestCard: document.getElementById("vact-guest-card"),
-      btnVactOpenLogin: document.getElementById("btn-vact-open-login"),
-      btnZaloGuideGuest: document.getElementById("btn-zalo-guide-guest"),
       vactLockCard: document.getElementById("vact-lock-card"),
       lockCardUserEmail: document.getElementById("lock-card-user-email"),
       vactUnlockedBanner: document.getElementById("vact-unlocked-banner"),
@@ -9581,7 +9526,6 @@
           el.navMistakesProBadge.className =
             "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
         }
-        el.vactGuestCard.classList.remove("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
         if (headerUpgradeBtn) headerUpgradeBtn.classList.remove("hidden");
@@ -9594,7 +9538,6 @@
           el.navMistakesProBadge.className =
             "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0";
         }
-        el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.add("hidden");
         el.vactUnlockedBanner.classList.remove("hidden");
         el.proAccountEmail.textContent = state.profile.email || "";
@@ -9611,7 +9554,6 @@
           el.navMistakesProBadge.className =
             "hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold uppercase shrink-0";
         }
-        el.vactGuestCard.classList.add("hidden");
         el.vactLockCard.classList.remove("hidden");
         el.vactUnlockedBanner.classList.add("hidden");
         el.lockCardUserEmail.textContent = state.profile.email || "";
@@ -11732,8 +11674,6 @@
         handleUnlockSubmit();
       }
     });
-    el.btnVactOpenLogin.addEventListener("click", () => openAuthModal("login"));
-    el.btnZaloGuideGuest.addEventListener("click", openZaloGuideModal);
     el.btnStartRandomVact.addEventListener("click", startRandomVactExam);
 
     function notifyUpcomingExam(paddedNum) {
@@ -15296,7 +15236,7 @@
         });
       }
 
-      // 4. Nút CTA Gói PRO 49k -> chuyển sang Phòng Đề và cuộn tới hộp kích hoạt PRO
+      // 4. Nút CTA Gói PRO 49k -> chuyển sang Phòng Đề và mở/cuộn tới hộp kích hoạt PRO
       const btnHomePro = document.getElementById("btn-home-pro-cta");
       if (btnHomePro) {
         btnHomePro.addEventListener("click", () => {
@@ -15304,11 +15244,10 @@
           const isPro = Boolean(state.profile && state.profile.is_pro);
           if (!isPro) {
             setTimeout(() => {
-              const targetCard =
-                (el.vactLockCard && !el.vactLockCard.classList.contains("hidden") && el.vactLockCard) ||
-                (el.vactGuestCard && !el.vactGuestCard.classList.contains("hidden") && el.vactGuestCard);
-              if (targetCard && typeof targetCard.scrollIntoView === "function") {
-                targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+              if (el.vactLockCard && !el.vactLockCard.classList.contains("hidden") && typeof el.vactLockCard.scrollIntoView === "function") {
+                el.vactLockCard.scrollIntoView({ behavior: "smooth", block: "center" });
+              } else {
+                promptUnlockFocus();
               }
             }, 120);
           }
