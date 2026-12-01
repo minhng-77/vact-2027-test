@@ -545,6 +545,25 @@
       border-color: rgba(148, 163, 184, 0.22) !important;
       box-shadow: 0 20px 35px -18px rgba(2, 6, 23, 0.7) !important;
     }
+    /* Thẻ khóa PRO trong Tab Sổ lỗi (Light & Dark Mode) */
+    .mistakes-pro-lock-card {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border-color: #CBD5E1;
+    }
+    html.dark .mistakes-pro-lock-card {
+      background: linear-gradient(180deg, #111C33 0%, rgba(15, 23, 42, 0.94) 100%) !important;
+      border-color: rgba(59, 130, 246, 0.35) !important;
+    }
+    html.dark .mistakes-pro-lock-card .mistakes-lock-title {
+      color: #F8FAFC !important;
+    }
+    html.dark .mistakes-pro-lock-card .mistakes-lock-desc {
+      color: #CBD5E1 !important;
+    }
+    html.dark .mistakes-pro-lock-card .mistakes-lock-skeleton {
+      background-color: rgba(30, 41, 59, 0.72) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+    }
   </style>
 </head>
 
@@ -2355,8 +2374,16 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div>
-                <h2 class="text-base font-bold text-slate-900">Danh sách câu sai đang tồn đọng</h2>
-                <p class="text-xs text-slate-500">Bấm vào từng câu để làm lại và xem giải thích • Xác nhận "Đã hiểu" khi đã nắm chắc để dọn sạch Sổ lỗi</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base font-bold text-slate-900">Danh sách câu sai đang tồn đọng</h2>
+                  <span
+                    id="mistakes-list-pro-badge"
+                    class="hidden inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider shrink-0"
+                  >
+                    PRO
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng câu để làm lại và xem giải thích • Xác nhận "Đã hiểu" khi đã nắm chắc để dọn sạch Sổ lỗi</p>
               </div>
               <span id="mistakes-list-summary" class="text-xs font-semibold text-slate-500 tabular-nums"></span>
             </div>
@@ -12700,13 +12727,130 @@
       }
     }
 
+    function renderMistakesPendingLockCard({ isLoggedIn, pendingCount }) {
+      const count = Math.max(0, Number(pendingCount) || 0);
+      let titleText = "";
+      let descText = "";
+      let actionsHtml = "";
+
+      if (!isLoggedIn) {
+        titleText = "Danh sách câu sai tương tác dành riêng cho tài khoản PRO";
+        descText =
+          "Đăng nhập tài khoản PRO để xem chi tiết từng câu làm sai, làm lại ngay tại chỗ kèm lời giải chi tiết và theo dõi tiến độ vá lỗi.";
+        actionsHtml = `
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-1">
+            <button
+              type="button"
+              data-action="mistakes-guest-login"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+            >
+              Đăng nhập
+            </button>
+            <button
+              type="button"
+              data-action="mistakes-unlock-pro"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Tìm hiểu gói PRO →
+            </button>
+          </div>
+        `;
+      } else if (count > 0) {
+        titleText = `Bạn đang có ${count} câu sai chờ ôn lại — Mở khóa bằng tài khoản PRO`;
+        descText =
+          "Hệ thống đã tự động gom toàn bộ câu làm sai của bạn vào Sổ lỗi. Nâng cấp PRO (49.000đ — mở khóa 1 lần) để mở xem từng câu sai, làm lại ngay tại chỗ, đọc lời giải chi tiết và đánh dấu 'Đã hiểu' dọn sạch lỗ hổng.";
+        actionsHtml = `
+          <div class="flex justify-center pt-1">
+            <button
+              type="button"
+              data-action="mistakes-unlock-pro"
+              class="w-full sm:w-auto px-6 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              Mở khóa PRO 49k →
+            </button>
+          </div>
+        `;
+      } else {
+        titleText = "Danh sách câu sai tương tác chỉ dành cho tài khoản PRO";
+        descText =
+          "Nâng cấp PRO (49.000đ) để tự động lưu trữ, xem lại từng câu sai, làm lại trực tiếp kèm lời giải chi tiết và dọn sạch Sổ lỗi sau mỗi lần thi.";
+        actionsHtml = `
+          <div class="flex justify-center pt-1">
+            <button
+              type="button"
+              data-action="mistakes-unlock-pro"
+              class="w-full sm:w-auto px-6 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              Mở khóa PRO 49k →
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mistakes-pro-lock-card relative rounded-2xl border p-5 sm:p-7 overflow-hidden space-y-5">
+          <!-- Khung mô phỏng mờ trang trí (không chứa dữ liệu câu hỏi thật) -->
+          <div class="space-y-2 opacity-45 blur-[1.5px] select-none pointer-events-none" aria-hidden="true">
+            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-3.5 w-16 rounded-full bg-sky-200/80"></span>
+                  <span class="h-3.5 w-14 rounded-full bg-rose-200/80"></span>
+                </div>
+                <div class="h-3 w-3/4 rounded bg-slate-200/90"></div>
+              </div>
+              <span class="h-6 w-16 rounded-lg bg-slate-200/80 shrink-0"></span>
+            </div>
+            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-3.5 w-14 rounded-full bg-indigo-200/80"></span>
+                  <span class="h-3.5 w-12 rounded-full bg-rose-200/80"></span>
+                </div>
+                <div class="h-3 w-2/3 rounded bg-slate-200/90"></div>
+              </div>
+              <span class="h-6 w-16 rounded-lg bg-slate-200/80 shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Nội dung khóa PRO trung tâm -->
+          <div class="max-w-xl mx-auto text-center space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Tính năng PRO</span>
+            </div>
+            <h3 class="mistakes-lock-title text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              ${titleText}
+            </h3>
+            <p class="mistakes-lock-desc text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ${descText}
+            </p>
+            ${actionsHtml}
+          </div>
+        </div>
+      `;
+    }
+
     function renderMistakesTabUI() {
       const isLoggedIn = Boolean(state.user && state.profile);
       const isPro = Boolean(isLoggedIn && state.profile.is_pro);
 
       if (el.mistakesGuestCard) el.mistakesGuestCard.classList.toggle("hidden", isLoggedIn);
       if (el.mistakesDashboard) el.mistakesDashboard.classList.toggle("hidden", !isLoggedIn);
-      if (!isLoggedIn) return;
+      if (!isLoggedIn) {
+        mistakesState.expandedQid = null;
+        mistakesState.inlineAnswers = {};
+        const proBadge = document.getElementById("mistakes-list-pro-badge");
+        if (proBadge) proBadge.classList.remove("hidden");
+        if (el.mistakesListSummary) el.mistakesListSummary.textContent = "Tính năng PRO";
+        if (el.mistakesLoadMoreWrap) el.mistakesLoadMoreWrap.classList.add("hidden");
+        if (el.mistakesPendingList) {
+          el.mistakesPendingList.innerHTML = renderMistakesPendingLockCard({ isLoggedIn: false, pendingCount: 0 });
+        }
+        return;
+      }
 
       const bank = window.VACT_BANK;
       if (!bank || typeof bank.getMistakeAnalytics !== "function") return;
@@ -12832,7 +12976,24 @@
         }
       }
 
-      // 4. Danh sách câu sai đang tồn đọng — Thẻ ôn tập tương tác mở xổ trực tiếp (Expandable Practice Card)
+      // 4. Danh sách câu sai đang tồn đọng — Chỉ dành riêng cho tài khoản PRO
+      const listProBadge = document.getElementById("mistakes-list-pro-badge");
+      if (!isPro) {
+        mistakesState.expandedQid = null;
+        mistakesState.inlineAnswers = {};
+        if (listProBadge) listProBadge.classList.remove("hidden");
+        if (el.mistakesListSummary) el.mistakesListSummary.textContent = "Tính năng PRO";
+        if (el.mistakesLoadMoreWrap) el.mistakesLoadMoreWrap.classList.add("hidden");
+        if (el.mistakesPendingList) {
+          el.mistakesPendingList.innerHTML = renderMistakesPendingLockCard({
+            isLoggedIn: true,
+            pendingCount: analytics.pendingCount
+          });
+        }
+        return;
+      }
+
+      if (listProBadge) listProBadge.classList.add("hidden");
       if (el.mistakesListSummary) {
         el.mistakesListSummary.textContent = `Hiển thị ${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`;
       }
@@ -13225,16 +13386,32 @@
       }
       if (el.btnMistakesLoadMore) {
         el.btnMistakesLoadMore.addEventListener("click", () => {
+          if (!state.user || !state.profile || !state.profile.is_pro) return;
           mistakesState.visibleCount += 15;
           renderMistakesTabUI();
         });
       }
       if (el.mistakesPendingList) {
         el.mistakesPendingList.addEventListener("click", async (e) => {
+          const guestLoginBtn = e.target.closest('button[data-action="mistakes-guest-login"]');
+          if (guestLoginBtn) {
+            state.authReturnRoute = "#/so-loi";
+            openAuthModal("login", "Đăng nhập tài khoản PRO để xem và ôn lại danh sách câu sai trong Sổ lỗi.");
+            return;
+          }
+
           const unlockBtn = e.target.closest('button[data-action="mistakes-unlock-pro"]');
           if (unlockBtn) {
             navigateTo("#/phong-de");
             setTimeout(() => promptUnlockFocus(), 120);
+            return;
+          }
+
+          // Guard Clause: chặn kín toàn bộ thao tác tương tác danh sách câu sai nếu chưa phải tài khoản PRO
+          const isPro = Boolean(state.user && state.profile && state.profile.is_pro);
+          if (!isPro) {
+            if (el.mistakesProUpsell) el.mistakesProUpsell.classList.remove("hidden");
+            showCopyToast("Danh sách câu sai tương tác chỉ dành cho tài khoản PRO (49.000đ).", 2600);
             return;
           }
 
@@ -13268,11 +13445,6 @@
 
           const btn = e.target.closest("button[data-resolve-qid]");
           if (!btn) return;
-          if (!state.profile || !state.profile.is_pro) {
-            if (el.mistakesProUpsell) el.mistakesProUpsell.classList.remove("hidden");
-            showCopyToast("Tính năng đánh dấu 'Đã hiểu' và dọn sạch Sổ lỗi dành cho tài khoản PRO (49.000đ).", 2800);
-            return;
-          }
           const qid = btn.dataset.resolveQid;
           if (!qid || !window.VACT_SUPABASE) return;
           btn.disabled = true;
