@@ -279,13 +279,21 @@
     html.dark .text-emerald-700 {
       color: #6EE7B7 !important;
     }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/80,
+    html.dark .bg-blue-50\/70 {
+      background-color: rgba(37, 99, 235, 0.16) !important;
+    }
     html.dark .border-emerald-200,
+    html.dark .border-emerald-200\/90,
     html.dark .border-emerald-200\/80,
     html.dark .border-emerald-300 {
       border-color: rgba(16, 185, 129, 0.35) !important;
     }
     html.dark .bg-amber-50,
-    html.dark .bg-amber-50\/90 {
+    html.dark .bg-amber-50\/90,
+    html.dark .bg-amber-50\/80,
+    html.dark .bg-amber-50\/70 {
       background-color: rgba(245, 158, 11, 0.14) !important;
     }
     html.dark .text-amber-950,
@@ -297,6 +305,29 @@
     html.dark .border-amber-200,
     html.dark .border-amber-300 {
       border-color: rgba(245, 158, 11, 0.35) !important;
+    }
+    /* Banner Đề miễn phí chu kỳ 14 ngày ở chế độ Tối (tương phản cao, không bị gradient sáng ghi đè) */
+    html.dark #vact-rotating-free-banner,
+    html.dark .rotating-free-banner {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.94)) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    html.dark #vact-rotating-free-banner #vact-rotating-free-title,
+    html.dark .rotating-free-banner .rotating-free-title {
+      color: #F8FAFC !important;
+    }
+    html.dark #vact-rotating-free-banner .rotating-free-desc,
+    html.dark .rotating-free-banner .rotating-free-desc {
+      color: #CBD5E1 !important;
+    }
+    html.dark #vact-rotating-free-banner .rotating-free-highlight,
+    html.dark .rotating-free-banner .rotating-free-highlight {
+      color: #6EE7B7 !important;
+    }
+    html.dark #vact-rotating-free-countdown {
+      background-color: rgba(6, 78, 59, 0.55) !important;
+      border-color: rgba(16, 185, 129, 0.4) !important;
+      color: #A7F3D0 !important;
     }
     html.dark .bg-rose-50,
     html.dark .bg-rose-50\/80,
@@ -1703,10 +1734,10 @@
               </div>
             </div>
 
-            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 14 NGÀY -->
+            <!-- BANNER ĐỀ FULL MIỄN PHÍ XOAY TUA 14 NGÀY (CHỈ HIỆN CHO KHÁCH & FREE) -->
             <div
               id="vact-rotating-free-banner"
-              class="hidden rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/80 to-blue-50/80 border border-emerald-200/90 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+              class="rotating-free-banner hidden rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/80 to-blue-50/80 border border-emerald-200/90 p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -1721,11 +1752,11 @@
                     Còn -- ngày • --:--:--
                   </span>
                 </div>
-                <h2 id="vact-rotating-free-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                <h2 id="vact-rotating-free-title" class="rotating-free-title text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                   Đề chuẩn V-ACT 2027
                 </h2>
-                <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  Miễn phí cho tài khoản đã đăng nhập <span class="font-semibold text-slate-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 14 ngày.
+                <p class="rotating-free-desc text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 14 ngày.
                 </p>
               </div>
               <button
@@ -8620,7 +8651,7 @@
       const rotBtn = document.getElementById("btn-start-rotating-free-exam");
       const rotBtnLabel = document.getElementById("btn-start-rotating-free-label");
 
-      if (rotBanner && activeFreeInfo) {
+      if (rotBanner && activeFreeInfo && !isPro) {
         rotBanner.classList.remove("hidden");
         if (rotTitle) rotTitle.textContent = activeFreeInfo.examTitle;
         if (rotBtnLabel) {
@@ -8709,6 +8740,7 @@
             : exam.id === "vact-2027-de-01";
         const isRotatingFree = Boolean(activeFreeExamId && exam.id === activeFreeExamId);
         const isFreeExam = isPermanentFree || isRotatingFree;
+        const showFreeUi = isFreeExam && !isPro;
         const locked = !isFreeExam && !isPro;
 
         const attemptStats = !locked && state.user
@@ -8732,13 +8764,13 @@
               <span>${attemptStats.bestScore1200}/1200</span>
             </span>
           `;
-        } else if (isRotatingFree) {
+        } else if (showFreeUi && isRotatingFree) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px] font-bold">
               ✨ Miễn phí 14 ngày
             </span>
           `;
-        } else if (isPermanentFree) {
+        } else if (showFreeUi && isPermanentFree) {
           rightBadgesHtml = `
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 text-[11px] font-bold">
               ✓ Miễn phí
@@ -8758,25 +8790,25 @@
           : "";
 
         const guestFreeNoteHtml =
-          isFreeExam && !state.user
+          showFreeUi && !state.user
             ? `<p class="text-[11px] text-emerald-700 font-semibold mt-2.5">Cần đăng nhập để làm bài</p>`
             : "";
 
         const cardClass = locked
           ? "bg-slate-50/80 rounded-2xl border border-slate-200/90 opacity-80 hover:opacity-100 hover:border-amber-300 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
-          : isFreeExam
+          : showFreeUi
           ? "bg-white rounded-2xl border-2 border-emerald-300 hover:border-emerald-400 shadow-sm p-5 flex flex-col justify-between gap-4 transition"
           : "bg-white rounded-2xl border border-slate-200 hover:border-brand-600/50 shadow-sm p-5 flex flex-col justify-between gap-4 transition";
 
         const btnClass = locked
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-slate-600 hover:text-amber-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
-          : isFreeExam && !state.user
+          : showFreeUi && !state.user
           ? "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
           : "w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer";
 
         const btnInner = locked
           ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><span>Mở khóa PRO để làm đề này</span>`
-          : isFreeExam && !state.user
+          : showFreeUi && !state.user
           ? `<span>Đăng nhập để làm miễn phí</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`
           : `<span>Bắt đầu làm bài</span><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>`;
 
@@ -8784,7 +8816,7 @@
           <article class="${cardClass}">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-md ${isFreeExam ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-md ${showFreeUi ? "bg-emerald-50 border border-emerald-200 text-emerald-800" : "bg-brand-50 border border-brand-100 text-brand-900"} text-[11px] font-bold tracking-wide tabular-nums">${escapeHtml(exam.code)}</span>
                 ${rightBadgesHtml}
               </div>
               <h3 class="font-bold text-base ${locked ? "text-slate-700" : "text-slate-900"} leading-snug mb-1.5">
