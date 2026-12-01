@@ -2113,6 +2113,10 @@
                 <p class="rotating-free-desc text-xs text-slate-700 leading-relaxed">
                   Miễn phí cho tài khoản đã đăng nhập <span class="rotating-free-highlight font-semibold text-emerald-700">(chấm điểm &amp; đối chiếu đáp án đúng/sai)</span>. Tự động đổi sang đề mới sau mỗi 10 ngày.
                 </p>
+                <p id="vact-rotating-verify-note" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+                  <span aria-hidden="true">⚠</span>
+                  <span>Cần xác thực email để mở làm Đề xoay tua 10 ngày</span>
+                </p>
               </div>
               <button
                 id="btn-start-rotating-free-exam"
@@ -5193,9 +5197,11 @@
 
               <!-- 2. FORM THÔNG TIN CÁ NHÂN & MỤC TIÊU -->
               <form id="form-profile" class="rounded-2xl bg-slate-50/70 border border-slate-200 p-4 sm:p-5 space-y-4">
-                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
                   <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Thông tin cá nhân &amp; Mục tiêu</span>
-                  <span class="text-[11px] text-slate-400">Email tài khoản không thể sửa</span>
+                  <span id="profile-email-header-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+                    ⚠ Chưa xác thực email
+                  </span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -5231,18 +5237,6 @@
                     />
                   </div>
                   <div>
-                    <label for="profile-input-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Email tài khoản <span class="text-[10px] font-normal text-slate-400">(Cố định)</span>
-                    </label>
-                    <input
-                      id="profile-input-email"
-                      type="email"
-                      readonly
-                      disabled
-                      class="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm cursor-not-allowed"
-                    />
-                  </div>
-                  <div>
                     <label for="profile-input-dob" class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày tháng năm sinh</label>
                     <input
                       id="profile-input-dob"
@@ -5261,6 +5255,39 @@
                       <option value="Nữ">Nữ</option>
                       <option value="Khác">Khác</option>
                     </select>
+                  </div>
+
+                  <!-- Email tài khoản + Nút Xác thực email (mở sửa trước khi xác thực, khóa cứng sau khi xác thực) -->
+                  <div class="sm:col-span-2 space-y-1.5">
+                    <label id="profile-email-label" for="profile-input-email" class="block text-xs font-semibold text-slate-700">
+                      Email tài khoản
+                    </label>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <input
+                        id="profile-input-email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="email@example.com"
+                        class="flex-1 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition"
+                      />
+                      <button
+                        id="btn-send-email-verify"
+                        type="button"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0 whitespace-nowrap"
+                      >
+                        <span id="btn-send-email-verify-label">Xác thực email</span>
+                      </button>
+                      <span
+                        id="profile-email-verified-pill"
+                        class="hidden inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[42px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0 whitespace-nowrap"
+                      >
+                        ✓ Đã xác thực
+                      </span>
+                    </div>
+                    <p id="profile-email-hint" class="text-[11px] text-slate-500 leading-relaxed">
+                      Bạn có thể sửa email trước khi xác thực. Xác thực email giúp bảo mật tài khoản, mở khóa <strong class="text-slate-700">Đề xoay tua 10 ngày</strong> và cho phép <strong class="text-slate-700">khôi phục khi quên mật khẩu</strong>. Sau khi xác thực thành công sẽ không thể thay đổi email.
+                    </p>
+                    <p id="profile-email-verify-status" class="hidden text-xs font-semibold leading-relaxed"></p>
                   </div>
                 </div>
 
@@ -5558,24 +5585,62 @@
 
               <!-- Tài khoản đã đăng nhập -->
               <div data-settings-auth="user" class="hidden space-y-4">
-                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Đang đăng nhập với</div>
-                    <div id="settings-session-email" class="text-sm sm:text-base font-extrabold text-slate-900 truncate mt-0.5">Tài khoản VACTLab</div>
-                    <div id="settings-session-plan" class="text-xs text-slate-500 mt-0.5">Gói FREE</div>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Đang đăng nhập với</div>
+                      <div id="settings-session-email" class="text-sm sm:text-base font-extrabold text-slate-900 truncate mt-0.5">Tài khoản VACTLab</div>
+                      <div id="settings-session-plan" class="text-xs text-slate-500 mt-0.5">Gói FREE</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <span
+                        id="settings-session-verify-badge"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold"
+                      >
+                        ⚠ Chưa xác thực email
+                      </span>
+                      <button
+                        id="btn-session-verify-now"
+                        type="button"
+                        data-settings-jump="profile"
+                        class="text-xs font-bold text-brand-700 hover:text-brand-900 hover:underline transition cursor-pointer"
+                      >
+                        Xác thực ngay →
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                <button
-                  id="btn-logout"
-                  type="button"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer"
-                >
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
-                  <span>Đăng xuất khỏi tài khoản</span>
-                </button>
+                <!-- 2 nút hành động quản lý phiên đăng nhập -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                  <button
+                    id="btn-logout-others"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>Đăng xuất khỏi tất cả các thiết bị khác</span>
+                  </button>
+
+                  <button
+                    id="btn-logout"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>Đăng xuất thiết bị này</span>
+                  </button>
+                </div>
+
+                <p id="settings-session-feedback" class="hidden text-xs font-semibold leading-relaxed"></p>
+
+                <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                  Dùng <strong>"Đăng xuất khỏi tất cả các thiết bị khác"</strong> nếu bạn lỡ quên đăng xuất trên máy tính công cộng hoặc nghi ngờ tài khoản bị truy cập trái phép.
+                </p>
               </div>
             </section>
 
@@ -5635,6 +5700,110 @@
         </div>
       </div>
     </div>
+
+    <!-- =========================================================
+         MÀN HÌNH XÁC NHẬN XÁC THỰC EMAIL (#/xac-thuc-email)
+         ========================================================= -->
+    <section
+      id="screen-email-verified"
+      class="hidden flex-1 w-full px-3 sm:px-5 py-8 sm:py-12"
+      aria-labelledby="email-verified-heading"
+    >
+      <div class="max-w-lg mx-auto">
+        <!-- Trạng thái thành công -->
+        <div
+          id="email-verified-success-box"
+          class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-5"
+        >
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200 ring-8 ring-emerald-500/10 flex items-center justify-center text-emerald-600">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <div class="space-y-1.5">
+            <h1 id="email-verified-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Xác thực email thành công!
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Địa chỉ email của bạn đã được xác thực và khóa cố định để bảo vệ tài khoản VACTLab.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold max-w-full">
+            <span aria-hidden="true">✓</span>
+            <span id="email-verified-address" class="truncate">email@example.com</span>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-left space-y-2 text-xs text-slate-700">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Quyền lợi đã kích hoạt</div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Bảo mật tài khoản nâng cao</strong> — khóa cố định email chính chủ.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Mở khóa Đề Full miễn phí xoay tua 10 ngày</strong> trong Phòng Đề.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span><strong>Cho phép khôi phục mật khẩu</strong> qua email khi quên mật khẩu.</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="navigateTo('#/phong-de')"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+            >
+              Vào Phòng Đề ngay →
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('#/cai-dat')"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Xem Cài đặt tài khoản
+            </button>
+          </div>
+        </div>
+
+        <!-- Trạng thái lỗi / Link hết hạn -->
+        <div
+          id="email-verified-error-box"
+          class="hidden bg-white rounded-2xl border border-rose-200 shadow-sm p-6 sm:p-8 text-center space-y-5"
+        >
+          <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 border border-rose-200 ring-8 ring-rose-500/10 flex items-center justify-center text-rose-600">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Liên kết xác thực không hợp lệ hoặc đã hết hạn</h2>
+            <p id="email-verified-error-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Liên kết xác thực email đã hết hạn hoặc đã được sử dụng trước đó. Vui lòng quay lại mục Cài đặt để gửi lại email xác thực mới.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
+            <button
+              id="btn-email-verify-retry-settings"
+              type="button"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+            >
+              Quay lại Cài đặt gửi lại →
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('#/phong-de')"
+              class="px-5 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Về Phòng Đề
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Floating Copy Notification Toast -->
     <div
@@ -5820,7 +5989,7 @@
 
   <!-- Supabase JS SDK v2 + Wrapper -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-client.js?v=20260703-sb4"></script>
+  <script src="./supabase-client.js?v=20261201-sec1"></script>
   <!-- Dữ liệu Tra cứu 112 trường & Khung quy đổi điểm V-ACT 2026 -->
   <script src="./vact-lookup-data.js?v=20260703-sb1"></script>
   <!-- Kho 120 câu hỏi V-ACT 2027 chuẩn hóa theo UNITS & SLOT_BLUEPRINT (Pack 01) -->
@@ -6705,11 +6874,16 @@
       syncHeaderThemeIcon();
       if (typeof syncMobileDrawerState === "function") syncMobileDrawerState();
 
-      if (activeScreen === "profile" || activeScreen === "settings") {
+      if (activeScreen === "profile" || activeScreen === "settings" || activeScreen === "email-verified") {
         if (el.navbarDefaultRow) el.navbarDefaultRow.classList.add("hidden");
         if (el.navbarFocusedRow) el.navbarFocusedRow.classList.remove("hidden");
         if (el.focusedTopbarTitle) {
-          el.focusedTopbarTitle.textContent = activeScreen === "profile" ? "Hồ sơ cá nhân" : "Cài đặt";
+          el.focusedTopbarTitle.textContent =
+            activeScreen === "profile"
+              ? "Hồ sơ cá nhân"
+              : activeScreen === "email-verified"
+              ? "Xác thực email"
+              : "Cài đặt";
         }
         return;
       }
@@ -6766,13 +6940,21 @@
       if (el.authModal) el.authModal.classList.add("hidden");
       if (el.profileModal) el.profileModal.classList.add("hidden");
       if (el.settingsModal) el.settingsModal.classList.add("hidden");
+      const screenEmailVer = document.getElementById("screen-email-verified");
+      if (screenEmailVer) screenEmailVer.classList.add("hidden");
 
       if (screenName === "quiz") {
         if (typeof closeMobileDrawer === "function") closeMobileDrawer(true);
         el.mainNavbar.classList.add("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.add("hidden");
-      } else if (screenName === "result" || screenName === "auth" || screenName === "profile" || screenName === "settings") {
+      } else if (
+        screenName === "result" ||
+        screenName === "auth" ||
+        screenName === "profile" ||
+        screenName === "settings" ||
+        screenName === "email-verified"
+      ) {
         el.mainNavbar.classList.remove("hidden");
         el.trustInfoStrip.classList.add("hidden");
         if (el.mainFooter) el.mainFooter.classList.remove("hidden");
@@ -6793,6 +6975,7 @@
       if (screenName === "auth" && el.authModal) el.authModal.classList.remove("hidden");
       if (screenName === "profile" && el.profileModal) el.profileModal.classList.remove("hidden");
       if (screenName === "settings" && el.settingsModal) el.settingsModal.classList.remove("hidden");
+      if (screenName === "email-verified" && screenEmailVer) screenEmailVer.classList.remove("hidden");
 
       if (screenName !== "vact" && typeof stopRotatingFreeCountdown === "function") {
         stopRotatingFreeCountdown();
@@ -6815,6 +6998,8 @@
         lower.includes("refresh_token=") ||
         lower.includes("type=recovery") ||
         lower.includes("type=signup") ||
+        lower.includes("type=magiclink") ||
+        lower.includes("type=email_change") ||
         lower.includes("error=")
       );
     }
@@ -7272,6 +7457,18 @@
           showScreen("settings");
           updateDocumentTitleForRoute("settings");
           if (typeof hydrateSettingsPageView === "function") hydrateSettingsPageView();
+          return;
+        }
+
+        if (path === "/xac-thuc-email") {
+          stopTimer();
+          setNavTabHighlight("");
+          showScreen("email-verified");
+          document.title = "Xác thực email • VACTLab";
+          const addrEl = document.getElementById("email-verified-address");
+          if (addrEl && state.user && state.user.email) {
+            addrEl.textContent = state.user.email;
+          }
           return;
         }
 
@@ -7837,6 +8034,241 @@
       }
     }
 
+    // =========================================================
+    // XÁC THỰC EMAIL (TRƯỚC KHI XÁC THỰC ĐƯỢC SỬA EMAIL; SAU ĐÓ KHÓA CỨNG)
+    // =========================================================
+    let isEmailVerified = false;
+    let emailVerifyCooldownTimer = null;
+    let emailVerifyCooldownRemaining = 0;
+
+    function computeIsEmailVerified() {
+      if (!state.user) return false;
+      const fromProfile = Boolean(state.profile && state.profile.email_verified);
+      const fromMeta = Boolean(state.user.user_metadata && state.user.user_metadata.vact_email_verified);
+      return fromProfile || fromMeta;
+    }
+
+    function syncEmailVerifyButton() {
+      const btn = document.getElementById("btn-send-email-verify");
+      const lbl = document.getElementById("btn-send-email-verify-label");
+      if (!btn || !lbl) return;
+      if (emailVerifyCooldownRemaining > 0) {
+        btn.disabled = true;
+        lbl.textContent = `Gửi lại sau ${emailVerifyCooldownRemaining}s`;
+      } else {
+        btn.disabled = false;
+        lbl.textContent = "Xác thực email";
+      }
+    }
+
+    function startEmailVerifyCooldown(seconds = 60) {
+      if (emailVerifyCooldownTimer) {
+        clearInterval(emailVerifyCooldownTimer);
+        emailVerifyCooldownTimer = null;
+      }
+      emailVerifyCooldownRemaining = seconds;
+      syncEmailVerifyButton();
+      emailVerifyCooldownTimer = setInterval(() => {
+        emailVerifyCooldownRemaining -= 1;
+        if (emailVerifyCooldownRemaining <= 0) {
+          emailVerifyCooldownRemaining = 0;
+          clearInterval(emailVerifyCooldownTimer);
+          emailVerifyCooldownTimer = null;
+        }
+        syncEmailVerifyButton();
+      }, 1000);
+    }
+
+    function showEmailVerifyStatus(msg, isSuccess) {
+      const elStatus = document.getElementById("profile-email-verify-status");
+      if (!elStatus) return;
+      if (!msg) {
+        elStatus.textContent = "";
+        elStatus.classList.add("hidden");
+        return;
+      }
+      elStatus.textContent = msg;
+      elStatus.className = isSuccess
+        ? "text-xs font-semibold text-emerald-700 leading-relaxed"
+        : "text-xs font-semibold text-rose-600 leading-relaxed";
+      elStatus.classList.remove("hidden");
+    }
+
+    function syncEmailVerificationUI() {
+      isEmailVerified = computeIsEmailVerified();
+      state.isEmailVerified = isEmailVerified;
+
+      // 1. Mục Thông tin cá nhân trong #/cai-dat
+      const headerBadge = document.getElementById("profile-email-header-badge");
+      const emailLabel = document.getElementById("profile-email-label");
+      const emailInput = el.profileInputEmail || document.getElementById("profile-input-email");
+      const verifyBtn = document.getElementById("btn-send-email-verify");
+      const verifiedPill = document.getElementById("profile-email-verified-pill");
+      const emailHint = document.getElementById("profile-email-hint");
+
+      if (headerBadge) {
+        if (isEmailVerified) {
+          headerBadge.textContent = "✓ Email đã xác thực";
+          headerBadge.className =
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold";
+        } else {
+          headerBadge.textContent = "⚠ Chưa xác thực email";
+          headerBadge.className =
+            "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold";
+        }
+      }
+
+      if (emailLabel) {
+        emailLabel.innerHTML = isEmailVerified
+          ? 'Email tài khoản <span class="text-[10px] font-semibold text-emerald-700">(Đã xác thực — cố định)</span>'
+          : "Email tài khoản";
+      }
+
+      if (emailInput) {
+        emailInput.readOnly = isEmailVerified;
+        emailInput.disabled = isEmailVerified;
+        emailInput.className = isEmailVerified
+          ? "flex-1 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm cursor-not-allowed"
+          : "flex-1 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition";
+      }
+
+      if (verifyBtn) verifyBtn.classList.toggle("hidden", isEmailVerified);
+      if (verifiedPill) verifiedPill.classList.toggle("hidden", !isEmailVerified);
+      if (emailHint) emailHint.classList.toggle("hidden", isEmailVerified);
+
+      // 2. Mục Phiên đăng nhập trong #/cai-dat
+      const sessBadge = document.getElementById("settings-session-verify-badge");
+      const sessVerifyNow = document.getElementById("btn-session-verify-now");
+      if (sessBadge) {
+        if (isEmailVerified) {
+          sessBadge.textContent = "✓ Đã xác thực email";
+          sessBadge.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold";
+        } else {
+          sessBadge.textContent = "⚠ Chưa xác thực email";
+          sessBadge.className =
+            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold";
+        }
+      }
+      if (sessVerifyNow) sessVerifyNow.classList.toggle("hidden", isEmailVerified);
+    }
+
+    function openEmailVerificationInSettings(highlightInput = true) {
+      settingsPendingPane = "profile";
+      navigateTo("#/cai-dat");
+      if (highlightInput) {
+        setTimeout(() => {
+          const emailInput = document.getElementById("profile-input-email");
+          if (emailInput) {
+            emailInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            emailInput.classList.add("ring-2", "ring-amber-400", "border-amber-400");
+            if (!emailInput.disabled) emailInput.focus();
+            setTimeout(() => {
+              emailInput.classList.remove("ring-2", "ring-amber-400", "border-amber-400");
+            }, 2400);
+          }
+        }, 160);
+      }
+    }
+
+    async function handleSendEmailVerification(overrideEmail = null) {
+      if (!state.user) return { ok: false };
+      if (isEmailVerified) {
+        showEmailVerifyStatus("Email của bạn đã được xác thực và khóa cố định.", true);
+        return { ok: true };
+      }
+      if (emailVerifyCooldownRemaining > 0) return { ok: false };
+
+      const sb = window.VACT_SUPABASE;
+      if (!sb || typeof sb.sendEmailVerification !== "function") {
+        showEmailVerifyStatus("Không thể kết nối máy chủ xác thực. Vui lòng thử lại sau.", false);
+        return { ok: false };
+      }
+
+      const emailInput = el.profileInputEmail || document.getElementById("profile-input-email");
+      const rawInput = String(overrideEmail != null ? overrideEmail : emailInput ? emailInput.value : "").trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(rawInput)) {
+        showEmailVerifyStatus("Vui lòng nhập địa chỉ email hợp lệ trước khi gửi xác thực.", false);
+        if (emailInput) emailInput.focus();
+        return { ok: false };
+      }
+
+      const btn = document.getElementById("btn-send-email-verify");
+      const lbl = document.getElementById("btn-send-email-verify-label");
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = "Đang gửi…";
+
+      const verifyRedirectUrl = window.location.origin + window.location.pathname + "?verify_email=1";
+      const res = await sb.sendEmailVerification({
+        newEmail: rawInput,
+        currentEmail: state.user.email || "",
+        redirectTo: verifyRedirectUrl
+      });
+
+      if (!res || !res.ok) {
+        syncEmailVerifyButton();
+        showEmailVerifyStatus(
+          (res && res.error) || "Chưa thể gửi email xác thực. Vui lòng thử lại sau ít phút.",
+          false
+        );
+        return { ok: false };
+      }
+
+      if (res.mode === "email_change") {
+        showEmailVerifyStatus(
+          `Đã gửi email kèm đường dẫn xác thực tới ${res.targetEmail}. Vui lòng mở hộp thư (kiểm tra cả mục Thư rác/Spam) và bấm vào link để hoàn tất đổi và xác thực email.`,
+          true
+        );
+      } else {
+        showEmailVerifyStatus(
+          `Đã gửi đường dẫn xác thực tới ${res.targetEmail}. Vui lòng mở hộp thư (kiểm tra cả mục Thư rác/Spam) và bấm vào link để hoàn tất xác thực.`,
+          true
+        );
+      }
+      startEmailVerifyCooldown(60);
+      showCopyToast("Đã gửi email xác thực tới hộp thư của bạn!");
+      return { ok: true };
+    }
+
+    async function completePendingEmailVerificationIfNeeded(user, sb) {
+      let hasPendingFlag = false;
+      try {
+        hasPendingFlag = sessionStorage.getItem("vact_pending_email_verify") === "1";
+      } catch (_) {}
+      if (!hasPendingFlag || !user || !sb || typeof sb.markEmailVerified !== "function") return false;
+
+      try {
+        sessionStorage.removeItem("vact_pending_email_verify");
+      } catch (_) {}
+
+      const res = await sb.markEmailVerified();
+      if (res && res.profile) {
+        state.profile = res.profile;
+      } else if (state.profile) {
+        state.profile.email_verified = true;
+        state.profile.email = user.email || state.profile.email;
+      }
+      isEmailVerified = true;
+      state.isEmailVerified = true;
+
+      try {
+        window.history.replaceState(null, "", window.location.pathname + "#/xac-thuc-email");
+      } catch (_) {}
+
+      const succBox = document.getElementById("email-verified-success-box");
+      const errBox = document.getElementById("email-verified-error-box");
+      const addrEl = document.getElementById("email-verified-address");
+      if (succBox) succBox.classList.remove("hidden");
+      if (errBox) errBox.classList.add("hidden");
+      if (addrEl) addrEl.textContent = user.email || (state.profile && state.profile.email) || "";
+
+      state.hasInitialAuthRouted = true;
+      showScreen("email-verified");
+      document.title = "Xác thực email thành công • VACTLab";
+      return true;
+    }
+
     /** Đồng bộ phiên đăng nhập & hồ sơ từ Supabase */
     async function syncAuthAndProfile() {
       const wasLoggedIn = Boolean(state.user);
@@ -7845,6 +8277,7 @@
         state.user = null;
         state.profile = null;
         state.isVactUnlocked = false;
+        syncEmailVerificationUI();
         renderAuthHeader();
         renderQuickIntroState();
         renderVactRoom();
@@ -7859,12 +8292,14 @@
         return;
       }
 
+      let completedEmailVerify = false;
       try {
         const user = await sb.getCurrentUser();
         state.user = user;
         if (user) {
           state.profile = await sb.getProfile();
           healCorruptedProfileIfNeeded(user, state.profile, sb);
+          completedEmailVerify = await completePendingEmailVerificationIfNeeded(user, sb);
           state.isVactUnlocked = Boolean(state.profile && state.profile.is_pro);
           const cleanName = getCleanUserDisplayName(state.profile, user, loadProfileExtra(user.id));
           if (el.inputName && (!sanitizeDisplayText(el.inputName.value, ""))) {
@@ -7881,6 +8316,7 @@
         state.isVactUnlocked = false;
       }
 
+      syncEmailVerificationUI();
       renderAuthHeader();
       renderQuickIntroState();
       renderVactRoom();
@@ -7891,7 +8327,7 @@
       const isInQuiz = el.screenQuiz && !el.screenQuiz.classList.contains("hidden");
 
       // Điều hướng thông minh khi mới tải trang (giữ nguyên Deep Link #/... nếu người dùng vào trực tiếp)
-      if (!state.hasInitialAuthRouted) {
+      if (!state.hasInitialAuthRouted && !completedEmailVerify) {
         state.hasInitialAuthRouted = true;
         if (!state.hasDeepLinkOnBoot && !isInQuiz && !isViewingResult && !state.isPasswordRecoveryActive) {
           navigateTo(state.user ? "#/test-nhanh" : "#/", { replace: true, skipPersist: true });
@@ -8311,6 +8747,28 @@
       }
 
       el.btnSubmitForgot.disabled = true;
+      el.btnSubmitForgot.textContent = "Đang kiểm tra…";
+
+      if (typeof sb.checkEmailVerifiedForReset === "function") {
+        const checkRes = await sb.checkEmailVerifiedForReset(emailVal);
+        if (!checkRes.ok) {
+          syncForgotSubmitButton();
+          showAuthFeedback(
+            checkRes.error || "Không thể kiểm tra trạng thái xác thực email. Vui lòng thử lại sau.",
+            false
+          );
+          return;
+        }
+        if (!checkRes.verified) {
+          syncForgotSubmitButton();
+          showAuthFeedback(
+            "Tài khoản với email này chưa được xác thực (hoặc chưa tồn tại). Chỉ tài khoản đã xác thực email trong phần Cài đặt mới có thể khôi phục mật khẩu.",
+            false
+          );
+          return;
+        }
+      }
+
       el.btnSubmitForgot.textContent = "Đang gửi liên kết…";
       const redirectTo = window.location.origin + window.location.pathname;
       const res = await sb.resetPasswordForEmail(emailVal, redirectTo);
@@ -8475,15 +8933,54 @@
       }
     }
 
+    async function handleLogoutOtherDevices() {
+      const sb = window.VACT_SUPABASE;
+      if (!sb || !state.user) return;
+      const confirmed = window.confirm(
+        "Bạn có chắc chắn muốn đăng xuất tài khoản khỏi TẤT CẢ các thiết bị và trình duyệt khác? Trình duyệt hiện tại vẫn sẽ giữ nguyên phiên đăng nhập."
+      );
+      if (!confirmed) return;
+
+      const btn = document.getElementById("btn-logout-others");
+      const fb = document.getElementById("settings-session-feedback");
+      if (btn) btn.disabled = true;
+      const res = await sb.signOut("others");
+      if (btn) btn.disabled = false;
+
+      if (!res || !res.ok) {
+        const errMsg = (res && res.error) || "Không thể đăng xuất các thiết bị khác. Vui lòng thử lại.";
+        if (fb) {
+          fb.textContent = errMsg;
+          fb.className = "text-xs font-semibold text-rose-600 leading-relaxed";
+          fb.classList.remove("hidden");
+        }
+        showCopyToast(errMsg, 3000);
+        return;
+      }
+
+      const okMsg = "✓ Đã đăng xuất khỏi toàn bộ các thiết bị khác thành công!";
+      if (fb) {
+        fb.textContent = okMsg;
+        fb.className = "text-xs font-semibold text-emerald-700 leading-relaxed";
+        fb.classList.remove("hidden");
+      }
+      showCopyToast("Đã đăng xuất khỏi toàn bộ các thiết bị khác thành công!");
+    }
+
     async function handleLogout() {
+      const confirmed = window.confirm("Bạn có chắc chắn muốn đăng xuất khỏi thiết bị này?");
+      if (!confirmed) return;
+
       stopTimer();
       const sb = window.VACT_SUPABASE;
-      if (sb) await sb.signOut();
+      if (sb) await sb.signOut("local");
 
       // Xóa sạch trạng thái tài khoản & PRO trên RAM
       state.user = null;
       state.profile = null;
       state.isVactUnlocked = false;
+      state.isEmailVerified = false;
+      isEmailVerified = false;
       state.profileAttempts = [];
       state.isSubmitting = false;
 
@@ -8564,6 +9061,8 @@
       }
       syncAvatarProGate();
       renderAvatarPickerGrids();
+      syncEmailVerificationUI();
+      showEmailVerifyStatus("", true);
     }
 
     function setProfileView(viewName) {
@@ -9374,6 +9873,15 @@
       el.profileFeedback.textContent = "✓ Đã lưu vĩnh viễn vào tài khoản!";
       el.profileFeedback.className = "text-xs font-semibold text-emerald-700";
       showCopyToast("Đã lưu thông tin hồ sơ!");
+
+      // Nếu chưa xác thực email và người dùng vừa sửa sang email mới -> gửi luôn link xác thực
+      if (!isEmailVerified && state.user && el.profileInputEmail) {
+        const editedEmail = String(el.profileInputEmail.value || "").trim().toLowerCase();
+        const origEmail = String(state.user.email || "").trim().toLowerCase();
+        if (editedEmail && editedEmail !== origEmail) {
+          await handleSendEmailVerification(editedEmail);
+        }
+      }
     }
 
     async function loadProfileAttempts() {
@@ -9806,11 +10314,21 @@
       const rotBtn = document.getElementById("btn-start-rotating-free-exam");
       const rotBtnLabel = document.getElementById("btn-start-rotating-free-label");
 
+      const rotVerifyNote = document.getElementById("vact-rotating-verify-note");
+      const needsEmailVerify = Boolean(isLoggedIn && !isPro && !isEmailVerified);
+
       if (rotBanner && activeFreeInfo && !isPro) {
         rotBanner.classList.remove("hidden");
         if (rotTitle) rotTitle.textContent = activeFreeInfo.examTitle;
+        if (rotVerifyNote) rotVerifyNote.classList.toggle("hidden", !needsEmailVerify);
         if (rotBtnLabel) {
-          rotBtnLabel.textContent = state.user ? "Làm ngay Đề này →" : "Đăng nhập để làm đề này →";
+          if (!state.user) {
+            rotBtnLabel.textContent = "Đăng nhập để làm đề này →";
+          } else if (needsEmailVerify) {
+            rotBtnLabel.textContent = "Xác thực email để làm đề →";
+          } else {
+            rotBtnLabel.textContent = "Làm ngay Đề này →";
+          }
         }
         if (rotBtn) {
           rotBtn.dataset.rotatingExamId = activeFreeInfo.examId;
@@ -10530,6 +11048,11 @@
             "login",
             "Đăng nhập tài khoản miễn phí để làm Đề số 01 và Đề xoay tua 10 ngày"
           );
+          return;
+        }
+        if (isRotatingFree && !state.isVactUnlocked && !isEmailVerified) {
+          showCopyToast("Cần xác thực email trong Cài đặt để mở làm Đề xoay tua 10 ngày!", 3200);
+          openEmailVerificationInSettings(true);
           return;
         }
       } else if (!state.isVactUnlocked) {
@@ -15787,28 +16310,55 @@
         hydrateAfterDeferredBank();
       }
 
+      // Gắn sự kiện nút bảo mật phiên đăng nhập & xác thực email
+      const btnLogoutOthers = document.getElementById("btn-logout-others");
+      if (btnLogoutOthers) {
+        btnLogoutOthers.addEventListener("click", handleLogoutOtherDevices);
+      }
+      const btnSendEmailVerify = document.getElementById("btn-send-email-verify");
+      if (btnSendEmailVerify) {
+        btnSendEmailVerify.addEventListener("click", () => handleSendEmailVerification());
+      }
+      const btnEmailVerifyRetry = document.getElementById("btn-email-verify-retry-settings");
+      if (btnEmailVerifyRetry) {
+        btnEmailVerifyRetry.addEventListener("click", () => openEmailVerificationInSettings(true));
+      }
+
       // Lắng nghe nút Back / Forward trên trình duyệt & điện thoại cho Hash Router (#/...)
       window.addEventListener("hashchange", () => {
         if (isSupabaseAuthHash(window.location.hash)) return;
         applyHashRoute(window.location.hash);
       });
 
+      // Bắt cờ ?verify_email=1 trước khi Hash Router hoặc Supabase xử lý token
+      let isVerifyEmailQuery = false;
+      try {
+        const qs = new URLSearchParams(window.location.search || "");
+        if (qs.get("verify_email") === "1") {
+          isVerifyEmailQuery = true;
+          sessionStorage.setItem("vact_pending_email_verify", "1");
+        }
+      } catch (_) {}
+
       const hasSupabase = Boolean(window.VACT_SUPABASE && window.VACT_SUPABASE.isAvailable());
       const initialRawHash = window.location.hash || "";
       const isAuthCallbackHash = isSupabaseAuthHash(initialRawHash);
       const isDeepLinkRoute =
         !isAuthCallbackHash &&
+        !isVerifyEmailQuery &&
         initialRawHash.startsWith("#/") &&
         normalizeHashRoute(initialRawHash) !== "#/";
 
       state.hasDeepLinkOnBoot = Boolean(isDeepLinkRoute);
 
-      const isQuizDeepLink = !isAuthCallbackHash && initialRawHash.startsWith("#/thi/");
+      const isQuizDeepLink = !isAuthCallbackHash && !isVerifyEmailQuery && initialRawHash.startsWith("#/thi/");
       const restoredActiveSession =
-        !isAuthCallbackHash && (!isDeepLinkRoute || isQuizDeepLink) ? restoreActiveSessionIfAny() : false;
+        !isAuthCallbackHash && !isVerifyEmailQuery && (!isDeepLinkRoute || isQuizDeepLink)
+          ? restoreActiveSessionIfAny()
+          : false;
 
-      if (isAuthCallbackHash) {
-        // Tuyệt đối không ghi đè hash của Supabase Auth (access_token, type=recovery, error=...)
+      if (isAuthCallbackHash || isVerifyEmailQuery) {
+        // Tuyệt đối không ghi đè hash của Supabase Auth (access_token, type=recovery, magiclink, email_change, error=...)
         state.hasInitialAuthRouted = true;
       } else if (restoredActiveSession) {
         state.hasInitialAuthRouted = true;
@@ -15829,17 +16379,41 @@
         }, 900);
       }
 
-      // Kiểm tra trường hợp người dùng bấm vào liên kết khôi phục mật khẩu đã hết hạn trên URL hash
+      // Kiểm tra trường hợp liên kết xác thực email hoặc khôi phục mật khẩu bị hết hạn / lỗi trên URL hash
       try {
         const hashParams = new URLSearchParams(String(window.location.hash || "").replace(/^#/, ""));
         const hashErrCode = String(hashParams.get("error_code") || "").toLowerCase();
         const hashErrDesc = String(hashParams.get("error_description") || "").toLowerCase();
-        if (hashErrCode === "otp_expired" || (hashParams.get("error") && hashErrDesc.includes("expired"))) {
-          window.history.replaceState(null, "", window.location.pathname);
-          openAuthModal(
-            "forgot",
-            "Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng. Vui lòng nhập email để gửi liên kết mới."
-          );
+        const hasAuthError = Boolean(hashParams.get("error")) && (hashErrCode === "otp_expired" || hashErrCode === "access_denied" || hashErrDesc.includes("expired") || hashErrDesc.includes("invalid"));
+        if (hasAuthError) {
+          let wasEmailVerifyFlow = isVerifyEmailQuery;
+          try {
+            if (sessionStorage.getItem("vact_pending_email_verify") === "1") {
+              wasEmailVerifyFlow = true;
+              sessionStorage.removeItem("vact_pending_email_verify");
+            }
+          } catch (_) {}
+
+          if (wasEmailVerifyFlow) {
+            window.history.replaceState(null, "", window.location.pathname + "#/xac-thuc-email");
+            const succBox = document.getElementById("email-verified-success-box");
+            const errBox = document.getElementById("email-verified-error-box");
+            const errMsg = document.getElementById("email-verified-error-msg");
+            if (succBox) succBox.classList.add("hidden");
+            if (errBox) errBox.classList.remove("hidden");
+            if (errMsg) {
+              errMsg.textContent =
+                "Liên kết xác thực email đã hết hạn hoặc đã được sử dụng trước đó. Vui lòng quay lại mục Cài đặt → Thông tin cá nhân để gửi lại email xác thực mới.";
+            }
+            showScreen("email-verified");
+            document.title = "Liên kết xác thực hết hạn • VACTLab";
+          } else {
+            window.history.replaceState(null, "", window.location.pathname);
+            openAuthModal(
+              "forgot",
+              "Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng. Vui lòng nhập email để gửi liên kết mới."
+            );
+          }
         }
       } catch (_) {}
 

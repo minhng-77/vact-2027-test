@@ -179,12 +179,13 @@
     }
   }
 
-  /** Đăng xuất */
-  async function signOut() {
+  /** Đăng xuất (scope: 'local' chỉ thiết bị này | 'others' tất cả thiết bị khác) */
+  async function signOut(scope = "local") {
     const sb = getClient();
     if (!sb) return { ok: true };
     try {
-      const { error } = await sb.auth.signOut();
+      const validScope = scope === "others" || scope === "global" ? scope : "local";
+      const { error } = await sb.auth.signOut({ scope: validScope });
       if (error) return { ok: false, error: translateError(error) };
       return { ok: true };
     } catch (err) {
@@ -192,7 +193,7 @@
     }
   }
 
-  /** Lấy hồ sơ người dùng hiện tại từ bảng profiles (kèm is_pro, is_admin, target_score) */
+  /** Lấy hồ sơ người dùng hiện tại từ bảng profiles (kèm is_pro, is_admin, target_score, email_verified) */
   async function getProfile() {
     const sb = getClient();
     if (!sb) return null;
@@ -222,9 +223,11 @@
           ? Number(meta.target_score)
           : null;
 
+      const emailVerified = Boolean((data && data.email_verified) || meta.vact_email_verified);
+
       return {
         id: user.id,
-        email: (data && data.email) || user.email || "",
+        email: user.email || (data && data.email) || "",
         full_name: (data && data.full_name) || fallbackName,
         target_score: resolvedTarget,
         nickname: typeof meta.nickname === "string" ? meta.nickname : "",
@@ -235,6 +238,8 @@
         is_pro: Boolean(data && data.is_pro),
         is_admin: Boolean(data && data.is_admin),
         pro_activated_at: (data && data.pro_activated_at) || null,
+        email_verified: emailVerified,
+        email_verified_at: (data && data.email_verified_at) || null,
         _error: error ? error.message : null,
         _missingRow: !error && !data
       };
@@ -863,6 +868,106 @@
     }
   }
 
+  /** Gửi link xác thực email (hoặc đổi + xác thực sang email mới trước khi khóa cố định) */
+  async function sendEmailVerification({ newEmail, currentEmail, redirectTo } = {}) {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Bạn chưa đăng nhập." };
+
+      const targetEmail = String(newEmail || currentEmail || user.email || "").trim().toLowerCase();
+      const origEmail = String(currentEmail || user.email || "").trim().toLowerCase();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(targetEmail)) {
+        return { ok: false, error: "Vui lòng nhập địa chỉ email hợp lệ." };
+      }
+
+      const verifyRedirectUrl =
+        redirectTo || window.location.origin + window.location.pathname + "?verify_email=1";
+
+      if (targetEmail !== origEmail) {
+        const { error } = await sb.auth.updateUser(
+          { email: targetEmail },
+          { emailRedirectTo: verifyRedirectUrl }
+        );
+        if (error) return { ok: false, error: translateError(error) };
+        return { ok: true, mode: "email_change", targetEmail };
+      }
+
+      const { error } = await sb.auth.signInWithOtp({
+        email: origEmail,
+        options: {
+          shouldCreateUser: false,
+          emailRedirectTo: verifyRedirectUrl
+        }
+      });
+      if (error) return { ok: false, error: translateError(error) };
+      return { ok: true, mode: "otp_verify", targetEmail: origEmail };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Đánh dấu email đã xác thực thành công trên cả profiles và user_metadata */
+  async function markEmailVerified() {
+    const sb = getClient();
+    if (!sb) return { ok: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const user = await getCurrentUser();
+      if (!user) return { ok: false, error: "Chưa có phiên đăng nhập." };
+
+      const nowIso = new Date().toISOString();
+      const updatePayload = {
+        email_verified: true,
+        email_verified_at: nowIso
+      };
+      if (user.email) {
+        updatePayload.email = user.email;
+      }
+
+      const { error: profErr } = await sb
+        .from("profiles")
+        .update(updatePayload)
+        .eq("id", user.id);
+
+      if (profErr) {
+        console.warn("Lỗi cập nhật profiles.email_verified:", profErr.message);
+      }
+
+      const { error: metaErr } = await sb.auth.updateUser({
+        data: { vact_email_verified: true }
+      });
+      if (metaErr) {
+        console.warn("Lỗi cập nhật user_metadata.vact_email_verified:", metaErr.message);
+      }
+
+      const updated = await getProfile();
+      return { ok: true, email: user.email || "", profile: updated };
+    } catch (err) {
+      return { ok: false, error: translateError(err) };
+    }
+  }
+
+  /** Kiểm tra email đã xác thực hay chưa trước khi cho phép gửi mail Quên mật khẩu (RPC) */
+  async function checkEmailVerifiedForReset(email) {
+    const sb = getClient();
+    if (!sb) return { ok: false, verified: false, error: "Không thể kết nối máy chủ." };
+    try {
+      const cleanEmail = String(email || "").trim().toLowerCase();
+      if (!cleanEmail) return { ok: true, verified: false };
+      const { data, error } = await sb.rpc("check_email_verified_for_reset", {
+        p_email: cleanEmail
+      });
+      if (error) {
+        return { ok: false, verified: false, error: translateError(error) };
+      }
+      return { ok: true, verified: Boolean(data) };
+    } catch (err) {
+      return { ok: false, verified: false, error: translateError(err) };
+    }
+  }
+
   global.VACT_SUPABASE = {
     isAvailable,
     getCurrentUser,
@@ -872,6 +977,9 @@
     signOut,
     resetPasswordForEmail,
     completePasswordRecovery,
+    sendEmailVerification,
+    markEmailVerified,
+    checkEmailVerifiedForReset,
     getProfile,
     updateProfile,
     updateAvatar,
