@@ -477,6 +477,22 @@
         transition: none !important;
       }
     }
+    /* Facebook-style Settings Master-Detail Active Item (Light & Dark Mode) */
+    .settings-nav-item.is-active {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+    .settings-nav-item.is-active .settings-nav-icon {
+      color: #2563EB;
+    }
+    html.dark .settings-nav-item.is-active {
+      background-color: rgba(37, 99, 235, 0.22) !important;
+      color: #93C5FD !important;
+    }
+    html.dark .settings-nav-item.is-active .settings-nav-icon {
+      color: #60A5FA !important;
+    }
   </style>
 </head>
 
@@ -4443,266 +4459,475 @@
     </div>
 
     <!-- =========================================================
-         MODAL CÀI ĐẶT HOÀN THIỆN (5 CHỨC NĂNG — 3 NHÓM)
+         TRANG CÀI ĐẶT 2 CỘT KIỂU MASTER–DETAIL (FACEBOOK SETTINGS)
          ========================================================= -->
     <div
       id="settings-modal"
-      class="hidden flex-1 w-full px-3.5 py-6 sm:px-5 sm:py-8"
+      class="hidden flex-1 w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-7"
       role="region"
       aria-labelledby="settings-modal-title"
     >
-      <div class="max-w-3xl mx-auto">
-      <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-        <!-- Modal Header -->
-        <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-slate-100 shrink-0">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </span>
-            <div>
-              <h3 id="settings-modal-title" class="text-base font-bold text-slate-900 leading-tight">Cài đặt</h3>
-              <p class="text-[11px] text-slate-500">Giao diện, phản hồi &amp; quản lý tài khoản</p>
-            </div>
-          </div>
-          <button
-            id="btn-close-settings-x"
-            type="button"
-            aria-label="Đóng cài đặt"
-            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+      <div class="max-w-6xl mx-auto">
+        <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden md:grid md:grid-cols-[288px_minmax(0,1fr)] md:min-h-[600px]">
+
+          <!-- ===================================================
+               CỘT TRÁI: SIDEBAR CÀI ĐẶT (STICKY TRÊN DESKTOP)
+               =================================================== -->
+          <aside
+            id="settings-sidebar"
+            class="border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/60 p-4 sm:p-5"
+            aria-label="Danh mục cài đặt"
           >
-            ✕
-          </button>
-        </div>
-
-        <!-- Scrollable Modal Body -->
-        <div class="flex-1 overflow-y-auto overscroll-contain thin-scroll px-4 sm:px-5 py-4 space-y-5">
-
-          <!-- NHÓM 1: GIAO DIỆN (SÁNG / TỐI) -->
-          <div class="space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">1. Giao diện</div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-sm font-bold text-slate-900">Chế độ hiển thị</div>
-                <p class="text-xs text-slate-500 mt-0.5">Tự bảo vệ độ rõ của biểu đồ SVG &amp; vùng Highlight</p>
-              </div>
-              <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-200/80 border border-slate-200 gap-1 shrink-0" role="radiogroup" aria-label="Chọn giao diện Sáng hoặc Tối">
-                <button
-                  id="btn-theme-light"
-                  type="button"
-                  data-theme-pick="light"
-                  class="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-white text-brand-900 shadow-xs transition cursor-pointer"
-                >
-                  <span>☀️</span>
-                  <span>Sáng</span>
-                </button>
-                <button
-                  id="btn-theme-dark"
-                  type="button"
-                  data-theme-pick="dark"
-                  class="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
-                >
-                  <span>🌙</span>
-                  <span>Tối</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- NHÓM 2: HỖ TRỢ & PHẢN HỒI (GÓP Ý CHO WEB) -->
-          <div class="space-y-2.5 pt-1 border-t border-slate-100">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">2. Hỗ trợ &amp; Phản hồi</div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
+            <div class="md:sticky md:top-20 space-y-4">
+              <!-- Tiêu đề Sidebar + Nút đóng gọn -->
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-slate-900">Góp ý / Báo lỗi cho web</div>
-                  <p class="text-xs text-slate-500 mt-0.5">Mọi góp ý được gửi trực tiếp tới đội ngũ phát triển VACTLab</p>
+                  <h2 id="settings-modal-title" class="text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Cài đặt
+                  </h2>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Tùy chỉnh giao diện, tài khoản &amp; phản hồi</p>
                 </div>
-              </div>
-
-              <div class="space-y-2.5">
-                <!-- 3 chip chọn loại góp ý -->
-                <div id="settings-feedback-cats" class="flex flex-wrap gap-1.5">
-                  <button type="button" data-fb-cat="Báo lỗi câu hỏi / đáp án" class="px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-bold bg-brand-900 text-white transition cursor-pointer">
-                    Báo lỗi câu hỏi / đáp án
-                  </button>
-                  <button type="button" data-fb-cat="Góp ý tính năng" class="px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    Góp ý tính năng
-                  </button>
-                  <button type="button" data-fb-cat="Lỗi hiển thị / Khác" class="px-2.5 py-1.5 sm:py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    Lỗi hiển thị / Khác
-                  </button>
-                </div>
-
-                <textarea
-                  id="settings-feedback-input"
-                  rows="3"
-                  maxlength="1000"
-                  placeholder="Mô tả chi tiết lỗi câu hỏi, ý tưởng tính năng mới hoặc vấn đề hiển thị bạn gặp phải (tối thiểu 5 ký tự)..."
-                  class="w-full px-3 py-2.5 sm:py-2 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 resize-none"
-                ></textarea>
-
-                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2">
-                  <button
-                    id="btn-copy-support-email"
-                    type="button"
-                    class="text-left sm:text-center text-[11px] font-semibold text-slate-500 hover:text-brand-800 hover:underline transition cursor-pointer"
-                  >
-                    Sao chép email: hotro.vactlab@gmail.com
-                  </button>
-                  <button
-                    id="btn-submit-feedback"
-                    type="button"
-                    class="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-[36px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
-                  >
-                    Gửi góp ý
-                  </button>
-                </div>
-
-                <p id="settings-feedback-status" class="hidden text-xs font-semibold"></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- NHÓM 3: TÀI KHOẢN & DỮ LIỆU -->
-          <div class="space-y-3 pt-1 border-t border-slate-100">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">3. Tài khoản &amp; Dữ liệu</div>
-
-            <!-- Giao diện cho Khách chưa đăng nhập -->
-            <div id="settings-guest-account-box" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Đăng nhập để quản lý mật khẩu, đồng bộ quyền PRO, Sổ lỗi và lịch sử làm bài trên mọi thiết bị.
-              </p>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
                 <button
-                  id="btn-settings-login"
+                  id="btn-close-settings-x"
                   type="button"
-                  class="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer"
+                  aria-label="Đóng cài đặt"
+                  title="Đóng cài đặt"
+                  class="hidden md:inline-flex w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Ô tìm kiếm cài đặt (lọc tức thì có dấu / không dấu) -->
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  id="settings-search-input"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Tìm kiếm cài đặt..."
+                  aria-label="Tìm kiếm cài đặt"
+                  class="w-full pl-9 pr-8 py-2 min-h-[38px] rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition"
+                />
+                <button
+                  id="btn-clear-settings-search"
+                  type="button"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-xs transition cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Mobile (< md): Thanh pill cuộn ngang gọn để không chiếm chiều dọc -->
+              <div id="settings-mobile-nav" class="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Danh mục cài đặt nhanh">
+                <button type="button" data-settings-nav="overview" data-settings-keywords="tong quan chung mac dinh tom tat cai dat" class="settings-nav-item is-active inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Tổng quan</span>
+                </button>
+                <button type="button" data-settings-nav="appearance" data-settings-keywords="giao dien sang toi dark mode light mode mau nen theme hien thi" class="settings-nav-item inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-medium text-slate-600 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Giao diện</span>
+                </button>
+                <button type="button" data-settings-nav="security" data-settings-keywords="bao mat doi mat khau password tai khoan dang nhap" class="settings-nav-item inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-medium text-slate-600 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Đổi mật khẩu</span>
+                </button>
+                <button type="button" data-settings-nav="data" data-settings-keywords="du lieu xoa lich su lam bai so loi cache tam bo nho pro" class="settings-nav-item inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-medium text-slate-600 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Dữ liệu &amp; Lịch sử</span>
+                </button>
+                <button type="button" data-settings-nav="session" data-settings-keywords="phien dang nhap dang xuat logout tai khoan thoat" class="settings-nav-item inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-medium text-slate-600 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Phiên đăng nhập</span>
+                </button>
+                <button type="button" data-settings-nav="feedback" data-settings-keywords="gop y bao loi phan hoi ho tro email lien he feedback" class="settings-nav-item inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-medium text-slate-600 bg-white border border-slate-200 whitespace-nowrap shrink-0 transition cursor-pointer">
+                  <span>Góp ý &amp; Hỗ trợ</span>
+                </button>
+              </div>
+
+              <!-- Desktop (md+): Danh mục 3 nhóm kiểu Facebook Settings -->
+              <nav id="settings-desktop-nav" class="hidden md:block space-y-4" aria-label="Nhóm cài đặt">
+                <!-- Nhóm 1: Trải nghiệm -->
+                <div data-settings-group="experience" class="space-y-1">
+                  <div class="px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Trải nghiệm
+                  </div>
+                  <button
+                    type="button"
+                    data-settings-nav="overview"
+                    data-settings-keywords="tong quan chung mac dinh tom tat cai dat"
+                    class="settings-nav-item is-active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    <span class="truncate">Tổng quan</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-settings-nav="appearance"
+                    data-settings-keywords="giao dien sang toi dark mode light mode mau nen theme hien thi"
+                    class="settings-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                    <span class="truncate">Giao diện (Sáng / Tối)</span>
+                  </button>
+                </div>
+
+                <!-- Nhóm 2: Tài khoản & Dữ liệu -->
+                <div data-settings-group="account" class="space-y-1 pt-2 border-t border-slate-200/80">
+                  <div class="px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Tài khoản &amp; Dữ liệu
+                  </div>
+                  <button
+                    type="button"
+                    data-settings-nav="security"
+                    data-settings-keywords="bao mat doi mat khau password tai khoan dang nhap"
+                    class="settings-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span class="truncate">Bảo mật &amp; Đổi mật khẩu</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-settings-nav="data"
+                    data-settings-keywords="du lieu xoa lich su lam bai so loi cache tam bo nho pro"
+                    class="settings-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                    </svg>
+                    <span class="truncate">Dữ liệu &amp; Lịch sử học tập</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-settings-nav="session"
+                    data-settings-keywords="phien dang nhap dang xuat logout tai khoan thoat"
+                    class="settings-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span class="truncate">Phiên đăng nhập</span>
+                  </button>
+                </div>
+
+                <!-- Nhóm 3: Hỗ trợ & Phản hồi -->
+                <div data-settings-group="support" class="space-y-1 pt-2 border-t border-slate-200/80">
+                  <div class="px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Hỗ trợ &amp; Phản hồi
+                  </div>
+                  <button
+                    type="button"
+                    data-settings-nav="feedback"
+                    data-settings-keywords="gop y bao loi phan hoi ho tro email lien he feedback"
+                    class="settings-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium text-slate-700 hover:bg-slate-200/60 transition cursor-pointer text-left"
+                  >
+                    <svg class="settings-nav-icon w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                    <span class="truncate">Góp ý &amp; Báo lỗi</span>
+                  </button>
+                </div>
+              </nav>
+
+              <!-- Trạng thái không tìm thấy kết quả lọc -->
+              <p id="settings-search-empty" class="hidden text-xs text-slate-500 px-2.5 py-2 rounded-xl bg-white border border-slate-200">
+                Không tìm thấy mục cài đặt phù hợp.
+              </p>
+            </div>
+          </aside>
+
+          <!-- ===================================================
+               CỘT PHẢI: NỘI DUNG CHI TIẾT TỪNG MỤC CÀI ĐẶT
+               =================================================== -->
+          <div class="p-4 sm:p-6 lg:p-8 min-w-0 bg-white">
+
+            <!-- PANE 1: TỔNG QUAN (MẶC ĐỊNH KHI VÀO #/cai-dat) -->
+            <section data-settings-pane="overview" class="space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Tổng quan cài đặt</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Xem nhanh trạng thái tài khoản, giao diện hiện tại và truy cập nhanh từng mục tùy chỉnh của VACTLab.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Thẻ nhanh: Giao diện -->
+                <button
+                  type="button"
+                  data-settings-jump="appearance"
+                  class="group text-left rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 p-4 transition cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Giao diện</div>
+                    <div id="settings-overview-theme" class="text-sm sm:text-base font-extrabold text-slate-900">Chế độ Sáng</div>
+                    <p class="text-xs text-slate-500">Tự bảo vệ độ rõ biểu đồ SVG &amp; vùng Highlight</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 group-hover:text-brand-700 flex items-center justify-center shrink-0 transition" aria-hidden="true">→</span>
+                </button>
+
+                <!-- Thẻ nhanh: Tài khoản & Phiên -->
+                <button
+                  type="button"
+                  data-settings-jump="session"
+                  class="group text-left rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 p-4 transition cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Tài khoản</div>
+                    <div id="settings-overview-account" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Chưa đăng nhập</div>
+                    <p id="settings-overview-plan" class="text-xs text-slate-500 truncate">Đăng nhập để đồng bộ Sổ lỗi &amp; quyền PRO</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 group-hover:text-brand-700 flex items-center justify-center shrink-0 transition" aria-hidden="true">→</span>
+                </button>
+
+                <!-- Thẻ nhanh: Bảo mật -->
+                <button
+                  type="button"
+                  data-settings-jump="security"
+                  class="group text-left rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 p-4 transition cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bảo mật</div>
+                    <div class="text-sm sm:text-base font-extrabold text-slate-900">Đổi mật khẩu</div>
+                    <p class="text-xs text-slate-500">Cập nhật mật khẩu bảo vệ tài khoản Supabase Auth</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 group-hover:text-brand-700 flex items-center justify-center shrink-0 transition" aria-hidden="true">→</span>
+                </button>
+
+                <!-- Thẻ nhanh: Dữ liệu & Lịch sử -->
+                <button
+                  type="button"
+                  data-settings-jump="data"
+                  class="group text-left rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 p-4 transition cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Dữ liệu học tập</div>
+                    <div class="text-sm sm:text-base font-extrabold text-slate-900">Quản lý lịch sử làm bài</div>
+                    <p class="text-xs text-slate-500">Xóa an toàn, không ảnh hưởng quyền PRO</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 group-hover:text-brand-700 flex items-center justify-center shrink-0 transition" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- Dải hỗ trợ nhanh -->
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-slate-900">Cần báo lỗi đề thi hoặc góp ý tính năng?</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Phản hồi của bạn được gửi thẳng tới đội ngũ phát triển VACTLab.</p>
+                </div>
+                <button
+                  type="button"
+                  data-settings-jump="feedback"
+                  class="w-full sm:w-auto px-4 py-2 min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+                >
+                  Mở mục Góp ý
+                </button>
+              </div>
+            </section>
+
+            <!-- PANE 2: GIAO DIỆN (SÁNG / TỐI) -->
+            <section data-settings-pane="appearance" class="hidden space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Giao diện (Sáng / Tối)</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Chọn chế độ hiển thị dễ nhìn nhất cho mắt khi ôn luyện ban ngày hoặc ban đêm.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-sm font-bold text-slate-900">Chế độ hiển thị</div>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                    Tự bảo vệ độ tương phản của công thức Toán, biểu đồ SVG &amp; vùng Highlight ghi chú.
+                  </p>
+                </div>
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-200/80 border border-slate-200 gap-1 shrink-0" role="radiogroup" aria-label="Chọn giao diện Sáng hoặc Tối">
+                  <button
+                    id="btn-theme-light"
+                    type="button"
+                    data-theme-pick="light"
+                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-white text-brand-900 shadow-xs transition cursor-pointer"
+                  >
+                    <span>☀️</span>
+                    <span>Sáng</span>
+                  </button>
+                  <button
+                    id="btn-theme-dark"
+                    type="button"
+                    data-theme-pick="dark"
+                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+                  >
+                    <span>🌙</span>
+                    <span>Tối</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- PANE 3: BẢO MẬT & ĐỔI MẬT KHẨU -->
+            <section data-settings-pane="security" class="hidden space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Bảo mật &amp; Đổi mật khẩu</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Cập nhật mật khẩu đăng nhập định kỳ để bảo vệ tài khoản và quyền PRO của bạn.
+                </p>
+              </div>
+
+              <!-- Khách chưa đăng nhập -->
+              <div data-settings-auth="guest" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+                <div class="text-sm font-bold text-slate-900">Bạn chưa đăng nhập</div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Đăng nhập tài khoản VACTLab để đổi mật khẩu và quản lý bảo mật tài khoản.
+                </p>
+                <button
+                  type="button"
+                  data-settings-trigger-login
+                  class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer"
                 >
                   Đăng nhập / Đăng ký
                 </button>
+              </div>
+
+              <!-- Tài khoản đã đăng nhập -->
+              <div id="settings-user-account-box" data-settings-auth="user" class="hidden">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                  <button
+                    id="btn-toggle-password-section"
+                    type="button"
+                    aria-expanded="true"
+                    class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/70 transition cursor-pointer"
+                  >
+                    <div>
+                      <div class="text-sm font-bold text-slate-900">Đổi mật khẩu</div>
+                      <div class="text-xs text-slate-500 mt-0.5">Yêu cầu xác nhận mật khẩu hiện tại trước khi lưu mật khẩu mới</div>
+                    </div>
+                    <svg id="settings-password-chevron" class="w-4 h-4 text-slate-500 transition-transform rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <form id="form-settings-password" class="px-4 pb-4 pt-3 border-t border-slate-200/80 space-y-3">
+                    <div class="space-y-1">
+                      <label for="settings-current-password" class="block text-xs font-semibold text-slate-700">Mật khẩu hiện tại</label>
+                      <div class="relative">
+                        <input
+                          id="settings-current-password"
+                          type="password"
+                          autocomplete="current-password"
+                          placeholder="Nhập mật khẩu hiện tại..."
+                          class="w-full pl-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+                        />
+                        <button
+                          type="button"
+                          data-toggle-pw="settings-current-password"
+                          class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
+                        >
+                          Hiện
+                        </button>
+                      </div>
+                    </div>
+                    <div class="space-y-1">
+                      <label for="settings-new-password" class="block text-xs font-semibold text-slate-700">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                      <div class="relative">
+                        <input
+                          id="settings-new-password"
+                          type="password"
+                          minlength="6"
+                          autocomplete="new-password"
+                          placeholder="Nhập mật khẩu mới..."
+                          class="w-full pl-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+                        />
+                        <button
+                          type="button"
+                          data-toggle-pw="settings-new-password"
+                          class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
+                        >
+                          Hiện
+                        </button>
+                      </div>
+                    </div>
+                    <div class="space-y-1">
+                      <label for="settings-confirm-password" class="block text-xs font-semibold text-slate-700">Nhập lại mật khẩu mới</label>
+                      <div class="relative">
+                        <input
+                          id="settings-confirm-password"
+                          type="password"
+                          minlength="6"
+                          autocomplete="new-password"
+                          placeholder="Nhập lại mật khẩu mới..."
+                          class="w-full pl-3.5 pr-14 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
+                        />
+                        <button
+                          type="button"
+                          data-toggle-pw="settings-confirm-password"
+                          class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
+                        >
+                          Hiện
+                        </button>
+                      </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+                      <span id="settings-password-status" class="text-xs font-semibold leading-snug"></span>
+                      <button
+                        id="btn-save-password"
+                        type="submit"
+                        class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+                      >
+                        Cập nhật mật khẩu
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+
+            <!-- PANE 4: DỮ LIỆU & LỊCH SỬ HỌC TẬP -->
+            <section data-settings-pane="data" class="hidden space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Dữ liệu &amp; Lịch sử học tập</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Dọn sạch lịch sử làm bài hoặc dữ liệu tạm trình duyệt khi cần làm mới lộ trình luyện thi.
+                </p>
+              </div>
+
+              <!-- Khách chưa đăng nhập: Xóa dữ liệu tạm trình duyệt -->
+              <div data-settings-auth="guest" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-slate-900">Dữ liệu tạm trình duyệt</div>
+                  <p class="text-xs text-slate-500 mt-0.5">Xóa trạng thái tab và bộ lọc đã lưu tạm trên thiết bị này.</p>
+                </div>
                 <button
                   id="btn-settings-clear-guest-cache"
                   type="button"
-                  class="w-full sm:w-auto px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
+                  class="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[40px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer shrink-0"
                 >
                   Xóa dữ liệu tạm trình duyệt
                 </button>
               </div>
-            </div>
 
-            <!-- Giao diện đầy đủ cho tài khoản đã đăng nhập -->
-            <div id="settings-user-account-box" class="hidden space-y-3">
-              <!-- Chức năng 3: Đổi mật khẩu (Accordion gập mở) -->
-              <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
-                <button
-                  id="btn-toggle-password-section"
-                  type="button"
-                  aria-expanded="false"
-                  class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-100/70 transition cursor-pointer"
-                >
-                  <div>
-                    <div class="text-sm font-bold text-slate-900">Đổi mật khẩu</div>
-                    <div class="text-[11px] text-slate-500">Cập nhật mật khẩu đăng nhập tài khoản VACTLab</div>
-                  </div>
-                  <svg id="settings-password-chevron" class="w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-
-                <form id="form-settings-password" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 space-y-2.5">
-                  <div class="space-y-1">
-                    <label for="settings-current-password" class="block text-xs font-semibold text-slate-700">Mật khẩu hiện tại</label>
-                    <div class="relative">
-                      <input
-                        id="settings-current-password"
-                        type="password"
-                        autocomplete="current-password"
-                        placeholder="Nhập mật khẩu hiện tại..."
-                        class="w-full pl-3 pr-14 py-2.5 sm:py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
-                      />
-                      <button
-                        type="button"
-                        data-toggle-pw="settings-current-password"
-                        class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
-                      >
-                        Hiện
-                      </button>
-                    </div>
-                  </div>
-                  <div class="space-y-1">
-                    <label for="settings-new-password" class="block text-xs font-semibold text-slate-700">Mật khẩu mới (tối thiểu 6 ký tự)</label>
-                    <div class="relative">
-                      <input
-                        id="settings-new-password"
-                        type="password"
-                        minlength="6"
-                        autocomplete="new-password"
-                        placeholder="Nhập mật khẩu mới..."
-                        class="w-full pl-3 pr-14 py-2.5 sm:py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
-                      />
-                      <button
-                        type="button"
-                        data-toggle-pw="settings-new-password"
-                        class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
-                      >
-                        Hiện
-                      </button>
-                    </div>
-                  </div>
-                  <div class="space-y-1">
-                    <label for="settings-confirm-password" class="block text-xs font-semibold text-slate-700">Nhập lại mật khẩu mới</label>
-                    <div class="relative">
-                      <input
-                        id="settings-confirm-password"
-                        type="password"
-                        minlength="6"
-                        autocomplete="new-password"
-                        placeholder="Nhập lại mật khẩu mới..."
-                        class="w-full pl-3 pr-14 py-2.5 sm:py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
-                      />
-                      <button
-                        type="button"
-                        data-toggle-pw="settings-confirm-password"
-                        class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1 py-1 text-xs font-semibold text-slate-500 hover:text-brand-800 cursor-pointer"
-                      >
-                        Hiện
-                      </button>
-                    </div>
-                  </div>
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                    <span id="settings-password-status" class="text-xs font-semibold leading-snug"></span>
-                    <button
-                      id="btn-save-password"
-                      type="submit"
-                      class="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-[36px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white text-xs font-semibold transition cursor-pointer shrink-0"
-                    >
-                      Cập nhật mật khẩu
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              <!-- Chức năng 4: Xóa dữ liệu lịch sử làm bài (2 bước xác nhận, an toàn cho PRO) -->
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+              <!-- Tài khoản đã đăng nhập: Xóa lịch sử làm bài (2 lớp xác nhận, an toàn cho is_pro) -->
+              <div data-settings-auth="user" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div class="text-sm font-bold text-slate-900">Xóa dữ liệu lịch sử làm bài</div>
-                    <p class="text-[11px] text-slate-500 mt-0.5">An toàn tuyệt đối — <strong>không ảnh hưởng</strong> đến quyền PRO hay thông tin hồ sơ</p>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                      An toàn tuyệt đối — <strong>không ảnh hưởng</strong> đến quyền PRO hay thông tin hồ sơ cá nhân.
+                    </p>
                   </div>
                   <button
                     id="btn-open-clear-history"
                     type="button"
-                    class="w-full sm:w-auto px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-rose-600 text-xs font-semibold transition cursor-pointer shrink-0"
+                    class="w-full sm:w-auto px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-rose-600 text-xs font-semibold transition cursor-pointer shrink-0"
                   >
                     Xóa lịch sử
                   </button>
                 </div>
 
                 <!-- Khung xác nhận 2 lớp ngay tại chỗ -->
-                <div id="settings-clear-confirm-box" class="hidden rounded-xl bg-rose-50/80 border border-rose-200 p-3 space-y-2.5">
+                <div id="settings-clear-confirm-box" class="hidden rounded-xl bg-rose-50/80 border border-rose-200 p-3.5 space-y-3">
                   <div class="text-xs font-bold text-rose-800">Chọn dữ liệu cần xóa vĩnh viễn:</div>
                   <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
                     <input id="chk-clear-attempts" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer" />
@@ -4717,27 +4942,69 @@
                     <button
                       id="btn-cancel-clear-history"
                       type="button"
-                      class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                      class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
                     >
                       Hủy
                     </button>
                     <button
                       id="btn-confirm-clear-history"
                       type="button"
-                      class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer"
+                      class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer"
                     >
                       Xác nhận xóa
                     </button>
                   </div>
                 </div>
               </div>
+            </section>
 
-              <!-- Chức năng 5: Nút Đăng xuất ở cuối Modal Cài đặt -->
-              <div class="pt-1">
+            <!-- PANE 5: PHIÊN ĐĂNG NHẬP -->
+            <section data-settings-pane="session" class="hidden space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Phiên đăng nhập</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Quản lý trạng thái đăng nhập tài khoản VACTLab trên trình duyệt hiện tại.
+                </p>
+              </div>
+
+              <!-- Khách chưa đăng nhập -->
+              <div id="settings-guest-account-box" data-settings-auth="guest" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3.5">
+                <div class="text-sm font-bold text-slate-900">Chế độ Khách (Chưa đăng nhập)</div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Đăng nhập để quản lý mật khẩu, đồng bộ quyền PRO, Sổ lỗi và lịch sử làm bài trên mọi thiết bị.
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <button
+                    id="btn-settings-login"
+                    type="button"
+                    class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    Đăng nhập / Đăng ký
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tài khoản đã đăng nhập -->
+              <div data-settings-auth="user" class="hidden space-y-4">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Đang đăng nhập với</div>
+                    <div id="settings-session-email" class="text-sm sm:text-base font-extrabold text-slate-900 truncate mt-0.5">Tài khoản VACTLab</div>
+                    <div id="settings-session-plan" class="text-xs text-slate-500 mt-0.5">Gói FREE</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="navigateTo('#/ho-so')"
+                    class="w-full sm:w-auto px-3.5 py-2 min-h-[38px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer shrink-0"
+                  >
+                    Mở Hồ sơ cá nhân →
+                  </button>
+                </div>
+
                 <button
                   id="btn-logout"
                   type="button"
-                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition cursor-pointer"
                 >
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -4745,10 +5012,62 @@
                   <span>Đăng xuất khỏi tài khoản</span>
                 </button>
               </div>
-            </div>
+            </section>
+
+            <!-- PANE 6: GÓP Ý & BÁO LỖI -->
+            <section data-settings-pane="feedback" class="hidden space-y-5">
+              <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Góp ý &amp; Báo lỗi</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Mọi góp ý được gửi trực tiếp tới đội ngũ phát triển VACTLab để cải thiện kho đề và tính năng.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3.5">
+                <!-- 3 chip chọn loại góp ý -->
+                <div id="settings-feedback-cats" class="flex flex-wrap gap-1.5">
+                  <button type="button" data-fb-cat="Báo lỗi câu hỏi / đáp án" class="px-3 py-1.5 rounded-full text-xs font-bold bg-brand-900 text-white transition cursor-pointer">
+                    Báo lỗi câu hỏi / đáp án
+                  </button>
+                  <button type="button" data-fb-cat="Góp ý tính năng" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Góp ý tính năng
+                  </button>
+                  <button type="button" data-fb-cat="Lỗi hiển thị / Khác" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Lỗi hiển thị / Khác
+                  </button>
+                </div>
+
+                <textarea
+                  id="settings-feedback-input"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Mô tả chi tiết lỗi câu hỏi, ý tưởng tính năng mới hoặc vấn đề hiển thị bạn gặp phải (tối thiểu 5 ký tự)..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-base sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 resize-none"
+                ></textarea>
+
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+                  <button
+                    id="btn-copy-support-email"
+                    type="button"
+                    class="text-left sm:text-center text-xs font-semibold text-slate-500 hover:text-brand-800 hover:underline transition cursor-pointer"
+                  >
+                    Sao chép email: hotro.vactlab@gmail.com
+                  </button>
+                  <button
+                    id="btn-submit-feedback"
+                    type="button"
+                    class="w-full sm:w-auto px-5 py-2.5 min-h-[42px] sm:min-h-[38px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    Gửi góp ý
+                  </button>
+                </div>
+
+                <p id="settings-feedback-status" class="hidden text-xs font-semibold"></p>
+              </div>
+            </section>
+
           </div>
         </div>
-      </div>
       </div>
     </div>
 
@@ -12814,14 +13133,97 @@
     // =========================================================================
     const SUPPORT_EMAIL = "hotro.vactlab@gmail.com";
     let settingsSelectedFeedbackCat = "Báo lỗi câu hỏi / đáp án";
+    let settingsActivePane = "overview";
+
+    /** Chuẩn hóa tiếng Việt không dấu để tìm kiếm cài đặt nhanh */
+    function normalizeVietnameseSearch(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "d")
+        .toLowerCase()
+        .trim();
+    }
+
+    /** Chuyển mục đang hiển thị ở cột phải và đồng bộ trạng thái active trên Sidebar (Desktop & Mobile) */
+    function setActiveSettingsPane(paneId) {
+      if (!el.settingsModal) return;
+      const validPanes = ["overview", "appearance", "security", "data", "session", "feedback"];
+      const target = validPanes.includes(paneId) ? paneId : "overview";
+      settingsActivePane = target;
+
+      el.settingsModal.querySelectorAll("[data-settings-pane]").forEach((pane) => {
+        pane.classList.toggle("hidden", pane.dataset.settingsPane !== target);
+      });
+
+      el.settingsModal.querySelectorAll("[data-settings-nav]").forEach((btn) => {
+        const isActive = btn.dataset.settingsNav === target;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-current", isActive ? "page" : "false");
+        if (isActive && btn.closest("#settings-mobile-nav") && typeof btn.scrollIntoView === "function") {
+          try {
+            btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          } catch (_) {}
+        }
+      });
+    }
+
+    /** Lọc tức thì các mục trên Sidebar Cài đặt theo từ khóa có dấu / không dấu */
+    function filterSettingsSidebar(rawQuery) {
+      if (!el.settingsModal) return;
+      const query = normalizeVietnameseSearch(rawQuery);
+      const btnClear = document.getElementById("btn-clear-settings-search");
+      const emptyNote = document.getElementById("settings-search-empty");
+      if (btnClear) btnClear.classList.toggle("hidden", !query);
+
+      let matchedDesktopCount = 0;
+      const desktopNav = document.getElementById("settings-desktop-nav");
+      if (desktopNav) {
+        desktopNav.querySelectorAll("[data-settings-group]").forEach((groupEl) => {
+          let groupHasMatch = false;
+          groupEl.querySelectorAll("[data-settings-nav]").forEach((btn) => {
+            const haystack = normalizeVietnameseSearch(
+              `${btn.textContent || ""} ${btn.dataset.settingsKeywords || ""}`
+            );
+            const matched = !query || haystack.includes(query);
+            btn.classList.toggle("hidden", !matched);
+            if (matched) {
+              groupHasMatch = true;
+              matchedDesktopCount += 1;
+            }
+          });
+          groupEl.classList.toggle("hidden", !groupHasMatch);
+        });
+      }
+
+      const mobileNav = document.getElementById("settings-mobile-nav");
+      if (mobileNav) {
+        mobileNav.querySelectorAll("[data-settings-nav]").forEach((btn) => {
+          const haystack = normalizeVietnameseSearch(
+            `${btn.textContent || ""} ${btn.dataset.settingsKeywords || ""}`
+          );
+          const matched = !query || haystack.includes(query);
+          btn.classList.toggle("hidden", !matched);
+        });
+      }
+
+      if (emptyNote) {
+        emptyNote.classList.toggle("hidden", !query || matchedDesktopCount > 0);
+      }
+    }
 
     function syncSettingsThemeButtons() {
       const isDark = document.documentElement.classList.contains("dark");
       const btnLight = document.getElementById("btn-theme-light");
       const btnDark = document.getElementById("btn-theme-dark");
+      const overviewTheme = document.getElementById("settings-overview-theme");
+      if (overviewTheme) {
+        overviewTheme.textContent = isDark ? "Chế độ Tối (Dark Mode)" : "Chế độ Sáng (Light Mode)";
+      }
       if (!btnLight || !btnDark) return;
-      const activeCls = "inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-900 shadow-xs transition cursor-pointer";
-      const inactiveCls = "inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      const activeCls = "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-white text-brand-900 shadow-xs transition cursor-pointer";
+      const inactiveCls = "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
       btnLight.className = isDark ? inactiveCls : activeCls;
       btnDark.className = isDark ? activeCls : inactiveCls;
       btnLight.setAttribute("aria-checked", String(!isDark));
@@ -12844,12 +13246,57 @@
       const userBox = document.getElementById("settings-user-account-box");
       if (guestBox) guestBox.classList.toggle("hidden", isLoggedIn);
       if (userBox) userBox.classList.toggle("hidden", !isLoggedIn);
+
+      if (el.settingsModal) {
+        el.settingsModal.querySelectorAll('[data-settings-auth="guest"]').forEach((node) => {
+          node.classList.toggle("hidden", isLoggedIn);
+        });
+        el.settingsModal.querySelectorAll('[data-settings-auth="user"]').forEach((node) => {
+          node.classList.toggle("hidden", !isLoggedIn);
+        });
+      }
+
+      const email = state.user?.email || "";
+      const displayName =
+        (state.profile && state.profile.full_name) ||
+        (state.user?.user_metadata && state.user.user_metadata.full_name) ||
+        email ||
+        "Tài khoản VACTLab";
+      const isPro = Boolean(state.profile && state.profile.is_pro);
+
+      const overviewAccount = document.getElementById("settings-overview-account");
+      const overviewPlan = document.getElementById("settings-overview-plan");
+      const sessionEmail = document.getElementById("settings-session-email");
+      const sessionPlan = document.getElementById("settings-session-plan");
+
+      if (overviewAccount) {
+        overviewAccount.textContent = isLoggedIn ? displayName : "Chưa đăng nhập";
+      }
+      if (overviewPlan) {
+        overviewPlan.textContent = isLoggedIn
+          ? `${isPro ? "Gói VIP PRO" : "Gói FREE"}${email ? ` • ${email}` : ""}`
+          : "Đăng nhập để đồng bộ Sổ lỗi & quyền PRO";
+      }
+      if (sessionEmail) {
+        sessionEmail.textContent = email || displayName;
+      }
+      if (sessionPlan) {
+        sessionPlan.textContent = isPro
+          ? "Tài khoản VIP PRO • Đã mở khóa toàn bộ kho đề & Sổ lỗi"
+          : "Tài khoản FREE • Mở khóa 1 Đề Full xoay tua mỗi 14 ngày";
+      }
     }
 
     function hydrateSettingsPageView() {
       if (!el.settingsModal) return;
       syncSettingsThemeButtons();
       syncSettingsAccountVisibility();
+
+      // Đặt lại ô tìm kiếm & mở mặc định mục Tổng quan khi vào #/cai-dat
+      const searchInput = document.getElementById("settings-search-input");
+      if (searchInput) searchInput.value = "";
+      filterSettingsSidebar("");
+      setActiveSettingsPane("overview");
 
       // Đặt lại trạng thái thông báo & các khung mở rộng khi mở lại
       const fbStatus = document.getElementById("settings-feedback-status");
@@ -12863,10 +13310,10 @@
       const pwStatus = document.getElementById("settings-password-status");
       if (pwForm) {
         pwForm.reset();
-        pwForm.classList.add("hidden");
+        pwForm.classList.remove("hidden");
       }
-      if (pwBtn) pwBtn.setAttribute("aria-expanded", "false");
-      if (pwChevron) pwChevron.classList.remove("rotate-180");
+      if (pwBtn) pwBtn.setAttribute("aria-expanded", "true");
+      if (pwChevron) pwChevron.classList.add("rotate-180");
       if (pwStatus) pwStatus.textContent = "";
 
       const clearBox = document.getElementById("settings-clear-confirm-box");
@@ -12913,12 +13360,50 @@
     function initSettingsSystem() {
       syncSettingsThemeButtons();
       syncSettingsAccountVisibility();
+      setActiveSettingsPane("overview");
 
       if (el.btnOpenSettings) {
         el.btnOpenSettings.addEventListener("click", openSettingsModal);
       }
       if (el.btnCloseSettingsX) {
         el.btnCloseSettingsX.addEventListener("click", closeSettingsModal);
+      }
+
+      // Điều hướng Master–Detail (Sidebar Desktop + Pills Mobile + Thẻ Tổng quan)
+      if (el.settingsModal) {
+        el.settingsModal.addEventListener("click", (e) => {
+          const navBtn = e.target.closest("[data-settings-nav]");
+          if (navBtn) {
+            setActiveSettingsPane(navBtn.dataset.settingsNav);
+            return;
+          }
+          const jumpBtn = e.target.closest("[data-settings-jump]");
+          if (jumpBtn) {
+            setActiveSettingsPane(jumpBtn.dataset.settingsJump);
+            return;
+          }
+          const loginTrigger = e.target.closest("[data-settings-trigger-login]");
+          if (loginTrigger) {
+            state.authReturnRoute = "#/cai-dat";
+            openAuthModal("login");
+          }
+        });
+      }
+
+      // Ô tìm kiếm cài đặt tức thì (có dấu / không dấu)
+      const searchInput = document.getElementById("settings-search-input");
+      const btnClearSearch = document.getElementById("btn-clear-settings-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          filterSettingsSidebar(searchInput.value);
+        });
+      }
+      if (btnClearSearch && searchInput) {
+        btnClearSearch.addEventListener("click", () => {
+          searchInput.value = "";
+          filterSettingsSidebar("");
+          searchInput.focus();
+        });
       }
 
       // 1. Chuyển đổi Sáng / Tối
