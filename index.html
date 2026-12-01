@@ -2514,15 +2514,15 @@
         </div>
 
         <!-- LOGGED-IN DASHBOARD -->
-        <div id="mistakes-dashboard" class="hidden space-y-6">
-          <!-- Header -->
+        <div id="mistakes-dashboard" class="hidden space-y-5">
+          <!-- Header gọn -->
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">
-                Sổ lỗi cá nhân hóa • Đồng bộ đám mây
+              <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600 mb-0.5">
+                Sổ lỗi thông minh • Đồng bộ đám mây
               </p>
-              <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                Thống kê &amp; Luyện vá câu làm sai
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Trung tâm Vá Lỗ Hổng Kiến Thức
               </h1>
             </div>
             <button
@@ -2537,36 +2537,107 @@
             </button>
           </div>
 
-          <!-- Khu vực 1: 4 thẻ chỉ số tổng quan (KPI Grid 2x2 mobile, 4 cột desktop) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 tabular-nums">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Câu sai tồn đọng</div>
-              <div id="mistakes-kpi-pending" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</div>
-              <div class="text-[11px] text-slate-500">Cần ôn &amp; làm lại</div>
+          <!-- TẦNG 1: MASTERY RING + LAUNCH BANNER (7/12) & LƯỚI 2x2 KPI (5/12) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- Trái (7/12): Vòng tròn Tiến độ Vá Lỗi + CTA Phiên ôn -->
+            <div
+              id="mistakes-mastery-banner"
+              class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1E293B] text-white border border-slate-800 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+                <!-- SVG Mastery Ring -->
+                <div id="mistakes-mastery-ring" class="relative w-24 h-24 shrink-0 self-center sm:self-auto">
+                  <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" />
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#34D399" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+                    <span class="text-xl font-extrabold text-white leading-none">0%</span>
+                    <span class="text-[10px] font-semibold text-blue-200 mt-0.5">Đã vá</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 min-w-0 flex-1 text-center sm:text-left">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                    Tiến độ dọn sạch Sổ lỗi
+                  </div>
+                  <h2 id="mistakes-mastery-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                    Sẵn sàng vá các lỗ hổng kiến thức!
+                  </h2>
+                  <p id="mistakes-mastery-desc" class="text-xs sm:text-sm text-blue-100/85 leading-relaxed">
+                    Hệ thống tự động ưu tiên câu bạn hay sai lặp lại nhiều nhất, kèm ngữ liệu và lời giải chuẩn.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <p id="mistakes-launch-hint" class="text-[11px] text-blue-200/85">
+                  Luyện tập không giới hạn giờ • Tự đánh dấu đã vá khi làm đúng.
+                </p>
+                <button
+                  id="btn-start-mistake-review"
+                  type="button"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0"
+                >
+                  <span id="btn-start-mistake-label">⚡ Bắt đầu phiên ôn câu sai →</span>
+                </button>
+              </div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Đã vá thành công</div>
-              <div id="mistakes-kpi-resolved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</div>
-              <div class="text-[11px] text-slate-500">Đã làm đúng trở lại</div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tỷ lệ khắc phục</div>
-              <div id="mistakes-kpi-rate" class="text-2xl sm:text-3xl font-extrabold text-brand-900">0%</div>
-              <div class="text-[11px] text-slate-500">Tiến độ dọn Sổ lỗi</div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-1">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ưu tiên nhất</div>
-              <div id="mistakes-kpi-priority" class="text-base sm:text-lg font-extrabold text-amber-700 leading-snug pt-0.5 truncate">—</div>
-              <div id="mistakes-kpi-priority-sub" class="text-[11px] text-slate-500 truncate">Chưa có câu sai</div>
+
+            <!-- Phải (5/12): 4 thẻ KPI 2x2 -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3 tabular-nums">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lỗi tồn đọng</div>
+                <div id="mistakes-kpi-pending" class="text-2xl sm:text-3xl font-extrabold text-rose-600 my-1">0</div>
+                <div class="text-[11px] text-slate-500">Cần ôn &amp; làm lại</div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ưu tiên nhất</div>
+                <div id="mistakes-kpi-priority" class="text-base sm:text-lg font-extrabold text-amber-700 leading-snug my-1 truncate">—</div>
+                <div id="mistakes-kpi-priority-sub" class="text-[11px] text-slate-500 truncate">Chưa có câu sai</div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sai lặp nhiều nhất</div>
+                <div id="mistakes-kpi-max-repeat" class="text-2xl sm:text-3xl font-extrabold text-orange-600 my-1">0x</div>
+                <div class="text-[11px] text-slate-500">Mức lặp cao nhất</div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-3.5 sm:p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Đã vá xong</span>
+                  <span id="mistakes-kpi-rate" class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md">0%</span>
+                </div>
+                <div id="mistakes-kpi-resolved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 my-1">0</div>
+                <div class="text-[11px] text-slate-500">Đã làm đúng lại</div>
+              </div>
             </div>
           </div>
 
-          <!-- Khu vực 2: Phân tích điểm yếu trực quan (2 cột desktop) -->
+          <!-- Hộp giới thiệu PRO khi tài khoản FREE bấm nút Luyện vá lỗi -->
+          <div id="mistakes-pro-upsell" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs sm:text-sm font-bold text-amber-950">🔒 Luyện vá lỗi cá nhân hóa dành riêng cho tài khoản V-ACT PRO</div>
+              <p class="text-xs text-amber-900/90 leading-relaxed">
+                Trọn gói <strong>49.000đ</strong> mở khóa 1 lần: Luyện vá Sổ lỗi không giới hạn, toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Test nhanh 20 câu ngẫu nhiên…
+              </p>
+            </div>
+            <button
+              id="btn-mistakes-go-pro"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
+            >
+              Mở khóa PRO 49k →
+            </button>
+          </div>
+
+          <!-- TẦNG 2: BẢN ĐỒ ĐIỂM YẾU TRỰC QUAN (2 CỘT DESKTOP) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <!-- Cột trái: Phân bố câu sai theo 4 phần thi -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-slate-900">Phân bố câu sai theo 4 phần thi</h2>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Phân bố lỗi theo 4 phần thi</h2>
                 <span class="text-[11px] font-medium text-slate-400">Chỉ tính câu chưa vá</span>
               </div>
               <div id="mistakes-group-bars" class="space-y-3 tabular-nums">
@@ -2574,11 +2645,11 @@
               </div>
             </div>
 
-            <!-- Cột phải: Top 3 chuyên đề hay sai nhất -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3.5">
+            <!-- Cột phải: Heatmap Top chuyên đề hay sai nhất (bấm để lọc nhanh cho PRO) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-slate-900">Top 3 chuyên đề hay sai nhất</h2>
-                <span class="text-[11px] font-medium text-slate-400">Xếp theo tổng lượt sai</span>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Điểm nóng chuyên đề hay sai</h2>
+                <span class="text-[11px] font-medium text-slate-400">Bấm để lọc nhanh (PRO)</span>
               </div>
               <div id="mistakes-top-topics" class="space-y-2.5">
                 <!-- Rendered by JS -->
@@ -2586,75 +2657,10 @@
             </div>
           </div>
 
-          <!-- Khu vực 3: Bảng cấu hình & Khởi động phiên luyện vá lỗi -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">Thiết lập phiên luyện vá lỗi</h2>
-                <p class="text-xs sm:text-sm text-slate-500">Chế độ Luyện tập không giới hạn giờ • Kiểm tra đáp án từng câu • Tự đánh dấu đã vá khi làm đúng</p>
-              </div>
-              <span id="mistakes-matched-count" class="self-start sm:self-auto px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold tabular-nums shrink-0">
-                Khớp: 0 câu
-              </span>
-            </div>
-
-            <!-- 5 Chip lọc môn kèm số lượng -->
-            <div id="mistakes-filter-chips" class="flex flex-wrap items-center gap-2">
-              <!-- Rendered by JS -->
-            </div>
-
-            <!-- Nút gạt lọc sai nhiều lần + Chọn độ dài phiên -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input id="mistakes-only-repeated" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-900 focus:ring-brand-600 cursor-pointer" />
-                <span class="text-xs sm:text-sm font-semibold text-slate-700">Chỉ ôn câu sai nhiều lần (≥ 2 lần)</span>
-              </label>
-
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">Độ dài phiên:</span>
-                <div id="mistakes-limit-group" class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1">
-                  <button type="button" data-limit="10" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer">10 câu</button>
-                  <button type="button" data-limit="20" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">20 câu</button>
-                  <button type="button" data-limit="999" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">Tất cả</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Nút bắt đầu phiên luyện vá lỗi -->
-            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p id="mistakes-launch-hint" class="text-xs text-slate-500">
-                Ưu tiên hiển thị các câu sai nhiều lần nhất trước, giữ nguyên toàn bộ ngữ liệu &amp; biểu đồ gốc.
-              </p>
-              <button
-                id="btn-start-mistake-review"
-                type="button"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
-              >
-                <span id="btn-start-mistake-label">Bắt đầu luyện vá lỗi →</span>
-              </button>
-            </div>
-
-            <!-- Hộp giới thiệu PRO khi tài khoản FREE bấm nút Luyện vá lỗi -->
-            <div id="mistakes-pro-upsell" class="hidden rounded-xl bg-amber-50/90 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="text-xs sm:text-sm font-bold text-amber-950">🔒 Luyện vá lỗi cá nhân hóa dành riêng cho tài khoản V-ACT PRO</div>
-                <p class="text-xs text-amber-900/90 leading-relaxed">
-                  Trọn gói <strong>49.000đ</strong> vĩnh viễn: mở khóa Luyện vá Sổ lỗi không giới hạn, toàn bộ Đề chuẩn 120 câu, Luyện Từng Phần 30 câu, Test nhanh 20 câu ngẫu nhiên, tùy chỉnh Avatar…
-                </p>
-              </div>
-              <button
-                id="btn-mistakes-go-pro"
-                type="button"
-                class="w-full sm:w-auto px-4 py-2.5 min-h-[40px] rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
-              >
-                Kích hoạt PRO ngay →
-              </button>
-            </div>
-          </div>
-
-          <!-- Khu vực 4: Danh sách câu sai đang tồn đọng -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <!-- TẦNG 3: BỘ LỌC PHIÊN ÔN & DANH SÁCH CÂU SAI TỒN ĐỌNG (GIỮ KHÓA PRO) -->
+          <div id="mistakes-list-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+            <!-- Header + Badge PRO + Sort -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <h2 class="text-base font-bold text-slate-900">Danh sách câu sai đang tồn đọng</h2>
@@ -2664,10 +2670,46 @@
                   >
                     PRO
                   </span>
+                  <span id="mistakes-matched-count" class="px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-[11px] font-bold tabular-nums shrink-0">
+                    Khớp: 0 câu
+                  </span>
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng câu để làm lại và xem giải thích • Xác nhận "Đã hiểu" khi đã nắm chắc để dọn sạch Sổ lỗi</p>
+                <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng câu để làm lại tại chỗ, xem giải thích và xác nhận "Đã hiểu" để dọn sạch Sổ lỗi</p>
               </div>
-              <span id="mistakes-list-summary" class="text-xs font-semibold text-slate-500 tabular-nums"></span>
+
+              <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                <select
+                  id="mistakes-sort-select"
+                  aria-label="Sắp xếp câu sai"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-brand-600 cursor-pointer"
+                >
+                  <option value="most_wrong">Sai nhiều nhất</option>
+                  <option value="newest">Mới nhất</option>
+                </select>
+                <span id="mistakes-list-summary" class="text-xs font-semibold text-slate-500 tabular-nums whitespace-nowrap"></span>
+              </div>
+            </div>
+
+            <!-- Thanh lọc gọn: 5 chip môn + Lọc lặp + Độ dài phiên -->
+            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3 space-y-2.5">
+              <div id="mistakes-filter-chips" class="flex flex-wrap items-center gap-1.5">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-200/70">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="mistakes-only-repeated" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-900 focus:ring-brand-600 cursor-pointer" />
+                  <span class="text-xs font-semibold text-slate-700">Chỉ hiện câu sai lặp (≥ 2 lần)</span>
+                </label>
+
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">Độ dài phiên ôn:</span>
+                  <div id="mistakes-limit-group" class="inline-flex p-0.5 rounded-lg bg-slate-200/70 border border-slate-200 gap-0.5">
+                    <button type="button" data-limit="10" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer">10 câu</button>
+                    <button type="button" data-limit="20" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">20 câu</button>
+                    <button type="button" data-limit="999" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">Tất cả</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div id="mistakes-pending-list" class="space-y-2.5">
@@ -4348,173 +4390,315 @@
          ========================================================= -->
     <div
       id="profile-modal"
-      class="hidden flex-1 w-full px-3.5 py-6 sm:px-5 sm:py-8"
+      class="hidden flex-1 w-full px-3 sm:px-5 lg:px-6 py-4 sm:py-6"
       role="region"
       aria-labelledby="profile-modal-title"
     >
-      <div class="max-w-3xl mx-auto">
+      <div class="max-w-5xl mx-auto">
       <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-        <!-- Academic Identity Header Banner -->
-        <div class="bg-brand-950 text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800 shrink-0">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <!-- Avatar + Top-Right Pencil Edit Button -->
-              <div class="relative shrink-0">
-                <div
-                  id="profile-avatar"
-                  class="w-13 h-13 w-[52px] h-[52px] rounded-xl bg-brand-900 border-2 border-white/25 text-white font-extrabold text-lg flex items-center justify-center overflow-hidden shadow-sm select-none"
-                >
-                  H
+        <!-- TẦNG 1: HERO PROFILE CARD (ĐỊNH DANH + MỤC TIÊU ĐIỂM V-ACT) -->
+        <div class="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1E293B] text-white px-4 py-5 sm:px-6 sm:py-6 border-b border-slate-800 shrink-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <!-- Trái (7/12): Avatar, Tên, Danh hiệu học tập tự động & Cài đặt -->
+            <div class="lg:col-span-7 flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <!-- Avatar tròn + Vòng hạng tài khoản + Nút sửa bút chì -->
+                <div class="relative shrink-0">
+                  <div
+                    id="profile-avatar"
+                    class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-900 ring-2 ring-blue-400/80 text-white font-extrabold text-xl flex items-center justify-center overflow-hidden shadow-md select-none"
+                  >
+                    H
+                  </div>
+                  <button
+                    id="btn-edit-profile"
+                    type="button"
+                    title="Chỉnh sửa ảnh đại diện &amp; thông tin cá nhân"
+                    aria-label="Chỉnh sửa hồ sơ"
+                    class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white hover:bg-brand-50 text-brand-900 border border-slate-200 shadow-md flex items-center justify-center transition cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <h3 id="profile-modal-title" class="text-base sm:text-xl font-extrabold text-white truncate">
+                      Hồ sơ VACTLab
+                    </h3>
+                    <span id="profile-nickname-tag" class="hidden text-xs font-medium text-blue-200 truncate"></span>
+                    <span id="profile-plan-badge" class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-white/15 text-slate-100 border border-white/20 shrink-0">
+                      FREE
+                    </span>
+                    <button
+                      id="btn-profile-go-pro"
+                      type="button"
+                      class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-extrabold shadow-xs transition cursor-pointer shrink-0"
+                    >
+                      <span>Mở khóa PRO</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                  <p id="profile-email-display" class="text-xs text-blue-100/80 truncate"></p>
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <span
+                      id="profile-rank-badge"
+                      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-blue-300/30 text-blue-100 text-[11px] font-bold"
+                    >
+                      🚀 Khởi động
+                    </span>
+                    <button
+                      type="button"
+                      onclick="navigateTo('#/cai-dat')"
+                      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer"
+                    >
+                      ⚙ Cài đặt
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                id="btn-close-profile-x"
+                type="button"
+                aria-label="Đóng hồ sơ"
+                class="hidden sm:flex w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+
+            <!-- Phải (5/12): Thanh Mục tiêu điểm V-ACT cá nhân tương tác -->
+            <div id="profile-goal-box" class="lg:col-span-5 rounded-2xl bg-white/10 border border-white/15 p-3.5 sm:p-4 space-y-2.5 backdrop-blur-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+                  Mục tiêu điểm V-ACT
                 </div>
                 <button
-                  id="btn-edit-profile"
+                  id="btn-profile-edit-goal"
                   type="button"
-                  title="Chỉnh sửa ảnh đại diện &amp; thông tin cá nhân"
-                  aria-label="Chỉnh sửa hồ sơ"
-                  class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white hover:bg-brand-50 text-brand-900 border border-slate-200 shadow-md flex items-center justify-center transition cursor-pointer"
+                  class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition cursor-pointer"
                 >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                  </svg>
+                  Đổi mục tiêu
                 </button>
               </div>
 
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="profile-modal-title" class="text-base sm:text-lg font-bold text-white truncate">
-                    Hồ sơ VACTLab
-                  </h3>
-                  <span id="profile-nickname-tag" class="hidden text-xs font-medium text-blue-200 truncate"></span>
-                  <span id="profile-plan-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15 shrink-0">
-                    FREE
-                  </span>
-                  <button
-                    id="btn-profile-go-pro"
-                    type="button"
-                    class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-[11px] font-extrabold shadow-xs transition cursor-pointer shrink-0"
-                  >
-                    <span>Go PRO</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
+              <div class="flex items-baseline justify-between gap-2 tabular-nums">
+                <div class="text-xl sm:text-2xl font-extrabold text-white">
+                  <span id="profile-goal-value">950</span>
+                  <span class="text-xs font-medium text-blue-200/80">/ 1.200đ</span>
                 </div>
-                <p id="profile-email-display" class="text-xs text-slate-400 mt-0.5 truncate"></p>
+                <span id="profile-goal-pct" class="text-xs font-extrabold text-emerald-300">0%</span>
               </div>
+
+              <!-- Khung chỉnh mục tiêu inline cực gọn -->
+              <div id="profile-goal-edit-row" class="hidden flex items-center gap-2 pt-0.5">
+                <input
+                  id="profile-goal-input"
+                  type="number"
+                  min="400"
+                  max="1200"
+                  step="10"
+                  value="950"
+                  aria-label="Nhập mục tiêu điểm V-ACT (400-1200)"
+                  class="w-24 px-2.5 py-1 rounded-lg bg-slate-900/70 border border-white/25 text-white text-xs font-bold tabular-nums focus:outline-none focus:border-blue-400"
+                />
+                <button
+                  id="btn-profile-save-goal"
+                  type="button"
+                  class="px-3 py-1 rounded-lg bg-blue-500 hover:bg-blue-400 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  Lưu
+                </button>
+                <button
+                  id="btn-profile-cancel-goal"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer"
+                >
+                  Hủy
+                </button>
+              </div>
+
+              <div class="w-full h-2 rounded-full bg-slate-900/50 overflow-hidden">
+                <div
+                  id="profile-goal-bar"
+                  class="h-full rounded-full bg-gradient-to-r from-blue-400 to-emerald-400 transition-all duration-500"
+                  style="width: 0%;"
+                ></div>
+              </div>
+              <p id="profile-goal-status" class="text-[11px] text-blue-100/90 leading-snug">
+                Hoàn thành bài thi đầu tiên để đo khoảng cách tới mục tiêu!
+              </p>
+              <span id="profile-stat-target" class="hidden">950đ</span>
+              <span id="profile-stat-target-sub" class="hidden">Thang 1200 điểm</span>
             </div>
-            <button
-              id="btn-close-profile-x"
-              type="button"
-              aria-label="Đóng hồ sơ"
-              class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0"
-            >
-              ✕
-            </button>
           </div>
         </div>
 
         <!-- Scrollable Body -->
-        <div class="overflow-y-auto thin-scroll p-5 sm:p-6 bg-[#F8FAFC]">
+        <div class="p-4 sm:p-6 bg-[#F8FAFC]">
 
           <!-- VIEW A: TỔNG QUAN HỒ SƠ & THỐNG KÊ (MẶC ĐỊNH) -->
           <div id="profile-view-dashboard" class="space-y-5">
-            <!-- 4-Card Learning Performance Overview -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 tabular-nums">
-              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lượt thi</div>
-                <div id="profile-stat-count" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
-                <div id="profile-stat-count-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa có bài</div>
-              </div>
-              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cao nhất</div>
-                <div id="profile-stat-best" class="text-xl font-bold text-brand-900 mt-0.5">—</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Thang 1200</div>
-              </div>
-              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mục tiêu</div>
-                <div id="profile-stat-target" class="text-xl font-bold text-emerald-700 mt-0.5">—</div>
-                <div id="profile-stat-target-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa đặt</div>
-              </div>
-              <div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Chính xác TB</div>
-                <div id="profile-stat-accuracy" class="text-xl font-bold text-slate-900 mt-0.5">—</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Tất cả lượt nộp</div>
-              </div>
-            </div>
 
-            <!-- Thống kê điểm & Biểu đồ biến động (Chỉ tính Full Đề 120 câu) -->
-            <div id="profile-full120-analytics" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-md bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+            <!-- TẦNG 2: LƯỚI 4 CHỈ SỐ TỔNG QUAN (KPI GRID) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+              <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tổng lượt thi</div>
+                  <div id="profile-stat-count" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+                  <div id="profile-stat-count-sub" class="text-[11px] text-slate-500 mt-0.5 truncate">Chưa có bài</div>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
                 </span>
-                <div>
-                  <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">Biến động điểm thi Full 120 câu</h4>
-                  <p class="text-[11px] text-slate-500">Chỉ thống kê các lượt hoàn thành đề chuẩn 120 câu</p>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Điểm cao nhất</div>
+                  <div id="profile-stat-best" class="text-xl sm:text-2xl font-extrabold text-brand-900 mt-0.5">—</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Thang 1.200</div>
                 </div>
-              </div>
-              <span id="profile-full120-delta" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums"></span>
-            </div>
-
-            <!-- 3 Key Full-120 Metrics: Điểm TB, Thời gian TB, Mức độ hiện tại -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 tabular-nums">
-              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Điểm trung bình</div>
-                <div id="profile-full120-avg-score" class="text-lg sm:text-xl font-bold text-brand-900 mt-0.5">—</div>
-                <div id="profile-full120-avg-sub" class="text-[11px] text-slate-500 mt-0.5">Chưa có bài 120 câu</div>
-              </div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Thời gian trung bình</div>
-                <div id="profile-full120-avg-time" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">—</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Chuẩn phòng thi: 150p</div>
-              </div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mức độ hiện tại</div>
-                <div id="profile-full120-level" class="text-sm sm:text-[15px] font-bold text-emerald-700 mt-1 leading-snug">—</div>
-                <div id="profile-full120-level-sub" class="text-[11px] text-slate-500 mt-0.5">Đối chiếu phổ điểm 2026</div>
-              </div>
-            </div>
-
-            <!-- Stock-Style SVG Polyline Chart -->
-            <div id="profile-full120-chart" class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3 overflow-x-auto">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-
-          <!-- Lịch sử làm bài -->
-          <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <h4 class="font-bold text-sm sm:text-[15px] text-slate-900">Lịch sử nộp bài gần đây</h4>
-                <span id="profile-attempts-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">0</span>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-                <div id="profile-attempt-filter-bar" class="grid grid-cols-4 sm:inline-flex flex-1 sm:flex-initial p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px]">
-                  <button type="button" data-attempt-filter="all" class="px-2 sm:px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer text-center whitespace-nowrap">Tất cả</button>
-                  <button type="button" data-attempt-filter="full120" class="px-2 sm:px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">120 câu</button>
-                  <button type="button" data-attempt-filter="section30" class="px-2 sm:px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">30 câu</button>
-                  <button type="button" data-attempt-filter="quick15" class="px-2 sm:px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">15p</button>
-                </div>
-                <button
-                  id="btn-refresh-attempts"
-                  type="button"
-                  title="Tải lại lịch sử"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm-3-5h3m10 0h3a2 2 0 01-2 5h-1M4 7a2 2 0 002 5h1" />
                   </svg>
-                  <span class="hidden sm:inline">Làm mới</span>
-                </button>
+                </span>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chính xác TB</div>
+                  <div id="profile-stat-accuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-0.5">—</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Tất cả lượt nộp</div>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onclick="navigateTo('#/so-loi')"
+                class="text-left rounded-2xl bg-white hover:bg-rose-50/40 border border-slate-200 hover:border-rose-200 p-3.5 sm:p-4 shadow-2xs flex items-start justify-between gap-2 transition cursor-pointer group"
+              >
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Câu sai chờ vá</div>
+                  <div id="profile-stat-mistakes" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
+                  <div class="text-[11px] text-rose-600/80 group-hover:underline mt-0.5 truncate">Mở Sổ lỗi →</div>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- TẦNG 3: PHÂN TÍCH TRỰC QUAN 2 CỘT (BIỂU ĐỒ XU HƯỚNG + 4 TRỤ CỘT NĂNG LỰC) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+              <!-- Cột trái (7/12): Biểu đồ SVG Xu hướng điểm số -->
+              <div id="profile-full120-analytics" class="lg:col-span-7 rounded-2xl bg-white border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-900 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">Xu hướng điểm số gần đây</h4>
+                      <p class="text-[11px] text-slate-500">Biểu đồ phong độ quy đổi thang 1.200 (tối đa 10 lượt gần nhất)</p>
+                    </div>
+                  </div>
+                  <span id="profile-full120-delta" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums"></span>
+                </div>
+
+                <!-- 3 chỉ số Full-120 gọn -->
+                <div class="grid grid-cols-3 gap-2 tabular-nums">
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">TB 120 câu</div>
+                    <div id="profile-full120-avg-score" class="text-sm sm:text-base font-extrabold text-brand-900 mt-0.5">—</div>
+                    <div id="profile-full120-avg-sub" class="text-[10px] text-slate-500 truncate">Chưa có bài</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Thời gian TB</div>
+                    <div id="profile-full120-avg-time" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">—</div>
+                    <div class="text-[10px] text-slate-500 truncate">Chuẩn: 150p</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Phân hạng</div>
+                    <div id="profile-full120-level" class="text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5 truncate">—</div>
+                    <div id="profile-full120-level-sub" class="text-[10px] text-slate-500 truncate">Phổ điểm 2026</div>
+                  </div>
+                </div>
+
+                <!-- SVG Trend Chart -->
+                <div id="profile-full120-chart" class="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3 overflow-x-auto">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Cột phải (5/12): Biểu đồ Năng lực 4 trụ cột -->
+              <div class="lg:col-span-5 rounded-2xl bg-white border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                  <div>
+                    <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">Năng lực 4 trụ cột</h4>
+                    <p class="text-[11px] text-slate-500">Tổng hợp độ vững kiến thức theo từng mảng</p>
+                  </div>
+                </div>
+
+                <div id="profile-pillars-bars" class="space-y-3.5 tabular-nums flex-1">
+                  <!-- Rendered by JS -->
+                </div>
+
+                <div id="profile-pillars-insight" class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
+                  Hoàn thành thêm bài thi để hệ thống phân tích thế mạnh &amp; mảng cần ưu tiên cải thiện.
+                </div>
               </div>
             </div>
 
-            <div id="profile-attempts-list" class="space-y-2.5 tabular-nums">
-              <!-- Rendered by JS -->
+            <!-- TẦNG 4: LỊCH SỬ LÀM BÀI DẠNG THẺ TIMELINE + BỘ LỌC NHANH -->
+            <div class="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm sm:text-[15px] text-slate-900">Lịch sử nộp bài gần đây</h4>
+                  <span id="profile-attempts-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">0</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                  <div id="profile-attempt-filter-bar" class="flex items-center overflow-x-auto no-scrollbar p-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[11px] gap-0.5 flex-1 sm:flex-initial">
+                    <button type="button" data-attempt-filter="all" class="px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer text-center whitespace-nowrap">Tất cả</button>
+                    <button type="button" data-attempt-filter="full120" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">Đề Full</button>
+                    <button type="button" data-attempt-filter="quick15" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">Test nhanh</button>
+                    <button type="button" data-attempt-filter="section30" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">Luyện từng phần</button>
+                    <button type="button" data-attempt-filter="arena" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap">Đấu trường</button>
+                  </div>
+                  <button
+                    id="btn-refresh-attempts"
+                    type="button"
+                    title="Tải lại lịch sử"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer shrink-0"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span class="hidden sm:inline">Làm mới</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="profile-attempts-list" class="space-y-2.5 tabular-nums">
+                <!-- Rendered by JS -->
+              </div>
             </div>
-          </div>
           </div>
 
           <!-- VIEW B: CHỈNH SỬA AVATAR & THÔNG TIN CÁ NHÂN (MỞ KHI BẤM BÚT CHÌ) -->
@@ -8466,6 +8650,186 @@
       showCopyToast("Đã cập nhật ảnh đại diện!");
     }
 
+    function getProfileScoreGoal() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem("vactlab_score_goal");
+        if (raw != null && raw !== "") {
+          const parsed = Number(raw);
+          if (Number.isFinite(parsed) && parsed >= 400 && parsed <= 1200) saved = Math.round(parsed);
+        }
+      } catch (_) {}
+      if (saved !== null) return saved;
+      const dbTarget = state.profile && state.profile.target_score != null ? Number(state.profile.target_score) : null;
+      if (dbTarget && Number.isFinite(dbTarget) && dbTarget >= 400 && dbTarget <= 1200) {
+        return Math.round(dbTarget);
+      }
+      return 950;
+    }
+
+    function saveProfileScoreGoal(val) {
+      const clamped = Math.max(400, Math.min(1200, Math.round(Number(val) || 950)));
+      try {
+        localStorage.setItem("vactlab_score_goal", String(clamped));
+      } catch (_) {}
+      if (state.profile) {
+        state.profile.target_score = clamped;
+      }
+      if (el.profileInputTarget) {
+        el.profileInputTarget.value = String(clamped);
+      }
+      const sb = window.VACT_SUPABASE;
+      if (state.user && sb && typeof sb.updateProfile === "function") {
+        sb.updateProfile({
+          full_name: (state.profile && state.profile.full_name) || "",
+          target_score: clamped
+        }).catch(() => {});
+      }
+      return clamped;
+    }
+
+    function renderProfileGoalBox(bestScore) {
+      const goal = getProfileScoreGoal();
+      const valEl = document.getElementById("profile-goal-value");
+      const pctEl = document.getElementById("profile-goal-pct");
+      const barEl = document.getElementById("profile-goal-bar");
+      const statusEl = document.getElementById("profile-goal-status");
+      const inputEl = document.getElementById("profile-goal-input");
+
+      if (valEl) valEl.textContent = String(goal);
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = String(goal);
+
+      const best = bestScore !== null && bestScore !== undefined ? Number(bestScore) : null;
+      const pct = best !== null && goal > 0 ? Math.min(100, Math.max(0, Math.round((best / goal) * 100))) : 0;
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${best !== null ? Math.max(4, pct) : 0}%`;
+
+      if (statusEl) {
+        if (best === null) {
+          statusEl.textContent = "Hoàn thành bài thi đầu tiên để đo khoảng cách tới mục tiêu!";
+        } else if (best >= goal) {
+          statusEl.textContent = `🎉 Tuyệt vời! Bạn đã đạt/vượt mục tiêu ${goal}đ (Cao nhất: ~${best}đ).`;
+        } else {
+          const gap = goal - best;
+          statusEl.textContent = `Cao nhất hiện tại ~${best}đ • Còn cách mục tiêu ${gap}đ — cố lên!`;
+        }
+      }
+
+      if (el.profileStatTarget) el.profileStatTarget.textContent = `${goal}đ`;
+      if (el.profileStatTargetSub) {
+        if (window.VACT_LOOKUP_DATA && typeof window.VACT_LOOKUP_DATA.lookupPercentile === "function") {
+          const pctInfo = window.VACT_LOOKUP_DATA.lookupPercentile(goal);
+          el.profileStatTargetSub.textContent = `Tương đương Top ${pctInfo.p}%`;
+        } else {
+          el.profileStatTargetSub.textContent = "Thang 1200 điểm";
+        }
+      }
+    }
+
+    function renderProfileLearningRank(totalCount, bestScore) {
+      const badge = document.getElementById("profile-rank-badge");
+      if (!badge) return;
+      const best = bestScore !== null && bestScore !== undefined ? Number(bestScore) : 0;
+      let label = "🚀 Khởi động";
+      let cls = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/25 border border-blue-300/30 text-blue-100 text-[11px] font-bold";
+
+      if (best >= 1000) {
+        label = "👑 Tinh anh 1000+";
+        cls = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-200 text-[11px] font-bold";
+      } else if (best >= 900) {
+        label = "🔥 Chiến binh 900+";
+        cls = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-emerald-200 text-[11px] font-bold";
+      } else if (totalCount >= 5 || best >= 750) {
+        label = "⚡ Đang bứt tốc";
+        cls = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/40 text-sky-100 text-[11px] font-bold";
+      } else if (totalCount >= 1) {
+        label = "🎯 Tân binh V-ACT";
+        cls = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-400/25 border border-indigo-300/40 text-indigo-100 text-[11px] font-bold";
+      }
+
+      badge.textContent = label;
+      badge.className = cls;
+    }
+
+    function renderProfilePillars(items, overallAvgPct) {
+      const barsEl = document.getElementById("profile-pillars-bars");
+      const insightEl = document.getElementById("profile-pillars-insight");
+      if (!barsEl) return;
+
+      const pillars = [
+        { key: "vietnamese", label: "Tiếng Việt", color: "bg-sky-500", text: "text-sky-600", rx: /tiếng việt|ngữ văn/i },
+        { key: "english", label: "Tiếng Anh", color: "bg-emerald-500", text: "text-emerald-600", rx: /tiếng anh|english/i },
+        { key: "math", label: "Toán học", color: "bg-indigo-500", text: "text-indigo-600", rx: /toán học|toán/i },
+        { key: "science", label: "Tư duy khoa học", color: "bg-amber-500", text: "text-amber-600", rx: /tư duy khoa học|khoa học|logic/i }
+      ];
+
+      const bank = window.VACT_BANK;
+      const analytics =
+        bank && typeof bank.getMistakeAnalytics === "function"
+          ? bank.getMistakeAnalytics(mistakesState.records || [])
+          : null;
+      const groupCounts = (analytics && analytics.groupCounts) || {};
+      const totalPending = (analytics && analytics.pendingCount) || 0;
+      const hasData = (items && items.length > 0) || totalPending > 0;
+
+      const computed = pillars.map((p) => {
+        if (!hasData) return { ...p, pct: 0, hasScore: false };
+        const matchedSec = (items || []).filter(
+          (it) => getAttemptCategory(it) === "section30" && p.rx.test(String(it.exam_title || ""))
+        );
+        if (matchedSec.length > 0) {
+          const avg = Math.round(
+            matchedSec.reduce((acc, it) => {
+              const c = it.correct_count != null ? Number(it.correct_count) : Number(it.score || 0);
+              const t = Number(it.total_questions || 30);
+              const pctVal = it.accuracy_pct != null ? Number(it.accuracy_pct) : t > 0 ? Math.round((c / t) * 100) : 0;
+              return acc + pctVal;
+            }, 0) / matchedSec.length
+          );
+          return { ...p, pct: Math.max(0, Math.min(100, avg)), hasScore: true };
+        }
+        const base = overallAvgPct > 0 ? overallAvgPct : 65;
+        const mCount = Number(groupCounts[p.key] || 0);
+        const avgPendingPerGroup = totalPending > 0 ? totalPending / 4 : 0;
+        const delta = totalPending > 0 ? Math.round((avgPendingPerGroup - mCount) * 4) : 0;
+        const est = Math.max(18, Math.min(98, base + delta));
+        return { ...p, pct: est, hasScore: true };
+      });
+
+      barsEl.innerHTML = computed
+        .map(
+          (p) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800">${p.label}</span>
+              <span class="font-bold ${p.hasScore ? p.text : "text-slate-400"}">${p.hasScore ? `${p.pct}%` : "—"}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full ${p.color} transition-all duration-500" style="width: ${p.hasScore ? Math.max(6, p.pct) : 0}%;"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      if (insightEl) {
+        if (!hasData) {
+          insightEl.innerHTML =
+            'Hoàn thành bài <strong>Test nhanh 25p</strong> hoặc <strong>Đề Full 120 câu</strong> để mở khóa nhận xét năng lực 4 trụ cột.';
+        } else {
+          const sorted = computed.slice().sort((a, b) => b.pct - a.pct);
+          const strongest = sorted[0];
+          const weakest = sorted[sorted.length - 1];
+          insightEl.innerHTML = `
+            <span class="font-bold text-emerald-700">Thế mạnh nổi bật:</span> ${strongest.label} (${strongest.pct}%)
+            <span class="mx-1 text-slate-300">•</span>
+            <span class="font-bold text-amber-700">Nên ưu tiên cải thiện:</span> ${weakest.label} (${weakest.pct}%)
+          `;
+        }
+      }
+    }
+
     function syncProfileDashboardHeader() {
       if (!state.profile) return;
       const extra = state.user ? loadProfileExtra(state.user.id) : loadProfileExtra(null);
@@ -8473,6 +8837,10 @@
       const initial = getUserInitialLetter();
 
       applyAvatarToNode(el.profileAvatar, extra.avatar, initial);
+      if (el.profileAvatar) {
+        el.profileAvatar.classList.remove("ring-amber-400/90", "ring-blue-400/80");
+        el.profileAvatar.classList.add(state.profile.is_pro ? "ring-amber-400/90" : "ring-blue-400/80");
+      }
       if (el.profileModalTitle) el.profileModalTitle.textContent = displayName;
       if (el.profileNicknameTag) {
         if (extra.nickname) {
@@ -8486,7 +8854,7 @@
 
       if (state.profile.is_pro) {
         el.profilePlanBadge.textContent = "PRO • Đã kích hoạt";
-        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0";
+        el.profilePlanBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0";
         if (el.btnProfileGoPro) el.btnProfileGoPro.classList.add("hidden");
       } else {
         el.profilePlanBadge.textContent = "FREE";
@@ -8495,11 +8863,12 @@
       }
     }
 
-    /** Phân loại lượt nộp bài: "full120" | "section30" | "quick15" */
+    /** Phân loại lượt nộp bài: "full120" | "section30" | "arena" | "quick15" */
     function getAttemptCategory(item) {
       const total = Number(item && item.total_questions ? item.total_questions : 0);
       const title = String((item && item.exam_title) || "");
       const mode = (item && (item.mode || item.exam_mode)) || "quick";
+      if (mode === "arena" || /đấu trường/i.test(title)) return "arena";
       if (total >= 100) return "full120";
       if (total === 30 || mode === "section" || /Luyện Từng Phần/i.test(title)) return "section30";
       return "quick15";
@@ -8522,77 +8891,90 @@
       return { label: "Cần bứt phá", sub: "Thang 1200 điểm V-ACT", color: "text-amber-700" };
     }
 
-    /** Vẽ bảng thống kê & biểu đồ đường gấp khúc kiểu chứng khoán (CHỈ tính các lượt Full Đề 120 câu) */
+    /** Vẽ bảng thống kê Full 120 câu & biểu đồ SVG xu hướng (tối đa 10 lượt gần nhất) */
     function renderProfileFull120Analytics() {
       if (!el.profileFull120Chart) return;
-      const allItems = state.profileAttempts || [];
-      const fullAttempts = allItems
-        .filter((it) => getAttemptCategory(it) === "full120")
+      const allItems = (state.profileAttempts || [])
         .slice()
         .sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
+      const fullAttempts = allItems.filter((it) => getAttemptCategory(it) === "full120");
 
-      if (fullAttempts.length === 0) {
-        if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = "—";
-        if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = "Chưa có lượt nộp 120 câu";
-        if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = "—";
-        if (el.profileFull120Level) {
-          el.profileFull120Level.textContent = "Chưa có dữ liệu";
-          el.profileFull120Level.className = "text-sm sm:text-[15px] font-bold text-slate-500 mt-1 leading-snug";
-        }
-        if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = "Hoàn thành 1 đề 120 câu để mở biểu đồ";
-        if (el.profileFull120Delta) el.profileFull120Delta.classList.add("hidden");
-        el.profileFull120Chart.innerHTML = `
-          <div class="py-6 px-4 text-center space-y-1">
-            <div class="text-xs font-semibold text-slate-600">Biểu đồ biến động điểm Full 120 câu đang chờ dữ liệu</div>
-            <p class="text-[11px] text-slate-400">Hệ thống chỉ tính các lượt hoàn thành trọn bộ 120 câu để phản ánh đúng năng lực phòng thi thật.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const points = fullAttempts.map((it, idx) => {
+      const toPoint = (it, idx) => {
         const correct = it.correct_count != null ? Number(it.correct_count) : Number(it.score || 0);
         const total = Number(it.total_questions || 120);
         const score = it.estimated_score != null ? Number(it.estimated_score) : (total > 0 ? Math.round((correct / total) * 1200) : 0);
         const dur = Number(it.duration_seconds || 0);
         return { idx: idx + 1, score: Math.max(0, Math.min(1200, score)), dur, created_at: it.created_at };
-      });
+      };
 
-      const avgScore = Math.round(points.reduce((acc, p) => acc + p.score, 0) / points.length);
-      const avgSec = Math.round(points.reduce((acc, p) => acc + p.dur, 0) / points.length);
-      const level = getLevelMetaByScore(avgScore);
-
-      if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = `~${avgScore}đ`;
-      if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = `Trên ${points.length} lượt thi 120 câu`;
-      if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = formatReadableDuration(avgSec);
-      if (el.profileFull120Level) {
-        el.profileFull120Level.textContent = level.label;
-        el.profileFull120Level.className = `text-sm sm:text-[15px] font-bold ${level.color} mt-1 leading-snug`;
-      }
-      if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = level.sub;
-
-      // Delta so với lần thi Full 120 câu liền trước (giống chỉ số chứng khoán)
-      const latest = points[points.length - 1];
-      const prev = points.length >= 2 ? points[points.length - 2] : null;
-      const isUp = !prev || latest.score >= prev.score;
-      if (el.profileFull120Delta) {
-        if (prev) {
-          const diff = latest.score - prev.score;
-          const sign = diff > 0 ? "+" : "";
-          el.profileFull120Delta.textContent = `${diff >= 0 ? "▲" : "▼"} ${sign}${diff}đ so với lần trước`;
-          el.profileFull120Delta.className =
-            diff >= 0
-              ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
-              : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-600 border border-red-200 tabular-nums";
-          el.profileFull120Delta.classList.remove("hidden");
-        } else {
-          el.profileFull120Delta.textContent = `Lần 1: ~${latest.score}đ`;
-          el.profileFull120Delta.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-900 border border-brand-200 tabular-nums";
-          el.profileFull120Delta.classList.remove("hidden");
+      // 3 chỉ số KPI Full 120 câu
+      if (fullAttempts.length === 0) {
+        if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = "—";
+        if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = "Chưa có đề 120c";
+        if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = "—";
+        if (el.profileFull120Level) {
+          el.profileFull120Level.textContent = "Chưa xếp hạng";
+          el.profileFull120Level.className = "text-xs sm:text-sm font-bold text-slate-500 mt-0.5 truncate";
         }
+        if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = "Làm 1 đề 120 câu";
+      } else {
+        const fPoints = fullAttempts.map(toPoint);
+        const avgScore = Math.round(fPoints.reduce((acc, p) => acc + p.score, 0) / fPoints.length);
+        const avgSec = Math.round(fPoints.reduce((acc, p) => acc + p.dur, 0) / fPoints.length);
+        const level = getLevelMetaByScore(avgScore);
+        if (el.profileFull120AvgScore) el.profileFull120AvgScore.textContent = `~${avgScore}đ`;
+        if (el.profileFull120AvgSub) el.profileFull120AvgSub.textContent = `${fPoints.length} lượt 120c`;
+        if (el.profileFull120AvgTime) el.profileFull120AvgTime.textContent = formatReadableDuration(avgSec);
+        if (el.profileFull120Level) {
+          el.profileFull120Level.textContent = level.label;
+          el.profileFull120Level.className = `text-xs sm:text-sm font-extrabold ${level.color} mt-0.5 truncate`;
+        }
+        if (el.profileFull120LevelSub) el.profileFull120LevelSub.textContent = level.sub;
       }
 
-      // Dựng biểu đồ đường gấp khúc SVG (Stock-style Line + Area Chart)
+      // Nguồn điểm vẽ biểu đồ: ưu tiên Full 120 câu (nếu >= 2 lượt), nếu ít hơn dùng tối đa 10 lượt gần nhất mọi chế độ
+      const chartSource = (fullAttempts.length >= 2 ? fullAttempts : allItems).slice(-10);
+
+      if (chartSource.length < 2) {
+        if (el.profileFull120Delta) el.profileFull120Delta.classList.add("hidden");
+        el.profileFull120Chart.innerHTML = `
+          <div class="py-5 px-4 text-center space-y-2.5">
+            <div class="text-xs sm:text-sm font-bold text-slate-700">
+              ${chartSource.length === 1 ? "Cần thêm 1 bài nữa để vẽ đường xu hướng phong độ" : "Chưa có dữ liệu biểu đồ xu hướng điểm số"}
+            </div>
+            <p class="text-[11px] text-slate-500 max-w-sm mx-auto">
+              Hoàn thành tối thiểu 2 lượt làm bài (Test nhanh hoặc Đề Full) để theo dõi đường tăng trưởng điểm V-ACT của bạn.
+            </p>
+            <button
+              type="button"
+              onclick="navigateTo('#/test-nhanh')"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            >
+              Làm Test nhanh 25p ngay →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const points = chartSource.map(toPoint);
+      const latest = points[points.length - 1];
+      const prev = points[points.length - 2];
+      const isUp = latest.score >= prev.score;
+
+      if (el.profileFull120Delta) {
+        const diff = latest.score - prev.score;
+        const sign = diff > 0 ? "+" : "";
+        el.profileFull120Delta.textContent = `${diff >= 0 ? "▲" : "▼"} ${sign}${diff}đ so với lần trước`;
+        el.profileFull120Delta.className =
+          diff >= 0
+            ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
+            : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200 tabular-nums";
+        el.profileFull120Delta.classList.remove("hidden");
+      }
+
+      // Dựng biểu đồ đường gấp khúc SVG (tương thích Light & Dark Mode)
+      const isDark = document.documentElement.classList.contains("dark");
       const W = 540;
       const H = 185;
       const padL = 42;
@@ -8603,9 +8985,12 @@
       const plotH = H - padT - padB;
 
       const yOf = (val) => padT + plotH - (Math.max(0, Math.min(1200, val)) / 1200) * plotH;
-      const xOf = (i) => (points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW);
+      const xOf = (i) => padL + (i / (points.length - 1)) * plotW;
 
-      const strokeColor = isUp ? "#059669" : "#DC2626";
+      const gridStroke = isDark ? "#334155" : "#E2E8F0";
+      const axisText = isDark ? "#94A3B8" : "#64748B";
+      const valText = isDark ? "#F1F5F9" : "#0F172A";
+      const dotFill = isDark ? "#0F172A" : "#FFFFFF";
       const fillGradId = isUp ? "vact-stock-up" : "vact-stock-down";
       const stopColor = isUp ? "#10B981" : "#EF4444";
 
@@ -8614,66 +8999,58 @@
         .map((gv) => {
           const y = yOf(gv).toFixed(1);
           return `
-            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="${gv === 0 ? "" : "3 3"}" />
-            <text x="${padL - 6}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#94A3B8" font-weight="600">${gv}</text>
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridStroke}" stroke-width="1" stroke-dasharray="${gv === 0 ? "" : "3 3"}" />
+            <text x="${padL - 6}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="${axisText}" font-weight="600">${gv}</text>
           `;
         })
         .join("");
 
-      // Đường mốc mục tiêu (nếu học viên có đặt target_score)
-      const targetScore = state.profile && state.profile.target_score ? Number(state.profile.target_score) : null;
+      const targetScore = getProfileScoreGoal();
       let targetSvg = "";
-      if (targetScore && targetScore >= 27 && targetScore <= 1200) {
+      if (targetScore && targetScore >= 400 && targetScore <= 1200) {
         const ty = yOf(targetScore).toFixed(1);
         targetSvg = `
-          <line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="4 3" />
-          <text x="${W - padR}" y="${(Number(ty) - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#1D4ED8" font-weight="700">Mục tiêu ${targetScore}</text>
+          <line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="${W - padR}" y="${(Number(ty) - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#3B82F6" font-weight="700">Mục tiêu ${targetScore}</text>
         `;
       }
 
       const coords = points.map((p, i) => ({ x: xOf(i), y: yOf(p.score), ...p }));
-      const polyPoints = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-      const areaPath =
-        coords.length >= 2
-          ? `M ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords.map((c) => `${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" L ")} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
-          : "";
+      const areaPath = `M ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords.map((c) => `${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" L ")} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
 
-      // Từng đoạn gấp khúc tô màu xanh khi tăng, đỏ khi giảm giống chứng khoán
       let segmentsSvg = "";
-      if (coords.length >= 2) {
-        for (let i = 1; i < coords.length; i += 1) {
-          const c0 = coords[i - 1];
-          const c1 = coords[i];
-          const segColor = c1.score >= c0.score ? "#059669" : "#DC2626";
-          segmentsSvg += `<line x1="${c0.x.toFixed(1)}" y1="${c0.y.toFixed(1)}" x2="${c1.x.toFixed(1)}" y2="${c1.y.toFixed(1)}" stroke="${segColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
-        }
+      for (let i = 1; i < coords.length; i += 1) {
+        const c0 = coords[i - 1];
+        const c1 = coords[i];
+        const segColor = c1.score >= c0.score ? "#10B981" : "#EF4444";
+        segmentsSvg += `<line x1="${c0.x.toFixed(1)}" y1="${c0.y.toFixed(1)}" x2="${c1.x.toFixed(1)}" y2="${c1.y.toFixed(1)}" stroke="${segColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
       }
 
       const dotsSvg = coords
         .map((c, i) => {
           const prevC = i > 0 ? coords[i - 1] : null;
-          const dotColor = !prevC || c.score >= prevC.score ? "#059669" : "#DC2626";
+          const dotColor = !prevC || c.score >= prevC.score ? "#10B981" : "#EF4444";
           const labelY = c.y < padT + 18 ? c.y + 15 : c.y - 8;
           return `
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#FFFFFF" stroke="${dotColor}" stroke-width="2.4" />
-            <text x="${c.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${c.score}</text>
-            <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#64748B" font-weight="600">#${c.idx}</text>
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="${dotFill}" stroke="${dotColor}" stroke-width="2.4" />
+            <text x="${c.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${valText}">${c.score}</text>
+            <text x="${c.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="${axisText}" font-weight="600">#${c.idx}</text>
           `;
         })
         .join("");
 
       el.profileFull120Chart.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none" role="img" aria-label="Biểu đồ biến động điểm thi Full 120 câu">
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none" role="img" aria-label="Biểu đồ xu hướng điểm số gần đây">
           <defs>
             <linearGradient id="${fillGradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${stopColor}" stop-opacity="0.18" />
+              <stop offset="0%" stop-color="${stopColor}" stop-opacity="0.22" />
               <stop offset="100%" stop-color="${stopColor}" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridSvg}
           ${targetSvg}
-          ${areaPath ? `<path d="${areaPath}" fill="url(#${fillGradId})" />` : ""}
-          ${segmentsSvg || (coords.length === 1 ? `<polyline points="${polyPoints}" fill="none" stroke="${strokeColor}" stroke-width="2.5" />` : "")}
+          <path d="${areaPath}" fill="url(#${fillGradId})" />
+          ${segmentsSvg}
           ${dotsSvg}
         </svg>
       `;
@@ -8689,7 +9066,7 @@
       if (el.profileStatCount) el.profileStatCount.textContent = String(totalCount);
       if (el.profileStatCountSub) {
         el.profileStatCountSub.textContent =
-          totalCount > 0 ? `${fullCount} full • ${secCount} phần • ${quickCount} 15p` : "Chưa có lượt nộp";
+          totalCount > 0 ? `${fullCount} full • ${secCount} phần • ${quickCount} nhanh` : "Chưa có lượt nộp";
       }
       if (el.profileAttemptsCount) el.profileAttemptsCount.textContent = String(totalCount);
 
@@ -8705,35 +9082,32 @@
         sumPct += pct;
       });
 
+      const avgPct = totalCount > 0 ? Math.round(sumPct / totalCount) : 0;
+
       if (el.profileStatBest) {
         el.profileStatBest.textContent = bestScore !== null ? `~${bestScore}đ` : "—";
       }
       if (el.profileStatAccuracy) {
-        el.profileStatAccuracy.textContent = totalCount > 0 ? `${Math.round(sumPct / totalCount)}%` : "—";
+        el.profileStatAccuracy.textContent = totalCount > 0 ? `${avgPct}%` : "—";
       }
 
-      const targetScore = state.profile && state.profile.target_score != null ? Number(state.profile.target_score) : null;
-      if (el.profileStatTarget) {
-        el.profileStatTarget.textContent = targetScore ? `${targetScore}đ` : "—";
-      }
-      if (el.profileStatTargetSub) {
-        if (!targetScore) {
-          el.profileStatTargetSub.textContent = "Chưa đặt mục tiêu";
-        } else if (window.VACT_LOOKUP_DATA && typeof window.VACT_LOOKUP_DATA.lookupPercentile === "function") {
-          const pctInfo = window.VACT_LOOKUP_DATA.lookupPercentile(targetScore);
-          el.profileStatTargetSub.textContent = `Tương đương Top ${pctInfo.p}%`;
-        } else {
-          el.profileStatTargetSub.textContent = "Thang 1200 điểm";
-        }
+      // Đồng bộ số câu sai tồn đọng từ Sổ lỗi
+      const pendingMistakesEl = document.getElementById("profile-stat-mistakes");
+      if (pendingMistakesEl) {
+        const pendingCount = (mistakesState.records || []).filter((r) => r && !r.is_resolved).length;
+        pendingMistakesEl.textContent = String(pendingCount);
       }
 
+      renderProfileLearningRank(totalCount, bestScore);
+      renderProfileGoalBox(bestScore);
+      renderProfilePillars(items, avgPct);
       renderProfileFull120Analytics();
     }
 
     function renderProfileAttemptsList() {
       const items = state.profileAttempts || [];
-      const activeCls = "px-2 sm:px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer text-center whitespace-nowrap";
-      const idleCls = "px-2 sm:px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap";
+      const activeCls = "px-2.5 py-1 rounded-md font-semibold bg-white text-brand-900 shadow-sm cursor-pointer text-center whitespace-nowrap";
+      const idleCls = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 cursor-pointer text-center whitespace-nowrap";
       if (el.profileAttemptFilterBar) {
         el.profileAttemptFilterBar.querySelectorAll("button[data-attempt-filter]").forEach((btn) => {
           btn.className = btn.dataset.attemptFilter === state.profileAttemptFilter ? activeCls : idleCls;
@@ -8747,9 +9121,9 @@
 
       if (filtered.length === 0) {
         el.profileAttemptsList.innerHTML = `
-          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
+          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1.5">
             <div class="text-xs sm:text-sm font-semibold text-slate-700">Chưa có lượt nộp bài trong mục này</div>
-            <p class="text-xs text-slate-500">Hoàn thành Test nhanh, Luyện Từng Phần 30 câu hoặc Full Đề 120 câu để hệ thống tự động lưu điểm tại đây.</p>
+            <p class="text-xs text-slate-500">Hoàn thành Test nhanh 25p, Luyện Từng Phần 30 câu, Full Đề 120 câu hoặc Đấu trường để hệ thống tự động lưu điểm tại đây.</p>
           </div>
         `;
         return;
@@ -8772,13 +9146,22 @@
           let modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Test nhanh</span>`;
           if (cat === "full120") {
             accentBorder = "border-l-brand-900";
-            modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề 120 câu</span>`;
+            modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-50 text-brand-900 border border-brand-100">Đề Full 120c</span>`;
           } else if (cat === "section30") {
             accentBorder = "border-l-blue-600";
             modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Từng phần 30c</span>`;
+          } else if (cat === "arena") {
+            accentBorder = "border-l-purple-600";
+            modeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">Đấu trường</span>`;
           }
 
-          const barColor = pct >= 80 ? "bg-emerald-600" : pct >= 55 ? "bg-brand-600" : "bg-amber-500";
+          const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-blue-600" : "bg-amber-500";
+          const scorePillCls =
+            pct >= 80
+              ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+              : pct >= 60
+              ? "bg-blue-50 border-blue-200 text-blue-700"
+              : "bg-amber-50 border-amber-200 text-amber-700";
 
           return `
             <div class="rounded-xl border border-slate-200 border-l-4 ${accentBorder} bg-white hover:bg-slate-50/70 p-3.5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -8792,19 +9175,19 @@
                 <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(item.exam_title || "Bài luyện tập V-ACT")}</div>
               </div>
 
-              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 sm:w-44 tabular-nums">
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 sm:w-48 tabular-nums">
                 <div class="flex-1 sm:flex-initial sm:w-20">
                   <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
                     <span>${correct}/${total}</span>
-                    <span class="font-semibold text-slate-700">${pct}%</span>
+                    <span class="font-bold text-slate-700">${pct}%</span>
                   </div>
                   <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full rounded-full ${barColor}" style="width: ${Math.max(4, pct)}%;"></div>
                   </div>
                 </div>
-                <div class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-right shrink-0">
-                  <div class="text-sm font-bold text-brand-900 leading-tight">~${estScore}đ</div>
-                  <div class="text-[10px] text-slate-400 font-medium">Quy chiếu</div>
+                <div class="px-2.5 py-1 rounded-lg border text-right shrink-0 ${scorePillCls}">
+                  <div class="text-sm font-extrabold leading-tight">~${estScore}đ</div>
+                  <div class="text-[10px] opacity-80 font-semibold">${pct >= 80 ? "Xuất sắc" : pct >= 60 ? "Khá tốt" : "Cần ôn"}</div>
                 </div>
               </div>
             </div>
@@ -8845,7 +9228,11 @@
       setProfileView("dashboard");
       syncProfileDashboardHeader();
       renderProfileDashboardStats();
-      await loadProfileAttempts();
+      await Promise.all([
+        loadProfileAttempts(),
+        refreshMistakesState().catch(() => {})
+      ]);
+      renderProfileDashboardStats();
     }
 
     async function openProfileModal() {
@@ -12286,6 +12673,47 @@
       });
     }
 
+    // Sự kiện chỉnh sửa Mục tiêu điểm V-ACT trực tiếp trên Hero Profile Card
+    (function initProfileGoalEditor() {
+      const btnEdit = document.getElementById("btn-profile-edit-goal");
+      const editRow = document.getElementById("profile-goal-edit-row");
+      const inputEl = document.getElementById("profile-goal-input");
+      const btnSave = document.getElementById("btn-profile-save-goal");
+      const btnCancel = document.getElementById("btn-profile-cancel-goal");
+      if (!btnEdit || !editRow || !inputEl) return;
+
+      const openEdit = () => {
+        inputEl.value = String(getProfileScoreGoal());
+        editRow.classList.remove("hidden");
+        inputEl.focus();
+        inputEl.select();
+      };
+      const closeEdit = () => {
+        editRow.classList.add("hidden");
+      };
+      const commitGoal = () => {
+        const saved = saveProfileScoreGoal(inputEl.value);
+        closeEdit();
+        renderProfileDashboardStats();
+        showCopyToast(`Đã lưu mục tiêu điểm V-ACT: ${saved}/1.200đ!`);
+      };
+
+      btnEdit.addEventListener("click", () => {
+        if (editRow.classList.contains("hidden")) openEdit();
+        else closeEdit();
+      });
+      if (btnSave) btnSave.addEventListener("click", commitGoal);
+      if (btnCancel) btnCancel.addEventListener("click", closeEdit);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitGoal();
+        } else if (e.key === "Escape") {
+          closeEdit();
+        }
+      });
+    })();
+
     // Sự kiện nút bút chì chỉnh sửa hồ sơ & Bộ chọn Avatar
     if (el.btnEditProfile) {
       el.btnEditProfile.addEventListener("click", () => {
@@ -13111,6 +13539,7 @@
       loading: false,
       filterGroup: "all", // "all" | "vietnamese" | "english" | "math" | "science"
       onlyRepeated: false,
+      sortBy: "most_wrong", // "most_wrong" | "newest"
       limit: 10, // 10 | 20 | 999
       visibleCount: 15,
       expandedQid: null,
@@ -13290,9 +13719,9 @@
           </div>
         `;
       } else if (count > 0) {
-        titleText = `Bạn đang có ${count} câu sai chờ ôn lại — Mở khóa bằng tài khoản PRO`;
+        titleText = `Bạn đang có ${count} câu sai chờ vá — Mở khóa bằng tài khoản PRO`;
         descText =
-          "Hệ thống đã tự động gom toàn bộ câu làm sai của bạn vào Sổ lỗi. Nâng cấp PRO (49.000đ — mở khóa 1 lần) để mở xem từng câu sai, làm lại ngay tại chỗ, đọc lời giải chi tiết và đánh dấu 'Đã hiểu' dọn sạch lỗ hổng.";
+          "Hệ thống đã tự động gom toàn bộ câu làm sai của bạn vào Sổ lỗi. Nâng cấp PRO (49.000đ — mở khóa 1 lần) để mở xem, làm lại tại chỗ và dọn sạch lỗ hổng.";
         actionsHtml = `
           <div class="flex justify-center pt-1">
             <button
@@ -13323,23 +13752,23 @@
 
       return `
         <div class="mistakes-pro-lock-card relative rounded-2xl border p-5 sm:p-7 overflow-hidden space-y-5">
-          <!-- Khung mô phỏng mờ trang trí (không chứa dữ liệu câu hỏi thật) -->
+          <!-- Khung mô phỏng mờ trang trí (tuyệt đối không chứa dữ liệu câu hỏi thật) -->
           <div class="space-y-2 opacity-45 blur-[1.5px] select-none pointer-events-none" aria-hidden="true">
-            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 border-l-4 border-l-sky-400 px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div class="space-y-1.5 min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="h-3.5 w-16 rounded-full bg-sky-200/80"></span>
-                  <span class="h-3.5 w-14 rounded-full bg-rose-200/80"></span>
+                  <span class="h-3.5 w-16 rounded-full bg-rose-200/80"></span>
+                  <span class="h-3.5 w-14 rounded-full bg-sky-200/80"></span>
                 </div>
                 <div class="h-3 w-3/4 rounded bg-slate-200/90"></div>
               </div>
               <span class="h-6 w-16 rounded-lg bg-slate-200/80 shrink-0"></span>
             </div>
-            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="mistakes-lock-skeleton rounded-xl bg-white/80 border border-slate-200 border-l-4 border-l-indigo-400 px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div class="space-y-1.5 min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="h-3.5 w-14 rounded-full bg-indigo-200/80"></span>
-                  <span class="h-3.5 w-12 rounded-full bg-rose-200/80"></span>
+                  <span class="h-3.5 w-14 rounded-full bg-rose-200/80"></span>
+                  <span class="h-3.5 w-12 rounded-full bg-indigo-200/80"></span>
                 </div>
                 <div class="h-3 w-2/3 rounded bg-slate-200/90"></div>
               </div>
@@ -13348,7 +13777,7 @@
           </div>
 
           <!-- Nội dung khóa PRO trung tâm -->
-          <div class="max-w-xl mx-auto text-center space-y-3">
+          <div class="max-w-xl mx-auto text-center space-y-3.5">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider">
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -13361,6 +13790,12 @@
             <p class="mistakes-lock-desc text-xs sm:text-sm text-slate-600 leading-relaxed">
               ${descText}
             </p>
+            <!-- 3 quyền lợi PRO cô đọng -->
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-slate-700">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 border border-slate-200">✓ Làm lại tại chỗ + Lời giải chuẩn</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 border border-slate-200">✓ Phiên ôn cá nhân hóa theo môn</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 border border-slate-200">✓ Mở khóa 100% kho Đề Full &amp; Từng phần</span>
+            </div>
             ${actionsHtml}
           </div>
         </div>
@@ -13390,12 +13825,56 @@
       if (!bank || typeof bank.getMistakeAnalytics !== "function") return;
 
       const analytics = bank.getMistakeAnalytics(mistakesState.records);
-      const lookup = bank.getQuestionLookupMap();
+      const pendingRecords = (mistakesState.records || []).filter((r) => r && !r.is_resolved);
+      const maxRepeat = pendingRecords.reduce((m, r) => Math.max(m, Number(r.wrong_count || 1)), 0);
 
-      // 1. 4 thẻ KPI tổng quan
+      // 1A. Vòng tròn Mastery Ring & Banner khởi động
+      const ringWrap = document.getElementById("mistakes-mastery-ring");
+      const bannerEl = document.getElementById("mistakes-mastery-banner");
+      const mTitleEl = document.getElementById("mistakes-mastery-title");
+      const mDescEl = document.getElementById("mistakes-mastery-desc");
+      const rate = Math.max(0, Math.min(100, Number(analytics.resolveRate || 0)));
+      const isAllClear = analytics.pendingCount === 0 && analytics.resolvedCount > 0;
+      const circumference = 251.3;
+      const offset = (circumference * (1 - rate / 100)).toFixed(1);
+      const ringStroke = isAllClear ? "#34D399" : rate >= 60 ? "#38BDF8" : "#F59E0B";
+
+      if (ringWrap) {
+        ringWrap.innerHTML = `
+          <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" />
+            <circle cx="50" cy="50" r="40" fill="none" stroke="${ringStroke}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.6s ease;" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center tabular-nums">
+            <span class="text-xl font-extrabold text-white leading-none">${rate}%</span>
+            <span class="text-[10px] font-semibold text-blue-200 mt-0.5">Đã vá</span>
+          </div>
+        `;
+      }
+      if (bannerEl) {
+        bannerEl.className = isAllClear
+          ? "lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#0F172A] text-white border border-emerald-700/60 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4"
+          : "lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1E293B] text-white border border-slate-800 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4";
+      }
+      if (mTitleEl && mDescEl) {
+        if (isAllClear) {
+          mTitleEl.textContent = "🎉 Xuất sắc! Bạn đã dọn sạch Sổ lỗi!";
+          mDescEl.textContent = `Đã vá thành công ${analytics.resolvedCount} câu sai. Tiếp tục luyện thêm Đề Full 120 câu hoặc Test nhanh để chinh phục mốc điểm mới!`;
+        } else if (analytics.pendingCount === 0) {
+          mTitleEl.textContent = "Sổ lỗi đang sẵn sàng ghi nhận";
+          mDescEl.textContent = "Mỗi câu làm sai trong phòng thi sẽ tự động gom vào đây để bạn ôn lại có hệ thống và tăng điểm nhanh nhất.";
+        } else {
+          mTitleEl.textContent = `Còn ${analytics.pendingCount} câu sai chờ vá — Bứt phá ngay!`;
+          mDescEl.textContent = analytics.priorityGroup
+            ? `Ưu tiên số 1: ${analytics.priorityGroup.label} (${analytics.priorityGroup.count} câu). Vá dứt điểm nhóm này sẽ giúp điểm số bật tăng rõ rệt.`
+            : "Hệ thống tự động ưu tiên câu sai lặp lại nhiều nhất, kèm ngữ liệu và lời giải chuẩn.";
+        }
+      }
+
+      // 1B. 4 thẻ KPI 2x2
       if (el.mistakesKpiPending) el.mistakesKpiPending.textContent = String(analytics.pendingCount);
       if (el.mistakesKpiResolved) el.mistakesKpiResolved.textContent = String(analytics.resolvedCount);
-      if (el.mistakesKpiRate) el.mistakesKpiRate.textContent = `${analytics.resolveRate}%`;
+      if (el.mistakesKpiRate) el.mistakesKpiRate.textContent = `${rate}%`;
       if (el.mistakesKpiPriority) {
         el.mistakesKpiPriority.textContent = analytics.priorityGroup ? analytics.priorityGroup.label : "Không có";
       }
@@ -13404,6 +13883,8 @@
           ? `${analytics.priorityGroup.count} câu sai (${analytics.priorityGroup.pct}%)`
           : "Sổ lỗi đang rất sạch!";
       }
+      const maxRepeatEl = document.getElementById("mistakes-kpi-max-repeat");
+      if (maxRepeatEl) maxRepeatEl.textContent = maxRepeat > 0 ? `${maxRepeat}x` : "0x";
 
       // 2A. Phân bố câu sai theo 4 phần thi
       if (el.mistakesGroupBars) {
@@ -13422,30 +13903,58 @@
           .join("");
       }
 
-      // 2B. Top 3 chuyên đề hay sai nhất
+      // 2B. Bản đồ nhiệt (Weakness Heatmap Bars) Top chuyên đề hay sai nhất
       if (el.mistakesTopTopics) {
         if (analytics.topTopics.length === 0) {
           el.mistakesTopTopics.innerHTML = `
             <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800">
-              Chưa có chuyên đề nào bị sai tồn đọng. Hãy luyện thêm đề để hệ thống phân tích điểm yếu cho bạn!
+              Chưa có điểm nóng chuyên đề nào bị sai tồn đọng. Hãy luyện thêm đề để hệ thống phân tích điểm yếu cho bạn!
             </div>
           `;
         } else {
+          const maxTopicWrong = Math.max(1, ...analytics.topTopics.map((t) => Number(t.totalWrongCount || 1)));
+          const heatPalette = [
+            { badge: "bg-rose-100 text-rose-700 border-rose-200", bar: "bg-rose-500", pill: "bg-rose-50 text-rose-700 border-rose-200" },
+            { badge: "bg-orange-100 text-orange-700 border-orange-200", bar: "bg-orange-500", pill: "bg-orange-50 text-orange-700 border-orange-200" },
+            { badge: "bg-amber-100 text-amber-800 border-amber-200", bar: "bg-amber-500", pill: "bg-amber-50 text-amber-800 border-amber-200" }
+          ];
+          const groupKeyFromLabel = (lbl) => {
+            const s = String(lbl || "").toLowerCase();
+            if (s.includes("việt")) return "vietnamese";
+            if (s.includes("anh")) return "english";
+            if (s.includes("toán")) return "math";
+            return "science";
+          };
+
           el.mistakesTopTopics.innerHTML = analytics.topTopics
-            .map((t, i) => `
-              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">#${i + 1}</span>
-                  <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(t.topic)}</div>
-                    <div class="text-[11px] text-slate-500">${escapeHtml(t.groupLabel)} • ${t.questionCount} câu tồn đọng</div>
+            .map((t, i) => {
+              const pal = heatPalette[i] || heatPalette[2];
+              const pctW = Math.max(14, Math.round((Number(t.totalWrongCount || 1) / maxTopicWrong) * 100));
+              const gKey = t.groupKey || groupKeyFromLabel(t.groupLabel);
+              return `
+                <button
+                  type="button"
+                  data-topic-group="${gKey}"
+                  class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 transition space-y-2 cursor-pointer group"
+                >
+                  <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-6 h-6 rounded-full border ${pal.badge} text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">#${i + 1}</span>
+                      <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 truncate group-hover:text-brand-900">${escapeHtml(t.topic)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(t.groupLabel)} • ${t.questionCount} câu tồn đọng</div>
+                      </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-lg border ${pal.pill} text-[11px] font-bold tabular-nums shrink-0">
+                      ${t.totalWrongCount} lượt sai
+                    </span>
                   </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold tabular-nums shrink-0">
-                  ${t.totalWrongCount} lượt sai
-                </span>
-              </div>
-            `)
+                  <div class="w-full h-1.5 rounded-full bg-slate-200/70 overflow-hidden">
+                    <div class="h-full rounded-full ${pal.bar} transition-all duration-500" style="width: ${pctW}%;"></div>
+                  </div>
+                </button>
+              `;
+            })
             .join("");
         }
       }
@@ -13464,7 +13973,7 @@
             const active = mistakesState.filterGroup === c.key;
             const cls = active
               ? "px-3 py-1.5 rounded-full text-xs font-bold bg-brand-900 text-white shadow-xs transition cursor-pointer tabular-nums"
-              : "px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer tabular-nums";
+              : "px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer tabular-nums";
             return `<button type="button" data-mgroup="${c.key}" class="${cls}">${escapeHtml(c.label)} (${c.count})</button>`;
           })
           .join("");
@@ -13475,17 +13984,28 @@
         el.mistakesLimitGroup.querySelectorAll("button[data-limit]").forEach((btn) => {
           const isSel = Number(btn.dataset.limit) === mistakesState.limit;
           btn.className = isSel
-            ? "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer"
-            : "px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            ? "px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-brand-900 shadow-xs transition cursor-pointer"
+            : "px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer";
         });
       }
 
       // Lọc tập câu sai khớp bộ lọc hiện tại
-      const matchedAll = bank.buildMistakeReviewExam(mistakesState.records, {
+      let matchedAll = bank.buildMistakeReviewExam(mistakesState.records, {
         filterGroup: mistakesState.filterGroup,
         onlyRepeated: mistakesState.onlyRepeated,
         limit: 999
       });
+
+      // Sắp xếp theo lựa chọn của người dùng (Sai nhiều nhất / Mới nhất)
+      if (mistakesState.sortBy === "newest") {
+        const recTimeMap = new Map();
+        pendingRecords.forEach((r) => {
+          const ts = new Date(r.last_wrong_at || r.updated_at || r.created_at || 0).getTime();
+          recTimeMap.set(String(r.question_id || ""), ts);
+        });
+        matchedAll = matchedAll.slice().sort((a, b) => (recTimeMap.get(String(b.id || "")) || 0) - (recTimeMap.get(String(a.id || "")) || 0));
+      }
+
       const willLaunchCount = Math.min(matchedAll.length, mistakesState.limit);
 
       if (el.mistakesMatchedCount) {
@@ -13496,26 +14016,28 @@
         if (isPro) {
           el.btnStartMistakeReview.disabled = matchedAll.length === 0;
           el.btnStartMistakeReview.className =
-            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brand-900 hover:bg-brand-800 disabled:opacity-50 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0";
+            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition cursor-pointer shrink-0";
           el.btnStartMistakeLabel.textContent =
             matchedAll.length > 0
-              ? `Bắt đầu luyện vá lỗi (${willLaunchCount} câu) →`
+              ? `⚡ Bắt đầu phiên ôn (${willLaunchCount} câu) →`
               : "Không có câu sai khớp bộ lọc";
           if (el.mistakesProUpsell) el.mistakesProUpsell.classList.add("hidden");
         } else {
           el.btnStartMistakeReview.disabled = false;
           el.btnStartMistakeReview.className =
-            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-sm shadow-xs transition cursor-pointer shrink-0";
-          el.btnStartMistakeLabel.textContent = "🔒 Luyện vá lỗi ngay (PRO)";
+            "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-sm transition cursor-pointer shrink-0";
+          el.btnStartMistakeLabel.textContent = "🔒 Bắt đầu phiên ôn (PRO)";
         }
       }
 
       // 4. Danh sách câu sai đang tồn đọng — Chỉ dành riêng cho tài khoản PRO
       const listProBadge = document.getElementById("mistakes-list-pro-badge");
+      const sortSelectEl = document.getElementById("mistakes-sort-select");
       if (!isPro) {
         mistakesState.expandedQid = null;
         mistakesState.inlineAnswers = {};
         if (listProBadge) listProBadge.classList.remove("hidden");
+        if (sortSelectEl) sortSelectEl.classList.add("hidden");
         if (el.mistakesListSummary) el.mistakesListSummary.textContent = "Tính năng PRO";
         if (el.mistakesLoadMoreWrap) el.mistakesLoadMoreWrap.classList.add("hidden");
         if (el.mistakesPendingList) {
@@ -13528,8 +14050,12 @@
       }
 
       if (listProBadge) listProBadge.classList.add("hidden");
+      if (sortSelectEl) {
+        sortSelectEl.classList.remove("hidden");
+        sortSelectEl.value = mistakesState.sortBy || "most_wrong";
+      }
       if (el.mistakesListSummary) {
-        el.mistakesListSummary.textContent = `Hiển thị ${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`;
+        el.mistakesListSummary.textContent = `${Math.min(matchedAll.length, mistakesState.visibleCount)} / ${matchedAll.length} câu`;
       }
 
       if (el.mistakesPendingList) {
@@ -13543,14 +14069,26 @@
         } else {
           const lookupMap = bank && typeof bank.getQuestionLookupMap === "function" ? bank.getQuestionLookupMap() : null;
           const shown = matchedAll.slice(0, mistakesState.visibleCount);
+          const groupBorderMap = {
+            vietnamese: "border-l-sky-500",
+            english: "border-l-emerald-500",
+            math: "border-l-indigo-500",
+            science: "border-l-amber-500"
+          };
 
           el.mistakesPendingList.innerHTML = shown
             .map((q) => {
               const qid = String(q.id || "");
               const safeQid = escapeHtml(qid);
               const gMeta = MISTAKE_RESULT_SECTIONS[q.mistakeGroup] || MISTAKE_RESULT_SECTIONS.math;
+              const leftStripe = groupBorderMap[q.mistakeGroup] || "border-l-indigo-500";
               const preview = stripHtmlToPreview(q.prompt || q.text, 145);
               const isExpanded = mistakesState.expandedQid === qid;
+              const wrongCountNum = Number(q.wrongCount || 1);
+              const repeatBadgeCls =
+                wrongCountNum >= 2
+                  ? "px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold tabular-nums shadow-2xs"
+                  : "px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold tabular-nums";
 
               let expandedBodyHtml = "";
               if (isExpanded) {
@@ -13642,33 +14180,12 @@
                       ? `<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800">✓ Chính xác! Hãy đọc lại lời giải bên dưới và bấm "Đã hiểu" khi bạn đã nắm chắc.</div>`
                       : `<div class="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-rose-700">✕ Chưa đúng — Đáp án chuẩn là ${OPTION_LABELS[correctIdx]}. Xem lại lời giải bên dưới nhé.</div>`;
 
-                    const explanationBlock = isPro
-                      ? `
-                        <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-l-brand-800 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed overflow-x-auto">
-                          <span class="font-bold text-brand-900">Lời giải chi tiết: </span>
-                          ${isHtmlQ ? (bankQ.explanation || "") : escapeHtml(bankQ.explanation || "")}
-                        </div>
-                      `
-                      : `
-                        <div class="p-3.5 sm:p-4 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed min-w-0">
-                            <svg class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                            </svg>
-                            <div class="space-y-0.5">
-                              <div class="font-bold text-slate-900">Lời giải chi tiết dành cho tài khoản PRO</div>
-                              <p class="text-xs text-slate-600 leading-relaxed">Nâng cấp PRO (49.000đ) để xem lời giải chi tiết 100% câu hỏi, mở khóa toàn bộ Đề Full, 44+ Đề Từng Phần và dọn sạch Sổ lỗi.</p>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            data-action="mistakes-unlock-pro"
-                            class="w-full sm:w-auto px-4 py-2 min-h-[38px] rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0 whitespace-nowrap"
-                          >
-                            Mở khóa PRO 49k →
-                          </button>
-                        </div>
-                      `;
+                    const explanationBlock = `
+                      <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-l-brand-800 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed overflow-x-auto">
+                        <span class="font-bold text-brand-900">Lời giải chi tiết: </span>
+                        ${isHtmlQ ? (bankQ.explanation || "") : escapeHtml(bankQ.explanation || "")}
+                      </div>
+                    `;
 
                     postAnswerHtml = `
                       <div class="space-y-3 pt-1">
@@ -13685,9 +14202,9 @@
                           <button
                             type="button"
                             data-resolve-qid="${safeQid}"
-                            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl ${isPro ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900"} text-xs font-bold shadow-xs transition cursor-pointer"
+                            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
                           >
-                            <span>${isPro ? "✓ Đã hiểu — Xóa khỏi Sổ lỗi" : "🔒 ✓ Đã hiểu — Xóa khỏi Sổ lỗi (PRO)"}</span>
+                            <span>✓ Đã hiểu — Xóa khỏi Sổ lỗi</span>
                           </button>
                         </div>
                       </div>
@@ -13712,7 +14229,7 @@
               return `
                 <article
                   data-mistake-card="${safeQid}"
-                  class="rounded-xl border transition-all duration-300 overflow-hidden ${isExpanded ? "bg-white border-brand-600/60 ring-1 ring-brand-600/15 shadow-sm" : "bg-slate-50/70 border-slate-200 hover:border-slate-300"}"
+                  class="rounded-xl border border-l-4 ${leftStripe} transition-all duration-300 overflow-hidden ${isExpanded ? "bg-white border-brand-600/60 ring-1 ring-brand-600/15 shadow-sm" : "bg-slate-50/70 border-slate-200 hover:border-slate-300"}"
                 >
                   <button
                     type="button"
@@ -13722,7 +14239,7 @@
                   >
                     <div class="space-y-1 min-w-0">
                       <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold tabular-nums">Sai ${q.wrongCount} lần</span>
+                        <span class="${repeatBadgeCls}">${wrongCountNum >= 2 ? `🔥 Sai ${wrongCountNum} lần` : `Sai ${wrongCountNum} lần`}</span>
                         <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${gMeta.badgeClass}">${escapeHtml(gMeta.name || gMeta.shortName || "")}</span>
                         <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(q.topic || "")}</span>
                       </div>
@@ -13909,6 +14426,32 @@
           renderMistakesTabUI();
         });
       }
+      const sortSelectEl = document.getElementById("mistakes-sort-select");
+      if (sortSelectEl) {
+        sortSelectEl.addEventListener("change", () => {
+          mistakesState.sortBy = sortSelectEl.value === "newest" ? "newest" : "most_wrong";
+          mistakesState.visibleCount = 15;
+          renderMistakesTabUI();
+        });
+      }
+      if (el.mistakesTopTopics) {
+        el.mistakesTopTopics.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-topic-group]");
+          if (!btn) return;
+          const isPro = Boolean(state.user && state.profile && state.profile.is_pro);
+          if (!isPro) {
+            if (el.mistakesProUpsell) el.mistakesProUpsell.classList.remove("hidden");
+            showCopyToast("Lọc nhanh theo chuyên đề & xem câu sai chi tiết dành cho tài khoản PRO.", 2400);
+            return;
+          }
+          const gKey = btn.dataset.topicGroup || "all";
+          mistakesState.filterGroup = gKey;
+          mistakesState.visibleCount = 15;
+          renderMistakesTabUI();
+          const listSec = document.getElementById("mistakes-list-section");
+          if (listSec) listSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
       if (el.btnStartMistakeReview) {
         el.btnStartMistakeReview.addEventListener("click", () => startMistakeReviewSession());
       }
@@ -13987,13 +14530,15 @@
           if (res && res.ok) {
             const cardEl = el.mistakesPendingList.querySelector(`article[data-mistake-card="${CSS.escape ? CSS.escape(qid) : qid}"]`);
             if (cardEl) {
-              cardEl.classList.add("opacity-0", "scale-[0.98]", "-translate-y-1", "pointer-events-none");
+              cardEl.classList.add("ring-2", "ring-emerald-400", "bg-emerald-50/90", "pointer-events-none");
+              await new Promise((r) => setTimeout(r, 140));
+              cardEl.classList.add("opacity-0", "scale-[0.98]", "-translate-y-1");
               await new Promise((r) => setTimeout(r, 240));
             }
             if (mistakesState.expandedQid === qid) mistakesState.expandedQid = null;
             delete mistakesState.inlineAnswers[qid];
             await refreshMistakesState();
-            showCopyToast("Đã đánh dấu 'Đã hiểu' và dọn câu này khỏi Sổ lỗi!");
+            showCopyToast("✓ Đã vá thêm 1 lỗ hổng!");
           } else {
             btn.disabled = false;
             btn.textContent = "✓ Đã hiểu — Xóa khỏi Sổ lỗi";
